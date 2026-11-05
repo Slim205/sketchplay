@@ -73,6 +73,38 @@ python scripts/standard_sgs.py
 Each script configures its own `checkpoint_dir` and `wandb_tags` at the bottom of the file. Checkpoints, logs, and intermediate proof datasets are written into `checkpoint_dir`.
 
 
+## Dataset fix (2026-11-05): `:= by` swallowed by a trailing comment
+
+48 of the 3,323 problems in D_3k (and 2 of the 100 in the small smoke-test set) had their
+final `:= by` inside a trailing `--` line comment, for example:
+
+```lean
+  a ≠ 0 ∧ b ≠ 0       -- boxes are non-empty := by
+```
+
+Because `--` comments run to the end of the line, these statements had no proof body, and a
+proof was only accepted if the Solver re-emitted `:= by` on a fresh line after the comment. In
+the paper's runs the Solver learned this within the first ~15 iterations, so these problems
+contributed to the reported cumulative solve rate from early on. A reproduction in which the
+Solver only discovers this late will lag the paper by up to ~1 percentage point until it does.
+Thanks to Lorenz for reporting this.
+
+The seed statements in `data/D_3k_prover_dataset.json`, `data/D_3k_small_prover_dataset.json`
+and the Hugging Face dataset `LukeBailey181Pub/D_3k` have been patched to move `:= by` onto its
+own line:
+
+```lean
+  a ≠ 0 ∧ b ≠ 0       -- boxes are non-empty
+  := by
+```
+
+All 48 patched statements parse; 45 elaborate with a `sorry` proof under Lean 4.15 / Mathlib.
+The remaining three (`4429adae`, `cc2e08b6`, `d814bd4e`) are malformed for unrelated reasons
+(an undefined identifier or a truncated conclusion) and were unprovable before and after the
+patch. They are kept so the problem count stays at 3,323. The affected ids are listed in
+`data/D_3k_comment_fix_ids.txt`.
+
+
 ## Citation
 
 ```bibtex

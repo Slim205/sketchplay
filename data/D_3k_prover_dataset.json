@@ -124,7 +124,7 @@
     "42d5d5bf": {
       "id": "42d5d5bf",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem moons_median_is_three  : \n  let moons  : List \u2115  := [0, 0, 1, 2, 2, 4, 5, 15, 16, 23]  -- sorted list of moons\n  let n  := moons.length\n  n = 10 \u2192 -- we have 10 planets\n  let middle\u2081  := moons[4]  -- 5th element (0-based indexing)\n  let middle\u2082  := moons[5]  -- 6th element (0-based indexing)\n  middle\u2081 = 2 \u2192  -- 5th element is 2\n  middle\u2082 = 4 \u2192  -- 6th element is 4\n  (middle\u2081 + middle\u2082) / 2 = 3  -- median formula := by",
+      "theorem": "theorem moons_median_is_three  : \n  let moons  : List \u2115  := [0, 0, 1, 2, 2, 4, 5, 15, 16, 23]  -- sorted list of moons\n  let n  := moons.length\n  n = 10 \u2192 -- we have 10 planets\n  let middle\u2081  := moons[4]  -- 5th element (0-based indexing)\n  let middle\u2082  := moons[5]  -- 6th element (0-based indexing)\n  middle\u2081 = 2 \u2192  -- 5th element is 2\n  middle\u2082 = 4 \u2192  -- 6th element is 4\n  (middle\u2081 + middle\u2082) / 2 = 3  -- median formula\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -676,7 +676,7 @@
     "b3aa3373": {
       "id": "b3aa3373",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem stones_game_2 (k  : \u2115) (h_k  : 1 \u2264 k \u2227 k \u2264 1018)  :\n  \u2203 (i  : \u2115) (a b  : \u2115), -- i represents the step number, a and b are stones in boxes\n  a + b = 1019 \u2227       -- total stones is constant\n  (a = k \u2228 b = k) \u2227   -- one box has exactly k stones\n  a \u2260 0 \u2227 b \u2260 0       -- boxes are non-empty := by",
+      "theorem": "theorem stones_game_2 (k  : \u2115) (h_k  : 1 \u2264 k \u2227 k \u2264 1018)  :\n  \u2203 (i  : \u2115) (a b  : \u2115), -- i represents the step number, a and b are stones in boxes\n  a + b = 1019 \u2227       -- total stones is constant\n  (a = k \u2228 b = k) \u2227   -- one box has exactly k stones\n  a \u2260 0 \u2227 b \u2260 0       -- boxes are non-empty\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -1956,7 +1956,7 @@
     "f1bdb90e": {
       "id": "f1bdb90e",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem tangent_line_equation_2  : let f (x  : \u211d)  := 2 * x ^ 2\n  let P  : \u211d \u00d7 \u211d  := (1, 2)\n  let tangent_line (x y  : \u211d)  := 4 * x - y - 2\n  (\u2200 x, HasDerivAt f (4 * x) x) \u2227  -- derivative is 4x\n  f P.1 = P.2 \u2192                    -- point (1,2) lies on curve\n  tangent_line P.1 P.2 = 0 \u2227       -- tangent line passes through P(1,2)\n  \u2200 x y, tangent_line x y = 0 \u2192    -- verify all points on tangent line\n    y - P.2 = 4 * (x - P.1)        -- satisfy point-slope form := by",
+      "theorem": "theorem tangent_line_equation_2  : let f (x  : \u211d)  := 2 * x ^ 2\n  let P  : \u211d \u00d7 \u211d  := (1, 2)\n  let tangent_line (x y  : \u211d)  := 4 * x - y - 2\n  (\u2200 x, HasDerivAt f (4 * x) x) \u2227  -- derivative is 4x\n  f P.1 = P.2 \u2192                    -- point (1,2) lies on curve\n  tangent_line P.1 P.2 = 0 \u2227       -- tangent line passes through P(1,2)\n  \u2200 x y, tangent_line x y = 0 \u2192    -- verify all points on tangent line\n    y - P.2 = 4 * (x - P.1)        -- satisfy point-slope form\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -2268,7 +2268,7 @@
     "0d4f09f3": {
       "id": "0d4f09f3",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem fraction_condition (a  : \u211d)  :\n  (\u2200 x  : \u211d, x > 1 \u2192 1/x < 1) \u2227  -- sufficiency\n  (\u2203 x  : \u211d, 1/x < 1 \u2227 \u00ac(x > 1))  -- not necessary := by",
+      "theorem": "theorem fraction_condition (a  : \u211d)  :\n  (\u2200 x  : \u211d, x > 1 \u2192 1/x < 1) \u2227  -- sufficiency\n  (\u2203 x  : \u211d, 1/x < 1 \u2227 \u00ac(x > 1))  -- not necessary\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -4636,7 +4636,7 @@
     "1d26e3c1": {
       "id": "1d26e3c1",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem lean_workbook_49122_3  (p q  : \u2115)\n  (h\u2080  : p = 9)  -- Total number of worksheets\n  (h\u2081  : q = 5)  -- Number of worksheets already graded\n  (h\u2082  : 0 < p \u2227 0 < q)  -- No negative numbers allowed\n  (h\u2083  : q \u2264 p)  -- Can't have graded more than total\n   : (p - q) * 4 = 16  -- Number of problems left to grade := by",
+      "theorem": "theorem lean_workbook_49122_3  (p q  : \u2115)\n  (h\u2080  : p = 9)  -- Total number of worksheets\n  (h\u2081  : q = 5)  -- Number of worksheets already graded\n  (h\u2082  : 0 < p \u2227 0 < q)  -- No negative numbers allowed\n  (h\u2083  : q \u2264 p)  -- Can't have graded more than total\n   : (p - q) * 4 = 16  -- Number of problems left to grade\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -4852,7 +4852,7 @@
     "4c68fdf9": {
       "id": "4c68fdf9",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem perpendicular_line_through_center\n    (line1  : (x y  : \u211d) \u2192 x + y = 0 \u2192 Set \u211d \u00d7 \u211d)  : -- original line\n    let C  : \u211d \u00d7 \u211d  := (-1, 0) -- center of circle\n    let line2  := fun (x y  : \u211d) => x - y + 1 = 0 -- proposed perpendicular line\n    let slope1  := -1 -- slope of original line\n    let slope2  := 1  -- slope of perpendicular line\n    -- Then show the following :\n    (\u2200 x y  : \u211d, line2 x y \u2192 (x, y) \u2260 C \u2192 (y - 0)/(x - (-1)) = slope2) \u2227 -- line2 has slope 1\n    (slope1 * slope2 = -1) \u2227 -- slopes are perpendicular\n    line2 (-1) 0 -- line2 passes through center := by",
+      "theorem": "theorem perpendicular_line_through_center\n    (line1  : (x y  : \u211d) \u2192 x + y = 0 \u2192 Set \u211d \u00d7 \u211d)  : -- original line\n    let C  : \u211d \u00d7 \u211d  := (-1, 0) -- center of circle\n    let line2  := fun (x y  : \u211d) => x - y + 1 = 0 -- proposed perpendicular line\n    let slope1  := -1 -- slope of original line\n    let slope2  := 1  -- slope of perpendicular line\n    -- Then show the following :\n    (\u2200 x y  : \u211d, line2 x y \u2192 (x, y) \u2260 C \u2192 (y - 0)/(x - (-1)) = slope2) \u2227 -- line2 has slope 1\n    (slope1 * slope2 = -1) \u2227 -- slopes are perpendicular\n    line2 (-1) 0 -- line2 passes through center\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -5020,7 +5020,7 @@
     "4568aa94": {
       "id": "4568aa94",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem speed_limit_and_monitor_coincidence  : \n  let speed_limit_seq  := (fun n => 3 + 4 * n  : \u2115 \u2192 \u2115)  -- speed limit signs starting from 3 km, every 4 km\n  let monitor_seq  := (fun n => 10 + 9 * n  : \u2115 \u2192 \u2115)    -- speed monitors starting from 10 km, every 9 km\n  let first_coincidence  := 19                           -- first coincidence at 19 km\n  \u2203 second_coincidence  : \u2115, \n    second_coincidence = 55 \u2227                           -- second coincidence at 55 km\n    (\u2203 n m  : \u2115, speed_limit_seq n = 55 \u2227 monitor_seq m = 55) \u2227  -- both occur at 55 km\n    (\u2200 k  : \u2115, k < 55 \u2192 k \u2260 19 \u2192 \n      (\u2200 n m  : \u2115, speed_limit_seq n \u2260 k \u2228 monitor_seq m \u2260 k)) -- no other coincidences before 55 km := by",
+      "theorem": "theorem speed_limit_and_monitor_coincidence  : \n  let speed_limit_seq  := (fun n => 3 + 4 * n  : \u2115 \u2192 \u2115)  -- speed limit signs starting from 3 km, every 4 km\n  let monitor_seq  := (fun n => 10 + 9 * n  : \u2115 \u2192 \u2115)    -- speed monitors starting from 10 km, every 9 km\n  let first_coincidence  := 19                           -- first coincidence at 19 km\n  \u2203 second_coincidence  : \u2115, \n    second_coincidence = 55 \u2227                           -- second coincidence at 55 km\n    (\u2203 n m  : \u2115, speed_limit_seq n = 55 \u2227 monitor_seq m = 55) \u2227  -- both occur at 55 km\n    (\u2200 k  : \u2115, k < 55 \u2192 k \u2260 19 \u2192 \n      (\u2200 n m  : \u2115, speed_limit_seq n \u2260 k \u2228 monitor_seq m \u2260 k)) -- no other coincidences before 55 km\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -6052,7 +6052,7 @@
     "284d463a": {
       "id": "284d463a",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem equilateral_perpendicular_locus \n    (A B C M D E F  : \u211d \u00d7 \u211d)  -- Points in R\u00b2\n    (is_equilateral  : let dist  := fun (p q  : \u211d \u00d7 \u211d) => Real.sqrt ((p.1 - q.1)^2 + (p.2 - q.2)^2)\n                     dist A B = dist B C \u2227 dist B C = dist C A)\n    (M_in_triangle  : let area  := fun (p q r  : \u211d \u00d7 \u211d) => \n                     abs ((p.1 * q.2 + q.1 * r.2 + r.1 * p.2) - \n                        (p.2 * q.1 + q.2 * r.1 + r.2 * p.1)) / 2\n                    area A B C > 0 \u2227 \n                    area M B C > 0 \u2227 \n                    area M C A > 0 \u2227 \n                    area M A B > 0)\n    (D_perp  : (D.1 - M.1) * (C.1 - B.1) + (D.2 - M.2) * (C.2 - B.2) = 0)  -- D is perpendicular to BC\n    (E_perp  : (E.1 - M.1) * (A.1 - C.1) + (E.2 - M.2) * (A.2 - C.2) = 0)  -- E is perpendicular to CA\n    (F_perp  : (F.1 - M.1) * (B.1 - A.1) + (F.2 - M.2) * (B.2 - A.2) = 0)  -- F is perpendicular to AB\n    (angle_FDE  : let dot  := fun (p q r  : \u211d \u00d7 \u211d) => (p.1 - r.1) * (q.1 - r.1) + (p.2 - r.2) * (q.2 - r.2)\n                 let norm_sq  := fun (p q  : \u211d \u00d7 \u211d) => (p.1 - q.1)^2 + (p.2 - q.2)^2\n                 dot F D E / Real.sqrt (norm_sq F E * norm_sq D E) = 0)  -- FDE is 90\u00b0\n     : let dot  := fun (p q r  : \u211d \u00d7 \u211d) => (p.1 - r.1) * (q.1 - r.1) + (p.2 - r.2) * (q.2 - r.2)\n      let norm_sq  := fun (p q  : \u211d \u00d7 \u211d) => (p.1 - q.1)^2 + (p.2 - q.2)^2\n      dot M B C / Real.sqrt (norm_sq M B * norm_sq M C) = -Real.sqrt 3 / 2  -- BMC is 150\u00b0 := by",
+      "theorem": "theorem equilateral_perpendicular_locus \n    (A B C M D E F  : \u211d \u00d7 \u211d)  -- Points in R\u00b2\n    (is_equilateral  : let dist  := fun (p q  : \u211d \u00d7 \u211d) => Real.sqrt ((p.1 - q.1)^2 + (p.2 - q.2)^2)\n                     dist A B = dist B C \u2227 dist B C = dist C A)\n    (M_in_triangle  : let area  := fun (p q r  : \u211d \u00d7 \u211d) => \n                     abs ((p.1 * q.2 + q.1 * r.2 + r.1 * p.2) - \n                        (p.2 * q.1 + q.2 * r.1 + r.2 * p.1)) / 2\n                    area A B C > 0 \u2227 \n                    area M B C > 0 \u2227 \n                    area M C A > 0 \u2227 \n                    area M A B > 0)\n    (D_perp  : (D.1 - M.1) * (C.1 - B.1) + (D.2 - M.2) * (C.2 - B.2) = 0)  -- D is perpendicular to BC\n    (E_perp  : (E.1 - M.1) * (A.1 - C.1) + (E.2 - M.2) * (A.2 - C.2) = 0)  -- E is perpendicular to CA\n    (F_perp  : (F.1 - M.1) * (B.1 - A.1) + (F.2 - M.2) * (B.2 - A.2) = 0)  -- F is perpendicular to AB\n    (angle_FDE  : let dot  := fun (p q r  : \u211d \u00d7 \u211d) => (p.1 - r.1) * (q.1 - r.1) + (p.2 - r.2) * (q.2 - r.2)\n                 let norm_sq  := fun (p q  : \u211d \u00d7 \u211d) => (p.1 - q.1)^2 + (p.2 - q.2)^2\n                 dot F D E / Real.sqrt (norm_sq F E * norm_sq D E) = 0)  -- FDE is 90\u00b0\n     : let dot  := fun (p q r  : \u211d \u00d7 \u211d) => (p.1 - r.1) * (q.1 - r.1) + (p.2 - r.2) * (q.2 - r.2)\n      let norm_sq  := fun (p q  : \u211d \u00d7 \u211d) => (p.1 - q.1)^2 + (p.2 - q.2)^2\n      dot M B C / Real.sqrt (norm_sq M B * norm_sq M C) = -Real.sqrt 3 / 2  -- BMC is 150\u00b0\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -7292,7 +7292,7 @@
     "cc2e08b6": {
       "id": "cc2e08b6",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem circle_tangency_existence_7 (A B  : \u211d \u00d7 \u211d) (m n  : \u211d) \n    (h_m_pos  : m > 0) (h_n_pos  : n > 0)\n    (h_A  : A.2 = 0) (h_B  : B.1 = 0)  : \n    \u2203 (M L  : \u211d \u00d7 \u211d) (r\u2081 r\u2082  : \u211d),\n    -- Circle M has radius r\u2081 and center on perpendicular to AC through A\n    r\u2081 > 0 \u2227 M.2 = 0 \u2227\n    -- Circle L has radius r\u2082 and center on perpendicular to BC through B\n    r\u2082 > 0 \u2227 L.1 = 0 \u2227\n    -- := by",
+      "theorem": "theorem circle_tangency_existence_7 (A B  : \u211d \u00d7 \u211d) (m n  : \u211d) \n    (h_m_pos  : m > 0) (h_n_pos  : n > 0)\n    (h_A  : A.2 = 0) (h_B  : B.1 = 0)  : \n    \u2203 (M L  : \u211d \u00d7 \u211d) (r\u2081 r\u2082  : \u211d),\n    -- Circle M has radius r\u2081 and center on perpendicular to AC through A\n    r\u2081 > 0 \u2227 M.2 = 0 \u2227\n    -- Circle L has radius r\u2082 and center on perpendicular to BC through B\n    r\u2082 > 0 \u2227 L.1 = 0 \u2227\n\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -7540,7 +7540,7 @@
     "f79df3ab": {
       "id": "f79df3ab",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem three_digit_square_palindrome_ending_six  :\n  \u2203! n  : \u2115, \n    100 \u2264 n \u2227 n \u2264 999 \u2227  -- three-digit number\n    n = (floor (Real.sqrt n))^2 \u2227  -- perfect square\n    n % 10 = 6 \u2227  -- ends with 6\n    (n / 100 = n % 10) -- palindrome property for three digits := by",
+      "theorem": "theorem three_digit_square_palindrome_ending_six  :\n  \u2203! n  : \u2115, \n    100 \u2264 n \u2227 n \u2264 999 \u2227  -- three-digit number\n    n = (floor (Real.sqrt n))^2 \u2227  -- perfect square\n    n % 10 = 6 \u2227  -- ends with 6\n    (n / 100 = n % 10) -- palindrome property for three digits\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -9004,7 +9004,7 @@
     "3e62049c": {
       "id": "3e62049c",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem geometric_sequence_and_sum_15 \n    (a  : \u2115 \u2192 \u211d) -- The sequence\n    (h_pos  : \u2200 n, a n > 0) -- All terms are positive\n    (h_a2  : a 2 = 2) -- Second term is 2\n    (h_prod  : a 3 * a 5 = 64) -- Product of 3rd and 5th terms is 64\n    (h_geom  : \u2200 n m, a (n + 1) / a n = a (m + 1) / a m) -- Geometric sequence property\n     : (\u2200 n, a n = 2^(n-1)) \u2227 -- Part 1\n      (\u2200 n, \u2211 k in Finset.range n, a (k + 2) * (k + 1) = 2^(n + 1) * (n - 1) + 2) -- Part 2 := by",
+      "theorem": "theorem geometric_sequence_and_sum_15 \n    (a  : \u2115 \u2192 \u211d) -- The sequence\n    (h_pos  : \u2200 n, a n > 0) -- All terms are positive\n    (h_a2  : a 2 = 2) -- Second term is 2\n    (h_prod  : a 3 * a 5 = 64) -- Product of 3rd and 5th terms is 64\n    (h_geom  : \u2200 n m, a (n + 1) / a n = a (m + 1) / a m) -- Geometric sequence property\n     : (\u2200 n, a n = 2^(n-1)) \u2227 -- Part 1\n      (\u2200 n, \u2211 k in Finset.range n, a (k + 2) * (k + 1) = 2^(n + 1) * (n - 1) + 2) -- Part 2\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -9900,7 +9900,7 @@
     "631925c2": {
       "id": "631925c2",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem hyperbola_foci_coords_2 \n    (m  : \u211d) -- parameter in the equation\n    (h_asymp  : (Real.sqrt m)/2 = Real.sqrt 3/2) -- condition from asymptotes\n     : let a  := 2 -- transverse semi-axis\n      let b  := Real.sqrt m -- conjugate semi-axis\n      let c  := Real.sqrt 7 -- focal distance\n      (a > 0 \u2227 b > 0) \u2227 -- positive semi-axes\n      c^2 = a^2 + b^2 \u2227 -- relationship between a, b, c\n      (c, 0) = (Real.sqrt 7, 0) -- focal coordinates := by",
+      "theorem": "theorem hyperbola_foci_coords_2 \n    (m  : \u211d) -- parameter in the equation\n    (h_asymp  : (Real.sqrt m)/2 = Real.sqrt 3/2) -- condition from asymptotes\n     : let a  := 2 -- transverse semi-axis\n      let b  := Real.sqrt m -- conjugate semi-axis\n      let c  := Real.sqrt 7 -- focal distance\n      (a > 0 \u2227 b > 0) \u2227 -- positive semi-axes\n      c^2 = a^2 + b^2 \u2227 -- relationship between a, b, c\n      (c, 0) = (Real.sqrt 7, 0) -- focal coordinates\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -10492,7 +10492,7 @@
     "6080f954": {
       "id": "6080f954",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem impossible_speed_improvement\n    (initial_speed  : \u211d)\n    (h_initial_speed  : initial_speed = 60) -- Initial speed is 60 km/h\n    (time_reduction  : \u211d)\n    (h_time_reduction  : time_reduction = 1) -- Time reduction is 1 minute\n     : \u00ac\u2203 (new_speed  : \u211d), \n      (new_speed > initial_speed) \u2227  -- New speed must be higher\n      (1 / new_speed = 1 / initial_speed - time_reduction) -- Time reduction equation := by",
+      "theorem": "theorem impossible_speed_improvement\n    (initial_speed  : \u211d)\n    (h_initial_speed  : initial_speed = 60) -- Initial speed is 60 km/h\n    (time_reduction  : \u211d)\n    (h_time_reduction  : time_reduction = 1) -- Time reduction is 1 minute\n     : \u00ac\u2203 (new_speed  : \u211d), \n      (new_speed > initial_speed) \u2227  -- New speed must be higher\n      (1 / new_speed = 1 / initial_speed - time_reduction) -- Time reduction equation\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -10620,7 +10620,7 @@
     "0a70c880": {
       "id": "0a70c880",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem inv_less_one_necessary_not_sufficient  : \n  -- We'll prove two parts separately\n  (\u2200 a  : \u211d, a > 1 \u2192 1/a < 1) \u2227  -- necessity\n  \u2203 a  : \u211d, 1/a < 1 \u2227 \u00ac(a > 1)   -- not sufficient := by",
+      "theorem": "theorem inv_less_one_necessary_not_sufficient  : \n  -- We'll prove two parts separately\n  (\u2200 a  : \u211d, a > 1 \u2192 1/a < 1) \u2227  -- necessity\n  \u2203 a  : \u211d, 1/a < 1 \u2227 \u00ac(a > 1)   -- not sufficient\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -10980,7 +10980,7 @@
     "f21c89b0": {
       "id": "f21c89b0",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem ellipse_chord_midpoint_4  : \n  let P  : \u211d \u00d7 \u211d  := (3, 2)\n  let ellipse  := fun (x y  : \u211d) \u21a6 4*x^2 + 9*y^2 = 144\n  let line  := fun (x y  : \u211d) \u21a6 2*x + 3*y = 12\n  \u2200 E F  : \u211d \u00d7 \u211d,\n  ellipse E.1 E.2 \u2192 -- E is on ellipse\n  ellipse F.1 F.2 \u2192 -- F is on ellipse\n  ((E.1 + F.1)/2, (E.2 + F.2)/2) = P \u2192 -- P is midpoint of EF\n  line E.1 E.2 \u2227 line F.1 F.2 -- both points lie on the line := by",
+      "theorem": "theorem ellipse_chord_midpoint_4  : \n  let P  : \u211d \u00d7 \u211d  := (3, 2)\n  let ellipse  := fun (x y  : \u211d) \u21a6 4*x^2 + 9*y^2 = 144\n  let line  := fun (x y  : \u211d) \u21a6 2*x + 3*y = 12\n  \u2200 E F  : \u211d \u00d7 \u211d,\n  ellipse E.1 E.2 \u2192 -- E is on ellipse\n  ellipse F.1 F.2 \u2192 -- F is on ellipse\n  ((E.1 + F.1)/2, (E.2 + F.2)/2) = P \u2192 -- P is midpoint of EF\n  line E.1 E.2 \u2227 line F.1 F.2 -- both points lie on the line\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -11108,7 +11108,7 @@
     "dc2d2e7b": {
       "id": "dc2d2e7b",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem hex_grid_min_removal\n  (n  : \u2115) -- number of toothpicks in grid\n  (grid_size  : \u2115) -- number of small hexagons in grid\n  (h1  : n = 48) -- given number of toothpicks\n  (h2  : grid_size = 9) -- given grid size of 3x3 hexagons\n   : \u2203 (min_removal  : \u2115), min_removal = 6 \u2227 \n    min_removal \u2264 n \u2227 -- sufficient to remove all triangles\n    \u2200 k  : \u2115, k < min_removal \u2192 \u2203 triangle  : Bool, triangle = true -- necessary condition := by",
+      "theorem": "theorem hex_grid_min_removal\n  (n  : \u2115) -- number of toothpicks in grid\n  (grid_size  : \u2115) -- number of small hexagons in grid\n  (h1  : n = 48) -- given number of toothpicks\n  (h2  : grid_size = 9) -- given grid size of 3x3 hexagons\n   : \u2203 (min_removal  : \u2115), min_removal = 6 \u2227 \n    min_removal \u2264 n \u2227 -- sufficient to remove all triangles\n    \u2200 k  : \u2115, k < min_removal \u2192 \u2203 triangle  : Bool, triangle = true -- necessary condition\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -11956,7 +11956,7 @@
     "25024d30": {
       "id": "25024d30",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem circle_central_symmetry (O Q  : \u211d \u00d7 \u211d) (R  : \u211d) (X  : \u211d \u00d7 \u211d)  :\n  let X\u2081  := (2 * O.1 - X.1, 2 * O.2 - X.2) -- X\u2081 is reflection of X through O\n  let Q\u2081  := (2 * O.1 - Q.1, 2 * O.2 - Q.2) -- Q\u2081 is reflection of Q through O\n  dist X Q = R \u2192 -- X is on circle S\n  dist X\u2081 Q\u2081 = R -- X\u2081 is on circle S\u2081 := by",
+      "theorem": "theorem circle_central_symmetry (O Q  : \u211d \u00d7 \u211d) (R  : \u211d) (X  : \u211d \u00d7 \u211d)  :\n  let X\u2081  := (2 * O.1 - X.1, 2 * O.2 - X.2) -- X\u2081 is reflection of X through O\n  let Q\u2081  := (2 * O.1 - Q.1, 2 * O.2 - Q.2) -- Q\u2081 is reflection of Q through O\n  dist X Q = R \u2192 -- X is on circle S\n  dist X\u2081 Q\u2081 = R -- X\u2081 is on circle S\u2081\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -12124,7 +12124,7 @@
     "8af389c9": {
       "id": "8af389c9",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem shopping_tax_problem_9\n  (T  : \u211d) -- Total amount spent excluding taxes\n  (hT  : T > 0) -- Total amount is positive\n   : \u2203 C  : \u211d, -- Percentage spent on clothing\n    C + 0.2 + 0.3 = 1 \u2227 -- Percentages sum to 100%\n    0.04 * (C * T) + 0.08 * (0.3 * T) = 0.044 * T \u2227 -- Tax equation\n    C = 0.5 -- The conclusion we want to prove := by",
+      "theorem": "theorem shopping_tax_problem_9\n  (T  : \u211d) -- Total amount spent excluding taxes\n  (hT  : T > 0) -- Total amount is positive\n   : \u2203 C  : \u211d, -- Percentage spent on clothing\n    C + 0.2 + 0.3 = 1 \u2227 -- Percentages sum to 100%\n    0.04 * (C * T) + 0.08 * (0.3 * T) = 0.044 * T \u2227 -- Tax equation\n    C = 0.5 -- The conclusion we want to prove\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -12444,7 +12444,7 @@
     "d814bd4e": {
       "id": "d814bd4e",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem machine_problem (x  : \u211a)  : \n  -- Assumptions :\n  -- := by",
+      "theorem": "theorem machine_problem (x  : \u211a)  : \n  -- Assumptions :\n\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -12652,7 +12652,7 @@
     "7e564184": {
       "id": "7e564184",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem geometric_sequence_condition  :\n    \u2203 (a\u2081 q  : \u211d), -- Find counterexample for necessity\n      (\u2200 n  : \u2115, n > 0 \u2192 a\u2081 * q^n > a\u2081 * q^(n-1)) \u2227  -- conclusion holds\n      \u00ac(a\u2081 > 0 \u2227 q > 1) \u2227                           -- condition fails\n    \u2200 (a\u2081 q  : \u211d),                                   -- sufficiency part\n      (a\u2081 > 0 \u2227 q > 1) \u2192                           -- if condition holds\n      \u2200 n  : \u2115, n > 0 \u2192 a\u2081 * q^n > a\u2081 * q^(n-1)     -- then conclusion holds := by",
+      "theorem": "theorem geometric_sequence_condition  :\n    \u2203 (a\u2081 q  : \u211d), -- Find counterexample for necessity\n      (\u2200 n  : \u2115, n > 0 \u2192 a\u2081 * q^n > a\u2081 * q^(n-1)) \u2227  -- conclusion holds\n      \u00ac(a\u2081 > 0 \u2227 q > 1) \u2227                           -- condition fails\n    \u2200 (a\u2081 q  : \u211d),                                   -- sufficiency part\n      (a\u2081 > 0 \u2227 q > 1) \u2192                           -- if condition holds\n      \u2200 n  : \u2115, n > 0 \u2192 a\u2081 * q^n > a\u2081 * q^(n-1)     -- then conclusion holds\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -12684,7 +12684,7 @@
     "d80d8bb6": {
       "id": "d80d8bb6",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem decimal_320_properties  : \n  let x  : \u211a  := 320/1000  -- representing 0.320 as a rational number\n  -- Properties we want to prove :\n  \u2203 (sig_fig  : \u2115) (precision  : \u2115), \n    sig_fig = 3 \u2227           -- number of significant figures is 3\n    precision = 3            -- accurate to the thousandth place := by",
+      "theorem": "theorem decimal_320_properties  : \n  let x  : \u211a  := 320/1000  -- representing 0.320 as a rational number\n  -- Properties we want to prove :\n  \u2203 (sig_fig  : \u2115) (precision  : \u2115), \n    sig_fig = 3 \u2227           -- number of significant figures is 3\n    precision = 3            -- accurate to the thousandth place\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -13276,7 +13276,7 @@
     "2b8013c7": {
       "id": "2b8013c7",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem parabola_focus_15  : \n  let f (x y  : \u211d)  := x^2 - y -- equation of parabola x\u00b2 = y\n  let focus  : \u211d \u00d7 \u211d  := (0, 1) -- proposed focus point\n  (\u2200 x y  : \u211d, f x y = 0 \u2194 y = x^2) \u2192 -- parabola equation equivalence\n  focus.1 = 0 \u2227 focus.2 = 1 -- conclusion about focus coordinates := by",
+      "theorem": "theorem parabola_focus_15  : \n  let f (x y  : \u211d)  := x^2 - y -- equation of parabola x\u00b2 = y\n  let focus  : \u211d \u00d7 \u211d  := (0, 1) -- proposed focus point\n  (\u2200 x y  : \u211d, f x y = 0 \u2194 y = x^2) \u2192 -- parabola equation equivalence\n  focus.1 = 0 \u2227 focus.2 = 1 -- conclusion about focus coordinates\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -13516,7 +13516,7 @@
     "49011bb8": {
       "id": "49011bb8",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem inversion_similar_triangles \n  (R OA OB  : \u211d) -- radius and distances from O to A and B\n  (hR  : R > 0) -- radius is positive\n  (hA  : OA > 0) -- distance OA is positive\n  (hB  : OB > 0) -- distance OB is positive\n   : let OA'  := R^2 / OA -- define position of A' after inversion\n    let OB'  := R^2 / OB -- define position of B' after inversion\n    (OA' / OB' = OB / OA) -- then the ratios of sides are equal := by",
+      "theorem": "theorem inversion_similar_triangles \n  (R OA OB  : \u211d) -- radius and distances from O to A and B\n  (hR  : R > 0) -- radius is positive\n  (hA  : OA > 0) -- distance OA is positive\n  (hB  : OB > 0) -- distance OB is positive\n   : let OA'  := R^2 / OA -- define position of A' after inversion\n    let OB'  := R^2 / OB -- define position of B' after inversion\n    (OA' / OB' = OB / OA) -- then the ratios of sides are equal\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -14700,7 +14700,7 @@
     "5b4864b3": {
       "id": "5b4864b3",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem rotation_exists_for_skew_lines \n    (A A'  : \u211d \u00d7 \u211d \u00d7 \u211d) -- Points A and A' in 3D space\n    (a a'  : Set (\u211d \u00d7 \u211d \u00d7 \u211d)) -- Lines a and a'\n    (h_A  : A \u2208 a) -- A lies on line a\n    (h_A'  : A' \u2208 a') -- A' lies on line a'\n    (h_skew  : \u2203 p \u2208 a, \u2200 q \u2208 a', \u00ac(p = q)) -- Lines are skew\n     : \u2203 (l  : Set (\u211d \u00d7 \u211d \u00d7 \u211d)), -- There exists a rotation axis l\n    (\u2200 x \u2208 l, \u2200 y \u2208 l, x = y) \u2227 -- l is a line\n    (\u2203 \u03b1 \u03b2  : Set (\u211d \u00d7 \u211d \u00d7 \u211d), -- There exist reflection planes \u03b1 and \u03b2\n      l = \u03b1 \u2229 \u03b2 \u2227 -- l is their intersection\n      A' \u2208 (\u03b1 \u222a {x | \u2203 y \u2208 \u03b1, y = x}) \u2227 -- A' can be obtained by reflection over \u03b1\n      A' \u2208 (\u03b2 \u222a {x | \u2203 y \u2208 \u03b2, y = x})) -- A' can be obtained by reflection over \u03b2 := by",
+      "theorem": "theorem rotation_exists_for_skew_lines \n    (A A'  : \u211d \u00d7 \u211d \u00d7 \u211d) -- Points A and A' in 3D space\n    (a a'  : Set (\u211d \u00d7 \u211d \u00d7 \u211d)) -- Lines a and a'\n    (h_A  : A \u2208 a) -- A lies on line a\n    (h_A'  : A' \u2208 a') -- A' lies on line a'\n    (h_skew  : \u2203 p \u2208 a, \u2200 q \u2208 a', \u00ac(p = q)) -- Lines are skew\n     : \u2203 (l  : Set (\u211d \u00d7 \u211d \u00d7 \u211d)), -- There exists a rotation axis l\n    (\u2200 x \u2208 l, \u2200 y \u2208 l, x = y) \u2227 -- l is a line\n    (\u2203 \u03b1 \u03b2  : Set (\u211d \u00d7 \u211d \u00d7 \u211d), -- There exist reflection planes \u03b1 and \u03b2\n      l = \u03b1 \u2229 \u03b2 \u2227 -- l is their intersection\n      A' \u2208 (\u03b1 \u222a {x | \u2203 y \u2208 \u03b1, y = x}) \u2227 -- A' can be obtained by reflection over \u03b1\n      A' \u2208 (\u03b2 \u222a {x | \u2203 y \u2208 \u03b2, y = x})) -- A' can be obtained by reflection over \u03b2\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -14916,7 +14916,7 @@
     "3eac6e2b": {
       "id": "3eac6e2b",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem only_statement_one_is_correct  : \u2203! n  : \u2115, \n  (n = 1 \u2227 -- Statement 1 is correct\n   n \u2260 2 \u2227 -- Statement 2 is incorrect\n   n \u2260 3 \u2227 -- Statement 3 is incorrect\n   n \u2260 4)  -- Statement 4 is incorrect := by",
+      "theorem": "theorem only_statement_one_is_correct  : \u2203! n  : \u2115, \n  (n = 1 \u2227 -- Statement 1 is correct\n   n \u2260 2 \u2227 -- Statement 2 is incorrect\n   n \u2260 3 \u2227 -- Statement 3 is incorrect\n   n \u2260 4)  -- Statement 4 is incorrect\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -15628,7 +15628,7 @@
     "8069587c": {
       "id": "8069587c",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem age_ratio_10  : \n  \u2200 (A B C  : \u2115),     -- ages of a, b, and c respectively\n  A = B + 2 \u2192        -- a is 2 years older than b\n  B = 10 \u2192           -- b is 10 years old\n  A + B + C = 27 \u2192   -- total age is 27\n  B = 2 * C          -- ratio of B :C is 2 :1 := by",
+      "theorem": "theorem age_ratio_10  : \n  \u2200 (A B C  : \u2115),     -- ages of a, b, and c respectively\n  A = B + 2 \u2192        -- a is 2 years older than b\n  B = 10 \u2192           -- b is 10 years old\n  A + B + C = 27 \u2192   -- total age is 27\n  B = 2 * C          -- ratio of B :C is 2 :1\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -15844,7 +15844,7 @@
     "65eb5390": {
       "id": "65eb5390",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem lamp_game_first_player_wins \n    (n  : \u2115) -- number of lamps (2012 in the original problem)\n    (hn  : n > 0) -- assume positive number of lamps\n     : \u2203 (matching  : Fin (2^n) \u2192 Fin (2^n)), \n      -- matching represents the winning strategy\n      -- properties of the matching :\n      (\u2200 x  : Fin (2^n), matching (matching x) = x) \u2227  -- is involutive\n      (\u2200 x y  : Fin (2^n), matching x = matching y \u2192 x = y) \u2227  -- is injective\n      (\u2200 x  : Fin (2^n), x \u2260 matching x) -- ensures valid moves := by",
+      "theorem": "theorem lamp_game_first_player_wins \n    (n  : \u2115) -- number of lamps (2012 in the original problem)\n    (hn  : n > 0) -- assume positive number of lamps\n     : \u2203 (matching  : Fin (2^n) \u2192 Fin (2^n)), \n      -- matching represents the winning strategy\n      -- properties of the matching :\n      (\u2200 x  : Fin (2^n), matching (matching x) = x) \u2227  -- is involutive\n      (\u2200 x y  : Fin (2^n), matching x = matching y \u2192 x = y) \u2227  -- is injective\n      (\u2200 x  : Fin (2^n), x \u2260 matching x) -- ensures valid moves\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -16284,7 +16284,7 @@
     "e5bc4aba": {
       "id": "e5bc4aba",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem quadrilateral_reflection_property \n  (A B C D  : \u211d \u00d7 \u211d) -- Four points forming the quadrilateral\n  (is_convex  : (B.1 - A.1) * (C.2 - A.2) \u2260 (C.1 - A.1) * (B.2 - A.2)) -- Convexity condition\n   : \u2203 (P  : \u211d \u00d7 \u211d), -- There exists a point P such that\n    (P = A \u2228 P = B \u2228 P = C \u2228 P = D) \u2227  -- P is one of the vertices\n    \u2203 (M  : \u211d \u00d7 \u211d), -- There exists a midpoint M such that\n    ((M = ((A.1 + B.1)/2, (A.2 + B.2)/2)) \u2228  -- M is midpoint of AB\n     (M = ((B.1 + C.1)/2, (B.2 + C.2)/2)) \u2228  -- or M is midpoint of BC\n     (M = ((C.1 + D.1)/2, (C.2 + D.2)/2)) \u2228  -- or M is midpoint of CD\n     (M = ((D.1 + A.1)/2, (D.2 + A.2)/2))) \u2227  -- or M is midpoint of DA\n    \u2203 (R  : \u211d \u00d7 \u211d), -- There exists a reflection point R such that\n    (R = (2*M.1 - P.1, 2*M.2 - P.2)) \u2227  -- R is reflection of P over M\n    (\u2203 (inside  : Bool), inside = true) -- R is inside the quadrilateral := by",
+      "theorem": "theorem quadrilateral_reflection_property \n  (A B C D  : \u211d \u00d7 \u211d) -- Four points forming the quadrilateral\n  (is_convex  : (B.1 - A.1) * (C.2 - A.2) \u2260 (C.1 - A.1) * (B.2 - A.2)) -- Convexity condition\n   : \u2203 (P  : \u211d \u00d7 \u211d), -- There exists a point P such that\n    (P = A \u2228 P = B \u2228 P = C \u2228 P = D) \u2227  -- P is one of the vertices\n    \u2203 (M  : \u211d \u00d7 \u211d), -- There exists a midpoint M such that\n    ((M = ((A.1 + B.1)/2, (A.2 + B.2)/2)) \u2228  -- M is midpoint of AB\n     (M = ((B.1 + C.1)/2, (B.2 + C.2)/2)) \u2228  -- or M is midpoint of BC\n     (M = ((C.1 + D.1)/2, (C.2 + D.2)/2)) \u2228  -- or M is midpoint of CD\n     (M = ((D.1 + A.1)/2, (D.2 + A.2)/2))) \u2227  -- or M is midpoint of DA\n    \u2203 (R  : \u211d \u00d7 \u211d), -- There exists a reflection point R such that\n    (R = (2*M.1 - P.1, 2*M.2 - P.2)) \u2227  -- R is reflection of P over M\n    (\u2203 (inside  : Bool), inside = true) -- R is inside the quadrilateral\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -16484,7 +16484,7 @@
     "1ec79f8c": {
       "id": "1ec79f8c",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem test_scores_problem_11\n    (scores1  : List Int  := [92, 86, 79, 82]) -- Initial four scores\n    (avg_final  : Int  := 85) -- Final average after six tests\n    (h_len  : scores1.length = 4) -- Verify initial length\n    (h_valid1  : \u2200 x \u2208 scores1, x < 95) -- All scores below 95\n    (h_unique1  : scores1.Nodup) -- Initial scores are unique\n     : \u2203 (a b  : Int),\n      a = 93 \u2227 b = 78 \u2227  -- The two new scores\n      (scores1 ++ [a, b]).Nodup \u2227  -- All six scores are unique\n      (\u2200 x \u2208 (scores1 ++ [a, b]), x < 95) \u2227  -- All scores below 95\n      (scores1.sum + a + b) / 6 = avg_final -- Average is 85 := by",
+      "theorem": "theorem test_scores_problem_11\n    (scores1  : List Int  := [92, 86, 79, 82]) -- Initial four scores\n    (avg_final  : Int  := 85) -- Final average after six tests\n    (h_len  : scores1.length = 4) -- Verify initial length\n    (h_valid1  : \u2200 x \u2208 scores1, x < 95) -- All scores below 95\n    (h_unique1  : scores1.Nodup) -- Initial scores are unique\n     : \u2203 (a b  : Int),\n      a = 93 \u2227 b = 78 \u2227  -- The two new scores\n      (scores1 ++ [a, b]).Nodup \u2227  -- All six scores are unique\n      (\u2200 x \u2208 (scores1 ++ [a, b]), x < 95) \u2227  -- All scores below 95\n      (scores1.sum + a + b) / 6 = avg_final -- Average is 85\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -17212,7 +17212,7 @@
     "fcf0cc7b": {
       "id": "fcf0cc7b",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem preimage_point  : \n  let f  : \u211d \u00d7 \u211d \u2192 \u211d \u00d7 \u211d  := fun p => (p.1 + p.2, 2*p.1 - p.2)\n  let target  : \u211d \u00d7 \u211d  := (5, 1)\n  let preimage  : \u211d \u00d7 \u211d  := (2, 3)\n  (f preimage = target) \u2227 -- preimage maps to target\n  (\u2200 p  : \u211d \u00d7 \u211d, f p = target \u2192 p = preimage) -- uniqueness := by",
+      "theorem": "theorem preimage_point  : \n  let f  : \u211d \u00d7 \u211d \u2192 \u211d \u00d7 \u211d  := fun p => (p.1 + p.2, 2*p.1 - p.2)\n  let target  : \u211d \u00d7 \u211d  := (5, 1)\n  let preimage  : \u211d \u00d7 \u211d  := (2, 3)\n  (f preimage = target) \u2227 -- preimage maps to target\n  (\u2200 p  : \u211d \u00d7 \u211d, f p = target \u2192 p = preimage) -- uniqueness\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -17708,7 +17708,7 @@
     "c837f420": {
       "id": "c837f420",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem arithmetic_sequence_properties_9\n  (a\u2081  : \u211d) (d  : \u211d) -- first term and common difference\n  (S\u2099  : \u2115 \u2192 \u211d) -- sum function\n  (h_def  : \u2200 n  : \u2115, S\u2099 n = n * (a\u2081 + (a\u2081 + (n - 1) * d)) / 2) -- definition of S\u2099\n  (h\u2081\u2080  : S\u2099 10 > 0) -- S\u2081\u2080 > 0\n  (h\u2081\u2081  : S\u2099 11 < 0) -- S\u2081\u2081 < 0\n   : \u00ac(d > 0) \u2227 -- sequence is not increasing\n    (\u2203 a b  : \u211d, \u2200 n  : \u2115, n > 0 \u2192 S\u2099 n / n = a + (n - 1) * b) -- {S\u2099/n} is arithmetic := by",
+      "theorem": "theorem arithmetic_sequence_properties_9\n  (a\u2081  : \u211d) (d  : \u211d) -- first term and common difference\n  (S\u2099  : \u2115 \u2192 \u211d) -- sum function\n  (h_def  : \u2200 n  : \u2115, S\u2099 n = n * (a\u2081 + (a\u2081 + (n - 1) * d)) / 2) -- definition of S\u2099\n  (h\u2081\u2080  : S\u2099 10 > 0) -- S\u2081\u2080 > 0\n  (h\u2081\u2081  : S\u2099 11 < 0) -- S\u2081\u2081 < 0\n   : \u00ac(d > 0) \u2227 -- sequence is not increasing\n    (\u2203 a b  : \u211d, \u2200 n  : \u2115, n > 0 \u2192 S\u2099 n / n = a + (n - 1) * b) -- {S\u2099/n} is arithmetic\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -19444,7 +19444,7 @@
     "7847a2a5": {
       "id": "7847a2a5",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem exp_function_properties_6 \n  (g  : \u211d \u2192 \u211d) -- exponential function\n  (f  : \u211d \u2192 \u211d) -- derived function\n  (h1  : \u2200 x, g x = 2^x) -- definition of g as exponential\n  (h2  : \u2200 x, f x = (-g x + 1)/(2 * g x + 2)) -- definition of f\n   : -- The conclusion states that :\n    \u2203 (a b  : \u211d), \n    (a = 1 \u2227 b = 2) \u2227 -- Part 1\n    (\u2200 x\u2081 x\u2082, x\u2081 < x\u2082 \u2192 f x\u2081 > f x\u2082) \u2227 -- Part 2\n    (\u2200 k  : \u211d, (k > 1 \u2194 \u2200 t \u2208 Set.Icc 0 1, f (t^2 - 2*t) + f (2*t^2 - k) > 0)) -- Part 3 := by",
+      "theorem": "theorem exp_function_properties_6 \n  (g  : \u211d \u2192 \u211d) -- exponential function\n  (f  : \u211d \u2192 \u211d) -- derived function\n  (h1  : \u2200 x, g x = 2^x) -- definition of g as exponential\n  (h2  : \u2200 x, f x = (-g x + 1)/(2 * g x + 2)) -- definition of f\n   : -- The conclusion states that :\n    \u2203 (a b  : \u211d), \n    (a = 1 \u2227 b = 2) \u2227 -- Part 1\n    (\u2200 x\u2081 x\u2082, x\u2081 < x\u2082 \u2192 f x\u2081 > f x\u2082) \u2227 -- Part 2\n    (\u2200 k  : \u211d, (k > 1 \u2194 \u2200 t \u2208 Set.Icc 0 1, f (t^2 - 2*t) + f (2*t^2 - k) > 0)) -- Part 3\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -19780,7 +19780,7 @@
     "1d439dbb": {
       "id": "1d439dbb",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem island_ratio \n    (C H S  : \u2115)                    -- C : centipedes, H : humans, S : sheep\n    (h1  : C = 2 * H)              -- Centipedes are twice humans\n    (h2  : C = 100)                -- There are 100 centipedes\n    (h3  : S + H = 75)             -- Total of sheep and humans is 75\n     : S = H / 2                   -- := by",
+      "theorem": "theorem island_ratio \n    (C H S  : \u2115)                    -- C : centipedes, H : humans, S : sheep\n    (h1  : C = 2 * H)              -- Centipedes are twice humans\n    (h2  : C = 100)                -- There are 100 centipedes\n    (h3  : S + H = 75)             -- Total of sheep and humans is 75\n     : S = H / 2\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -21156,7 +21156,7 @@
     "fdb4f759": {
       "id": "fdb4f759",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem tangent_circles_perpendicular_2 \n  (a b c  : \u211d) -- sides of triangle\n  (h_pos_a  : 0 < a) (h_pos_b  : 0 < b) (h_pos_c  : 0 < c) -- positive sides\n  (h_triangle  : a < b + c \u2227 b < a + c \u2227 c < a + b) -- triangle inequality\n  (R\u2081 R\u2082  : \u211d) -- radii of circles\n  (h_pos_R\u2081  : 0 < R\u2081) (h_pos_R\u2082  : 0 < R\u2082) -- positive radii\n  (p  : \u211d) -- semi-perimeter\n  (h_p  : p = (a + b + c) / 2) -- definition of semi-perimeter\n   : let x_A  := (R\u2082 * (b + c)) / (R\u2081 + R\u2082) -- x-coordinate of A\n    let x_P  := (R\u2082 * (b + c)) / (R\u2081 + R\u2082) -- x-coordinate of P\n    x_A = x_P -- conclusion : A and P have same x-coordinate := by",
+      "theorem": "theorem tangent_circles_perpendicular_2 \n  (a b c  : \u211d) -- sides of triangle\n  (h_pos_a  : 0 < a) (h_pos_b  : 0 < b) (h_pos_c  : 0 < c) -- positive sides\n  (h_triangle  : a < b + c \u2227 b < a + c \u2227 c < a + b) -- triangle inequality\n  (R\u2081 R\u2082  : \u211d) -- radii of circles\n  (h_pos_R\u2081  : 0 < R\u2081) (h_pos_R\u2082  : 0 < R\u2082) -- positive radii\n  (p  : \u211d) -- semi-perimeter\n  (h_p  : p = (a + b + c) / 2) -- definition of semi-perimeter\n   : let x_A  := (R\u2082 * (b + c)) / (R\u2081 + R\u2082) -- x-coordinate of A\n    let x_P  := (R\u2082 * (b + c)) / (R\u2081 + R\u2082) -- x-coordinate of P\n    x_A = x_P -- conclusion : A and P have same x-coordinate\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -22036,7 +22036,7 @@
     "606d568f": {
       "id": "606d568f",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem ln_abs_properties_2  : \u2200 x y  : \u211d, \n  x \u2260 0 \u2192 y \u2260 0 \u2192 \n  (fun x => Real.log (|x|)) (-x) = (fun x => Real.log (|x|)) x \u2227  -- even function\n  (0 < x \u2192 0 < y \u2192 x < y \u2192 Real.log (|x|) < Real.log (|y|)) -- increasing on (0,+\u221e) := by",
+      "theorem": "theorem ln_abs_properties_2  : \u2200 x y  : \u211d, \n  x \u2260 0 \u2192 y \u2260 0 \u2192 \n  (fun x => Real.log (|x|)) (-x) = (fun x => Real.log (|x|)) x \u2227  -- even function\n  (0 < x \u2192 0 < y \u2192 x < y \u2192 Real.log (|x|) < Real.log (|y|)) -- increasing on (0,+\u221e)\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -23148,7 +23148,7 @@
     "e64f0bab": {
       "id": "e64f0bab",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem garden_animals_count  : \u2200 (total_legs rabbits_legs ducks_legs  : \u2115),\n  total_legs = 48 \u2192  -- Total number of legs is 48\n  rabbits_legs = 9 * 4 \u2192  -- Each rabbit has 4 legs (9 rabbits)\n  ducks_legs = 2 * (total_legs - rabbits_legs) / 2 \u2192  -- Each duck has 2 legs\n  total_legs = rabbits_legs + ducks_legs \u2192  -- Total legs is sum of rabbit and duck legs\n  (total_legs - rabbits_legs) / 2 = 6  -- Number of ducks is 6 := by",
+      "theorem": "theorem garden_animals_count  : \u2200 (total_legs rabbits_legs ducks_legs  : \u2115),\n  total_legs = 48 \u2192  -- Total number of legs is 48\n  rabbits_legs = 9 * 4 \u2192  -- Each rabbit has 4 legs (9 rabbits)\n  ducks_legs = 2 * (total_legs - rabbits_legs) / 2 \u2192  -- Each duck has 2 legs\n  total_legs = rabbits_legs + ducks_legs \u2192  -- Total legs is sum of rabbit and duck legs\n  (total_legs - rabbits_legs) / 2 = 6  -- Number of ducks is 6\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -23308,7 +23308,7 @@
     "da696dea": {
       "id": "da696dea",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat Complex\n\n",
-      "theorem": "theorem quadratic_with_complex_root_26  :\n    let z  : \u2102  := Complex.mk 2 (-1)  -- 2 - i\n    let p (x  : \u2102)  := x^2 - 4*x + 5  -- our polynomial\n    (\u2200 x, p x = x^2 - 4*x + 5) \u2227    -- p is the quadratic polynomial x\u00b2 - 4x + 5\n    p z = 0                         -- z is a root of p := by",
+      "theorem": "theorem quadratic_with_complex_root_26  :\n    let z  : \u2102  := Complex.mk 2 (-1)  -- 2 - i\n    let p (x  : \u2102)  := x^2 - 4*x + 5  -- our polynomial\n    (\u2200 x, p x = x^2 - 4*x + 5) \u2227    -- p is the quadratic polynomial x\u00b2 - 4x + 5\n    p z = 0                         -- z is a root of p\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -23700,7 +23700,7 @@
     "708453c3": {
       "id": "708453c3",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem store_visits_problem\n    (total_stores  : \u2115)\n    (total_visits  : \u2115)\n    (total_visitors  : \u2115)\n    (two_store_visitors  : \u2115)\n    (h_stores  : total_stores = 8)\n    (h_visits  : total_visits = 23)\n    (h_visitors  : total_visitors = 12)\n    (h_two_visitors  : two_store_visitors = 8)  :\n    \u2203 (max_stores  : \u2115), max_stores = 4 \u2227 \n    \u2203 (visit_distribution  : \u2115 \u2192 \u2115), -- maps visitor number to number of stores visited\n    (max_stores \u2208 Set.range visit_distribution) \u2227 -- maximum stores occurs in the distribution\n    (\u2211 i in Finset.range total_visitors, visit_distribution i = total_visits) \u2227 -- total visits match\n    (\u2200 i < total_visitors, visit_distribution i \u2265 1) \u2227 -- everyone visited at least one store\n    (Finset.filter (fun i => visit_distribution i = 2) (Finset.range total_visitors)).card = two_store_visitors -- 8 people visited exactly 2 stores := by",
+      "theorem": "theorem store_visits_problem\n    (total_stores  : \u2115)\n    (total_visits  : \u2115)\n    (total_visitors  : \u2115)\n    (two_store_visitors  : \u2115)\n    (h_stores  : total_stores = 8)\n    (h_visits  : total_visits = 23)\n    (h_visitors  : total_visitors = 12)\n    (h_two_visitors  : two_store_visitors = 8)  :\n    \u2203 (max_stores  : \u2115), max_stores = 4 \u2227 \n    \u2203 (visit_distribution  : \u2115 \u2192 \u2115), -- maps visitor number to number of stores visited\n    (max_stores \u2208 Set.range visit_distribution) \u2227 -- maximum stores occurs in the distribution\n    (\u2211 i in Finset.range total_visitors, visit_distribution i = total_visits) \u2227 -- total visits match\n    (\u2200 i < total_visitors, visit_distribution i \u2265 1) \u2227 -- everyone visited at least one store\n    (Finset.filter (fun i => visit_distribution i = 2) (Finset.range total_visitors)).card = two_store_visitors -- 8 people visited exactly 2 stores\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -23868,7 +23868,7 @@
     "fb609c33": {
       "id": "fb609c33",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem circle_line_intersection_89\n  (C  : Set (\u211d \u00d7 \u211d)) -- Circle C\n  (l  : \u211d \u2192 Set (\u211d \u00d7 \u211d)) -- Family of lines l parameterized by m\n  (h_C  : C = {p  : \u211d \u00d7 \u211d | (p.1 - 1)^2 + (p.2 - 2)^2 = 25})  -- Definition of circle C\n  (h_l  : \u2200 m, l m = {p  : \u211d \u00d7 \u211d | (2*m + 1)*p.1 + (m + 1)*p.2 - 7*m - 4 = 0})  : -- Definition of line l\n  -- Conclusions :\n  (\u2203 P  : \u211d \u00d7 \u211d, P = (3, 1) \u2227 \u2200 m, P \u2208 l m) \u2227  -- Fixed point exists\n  (\u2200 m, \u2203 A B  : \u211d \u00d7 \u211d, A \u2260 B \u2227 A \u2208 C \u2227 B \u2208 C \u2227 A \u2208 l m \u2227 B \u2208 l m) \u2227  -- Two intersection points\n  (\u2203 m\u2080  : \u211d, m\u2080 = -3/4) -- Value of m for shortest chord := by",
+      "theorem": "theorem circle_line_intersection_89\n  (C  : Set (\u211d \u00d7 \u211d)) -- Circle C\n  (l  : \u211d \u2192 Set (\u211d \u00d7 \u211d)) -- Family of lines l parameterized by m\n  (h_C  : C = {p  : \u211d \u00d7 \u211d | (p.1 - 1)^2 + (p.2 - 2)^2 = 25})  -- Definition of circle C\n  (h_l  : \u2200 m, l m = {p  : \u211d \u00d7 \u211d | (2*m + 1)*p.1 + (m + 1)*p.2 - 7*m - 4 = 0})  : -- Definition of line l\n  -- Conclusions :\n  (\u2203 P  : \u211d \u00d7 \u211d, P = (3, 1) \u2227 \u2200 m, P \u2208 l m) \u2227  -- Fixed point exists\n  (\u2200 m, \u2203 A B  : \u211d \u00d7 \u211d, A \u2260 B \u2227 A \u2208 C \u2227 B \u2208 C \u2227 A \u2208 l m \u2227 B \u2208 l m) \u2227  -- Two intersection points\n  (\u2203 m\u2080  : \u211d, m\u2080 = -3/4) -- Value of m for shortest chord\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24628,7 +24628,7 @@
     "e0911276": {
       "id": "e0911276",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem trading_profit_percentage_3\n    (P  : \u211d) -- original price\n    (h_pos  : P > 0) -- assumption that original price is positive\n     : let buying_price  := P * (1 - 0.1) -- buying price after 10% discount\n      let selling_price  := buying_price * (1 + 0.8) -- selling price after 80% increase\n      let profit  := selling_price - P -- profit calculation\n      profit / P = 0.62 -- profit percentage is 62% := by",
+      "theorem": "theorem trading_profit_percentage_3\n    (P  : \u211d) -- original price\n    (h_pos  : P > 0) -- assumption that original price is positive\n     : let buying_price  := P * (1 - 0.1) -- buying price after 10% discount\n      let selling_price  := buying_price * (1 + 0.8) -- selling price after 80% increase\n      let profit  := selling_price - P -- profit calculation\n      profit / P = 0.62 -- profit percentage is 62%\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24700,7 +24700,7 @@
     "d9e24455": {
       "id": "d9e24455",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem sine_shift_symmetry_2  : \n  let f  : \u211d \u2192 \u211d  := fun x \u21a6 2 * Real.sin (x + Real.pi / 3)\n  let m  : \u211d  := Real.pi / 6\n  (\u2200 x  : \u211d, f (x + m) = f (-x + m)) \u2227 -- symmetry about y-axis\n  (\u2200 m'  : \u211d, m' > 0 \u2227 m' < m \u2192 \u00ac(\u2200 x  : \u211d, f (x + m') = f (-x + m'))) -- minimality := by",
+      "theorem": "theorem sine_shift_symmetry_2  : \n  let f  : \u211d \u2192 \u211d  := fun x \u21a6 2 * Real.sin (x + Real.pi / 3)\n  let m  : \u211d  := Real.pi / 6\n  (\u2200 x  : \u211d, f (x + m) = f (-x + m)) \u2227 -- symmetry about y-axis\n  (\u2200 m'  : \u211d, m' > 0 \u2227 m' < m \u2192 \u00ac(\u2200 x  : \u211d, f (x + m') = f (-x + m'))) -- minimality\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24748,7 +24748,7 @@
     "fa51316d": {
       "id": "fa51316d",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem bottle_cost_differences \n  -- Assumptions about bottle costs and quantities\n  (R_cost  : \u211a  := 25/4)     -- $6.25\n  (R_qty  : \u2115  := 250)\n  (T_cost  : \u211a  := 3)        -- $3.00\n  (T_qty  : \u2115  := 100)\n  (X_cost  : \u211a  := 15/2)     -- $7.50\n  (X_qty  : \u2115  := 300)\n  (Y_cost  : \u211a  := 4)        -- $4.00\n  (Y_qty  : \u2115  := 120)  :\n  -- Main conclusion about the differences\n  let R_per_cap  : \u211a  := R_cost / R_qty\n  let T_per_cap  : \u211a  := T_cost / T_qty\n  let X_per_cap  : \u211a  := X_cost / X_qty\n  let Y_per_cap  : \u211a  := Y_cost / Y_qty\n  -- The differences match our calculations\n  R_per_cap = 1/40         -- $0.025\n  \u2227 T_per_cap = 3/100     -- $0.03\n  \u2227 X_per_cap = 1/40      -- $0.025\n  \u2227 Y_per_cap = 1/30      -- $0.0333... := by",
+      "theorem": "theorem bottle_cost_differences \n  -- Assumptions about bottle costs and quantities\n  (R_cost  : \u211a  := 25/4)     -- $6.25\n  (R_qty  : \u2115  := 250)\n  (T_cost  : \u211a  := 3)        -- $3.00\n  (T_qty  : \u2115  := 100)\n  (X_cost  : \u211a  := 15/2)     -- $7.50\n  (X_qty  : \u2115  := 300)\n  (Y_cost  : \u211a  := 4)        -- $4.00\n  (Y_qty  : \u2115  := 120)  :\n  -- Main conclusion about the differences\n  let R_per_cap  : \u211a  := R_cost / R_qty\n  let T_per_cap  : \u211a  := T_cost / T_qty\n  let X_per_cap  : \u211a  := X_cost / X_qty\n  let Y_per_cap  : \u211a  := Y_cost / Y_qty\n  -- The differences match our calculations\n  R_per_cap = 1/40         -- $0.025\n  \u2227 T_per_cap = 3/100     -- $0.03\n  \u2227 X_per_cap = 1/40      -- $0.025\n  \u2227 Y_per_cap = 1/30      -- $0.0333...\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24788,7 +24788,7 @@
     "421d0b6f": {
       "id": "421d0b6f",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem square_fold_distance_3  : \n  \u2203 (y  : \u211d), -- length of leg of folded triangle\n    y > 0 \u2227 \n    (y^2 / 2 = 18 - y^2) \u2227 -- areas are equal\n    Real.sqrt (2 * y^2) = 2 * Real.sqrt 6 -- distance moved is 2\u221a6 := by",
+      "theorem": "theorem square_fold_distance_3  : \n  \u2203 (y  : \u211d), -- length of leg of folded triangle\n    y > 0 \u2227 \n    (y^2 / 2 = 18 - y^2) \u2227 -- areas are equal\n    Real.sqrt (2 * y^2) = 2 * Real.sqrt 6 -- distance moved is 2\u221a6\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24804,7 +24804,7 @@
     "f012f652": {
       "id": "f012f652",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem sequence_problem_92 (n  : \u2115) (h  : n > 0)  : \n  let a  : \u2115 \u2192 \u211d  := fun k => 4*k - 2  -- Definition of a_n\n  let b  : \u2115 \u2192 \u211d  := fun k => 4/(Real.sqrt (a k) + Real.sqrt (a (k+1)))\n  let S  : \u2115 \u2192 \u211d  := fun k => k*(2*2 + (k-1)*4)/2  -- Sum of first k terms of a_n\n  let T  : \u2115 \u2192 \u211d  := fun k => Real.sqrt (4*k + 2) - Real.sqrt 2  -- Sum of first k terms of b_n\n  (\u2200 k > 0, S (2*k) = 4 * S k) \u2227  -- Satisfies S_2n = 4S_n\n  (\u2200 k > 0, b k = Real.sqrt (4*k + 2) - Real.sqrt (4*k - 2)) \u2227  -- Formula for b_n\n  (\u2200 k > 0, T k = Real.sqrt (4*k + 2) - Real.sqrt 2)  -- Formula for T_n := by",
+      "theorem": "theorem sequence_problem_92 (n  : \u2115) (h  : n > 0)  : \n  let a  : \u2115 \u2192 \u211d  := fun k => 4*k - 2  -- Definition of a_n\n  let b  : \u2115 \u2192 \u211d  := fun k => 4/(Real.sqrt (a k) + Real.sqrt (a (k+1)))\n  let S  : \u2115 \u2192 \u211d  := fun k => k*(2*2 + (k-1)*4)/2  -- Sum of first k terms of a_n\n  let T  : \u2115 \u2192 \u211d  := fun k => Real.sqrt (4*k + 2) - Real.sqrt 2  -- Sum of first k terms of b_n\n  (\u2200 k > 0, S (2*k) = 4 * S k) \u2227  -- Satisfies S_2n = 4S_n\n  (\u2200 k > 0, b k = Real.sqrt (4*k + 2) - Real.sqrt (4*k - 2)) \u2227  -- Formula for b_n\n  (\u2200 k > 0, T k = Real.sqrt (4*k + 2) - Real.sqrt 2)  -- Formula for T_n\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -24860,7 +24860,7 @@
     "29447867": {
       "id": "29447867",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem shooter_events  : \n  \u2200 (shots  : \u2115), shots = 5 \u2192 \n  \u2200 (exact3 exact4  : Set \u2115), \n  (exact3 = {n  : \u2115 | n = 3}) \u2192 \n  (exact4 = {n  : \u2115 | n = 4}) \u2192 \n  (\u2200 x  : \u2115, \u00ac(x \u2208 exact3 \u2227 x \u2208 exact4)) \u2227  -- mutually exclusive\n  (\u2203 x  : \u2115, x \u2209 exact3 \u2227 x \u2209 exact4) -- not opposing := by",
+      "theorem": "theorem shooter_events  : \n  \u2200 (shots  : \u2115), shots = 5 \u2192 \n  \u2200 (exact3 exact4  : Set \u2115), \n  (exact3 = {n  : \u2115 | n = 3}) \u2192 \n  (exact4 = {n  : \u2115 | n = 4}) \u2192 \n  (\u2200 x  : \u2115, \u00ac(x \u2208 exact3 \u2227 x \u2208 exact4)) \u2227  -- mutually exclusive\n  (\u2203 x  : \u2115, x \u2209 exact3 \u2227 x \u2209 exact4) -- not opposing\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -25588,7 +25588,7 @@
     "4429adae": {
       "id": "4429adae",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem hyperbola_condition_39  :\n  (\u2200 m  : \u211d, m > 3 \u2192 isHyperbola m) \u2227  -- sufficient\n  \u00ac(\u2200 m  : \u211d, isHyperbola m \u2192 m > 3)   -- not necessary := by",
+      "theorem": "theorem hyperbola_condition_39  :\n  (\u2200 m  : \u211d, m > 3 \u2192 isHyperbola m) \u2227  -- sufficient\n  \u00ac(\u2200 m  : \u211d, isHyperbola m \u2192 m > 3)   -- not necessary\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -25932,7 +25932,7 @@
     "28691bb8": {
       "id": "28691bb8",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem larry_river_problem \n  (d  : \u211d) -- distance between Harvard and MIT\n  (h\u2081  : d > 0) -- distance is positive\n   : let t_swim_with  : \u211d  := 40 -- time swimming with current (minutes)\n    let t_swim_against  : \u211d  := 45 -- time swimming against current (minutes)\n    let t_row_against  : \u211d  := 15 -- time rowing against current (minutes)\n    let l  : \u211d  := (85 * d) / 3600 -- Larry's swimming speed in still water\n    let v  : \u211d  := d / 720 -- current speed\n    let r  : \u211d  := (49 * d) / 720 -- Larry's rowing speed in still water\n    (r + v) = d / 14.4 -- rowing speed with current equals distance/time := by",
+      "theorem": "theorem larry_river_problem \n  (d  : \u211d) -- distance between Harvard and MIT\n  (h\u2081  : d > 0) -- distance is positive\n   : let t_swim_with  : \u211d  := 40 -- time swimming with current (minutes)\n    let t_swim_against  : \u211d  := 45 -- time swimming against current (minutes)\n    let t_row_against  : \u211d  := 15 -- time rowing against current (minutes)\n    let l  : \u211d  := (85 * d) / 3600 -- Larry's swimming speed in still water\n    let v  : \u211d  := d / 720 -- current speed\n    let r  : \u211d  := (49 * d) / 720 -- Larry's rowing speed in still water\n    (r + v) = d / 14.4 -- rowing speed with current equals distance/time\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -26420,7 +26420,7 @@
     "df6c77e1": {
       "id": "df6c77e1",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem cyclist_start_time \n  (x  : \u211d) -- distance covered by 11 :08\n  (h_pos  : x > 0) -- assume positive distance\n   : let d\u2082  := 1.4 * x -- distance at 11 :22\n    let t  := 14 -- time difference between measurements (14 minutes)\n    let v  := (d\u2082 - x) / t -- speed of cyclist\n    let start_t  := 35 -- time from start to 11 :08\n    v * start_t = x -- distance equation := by",
+      "theorem": "theorem cyclist_start_time \n  (x  : \u211d) -- distance covered by 11 :08\n  (h_pos  : x > 0) -- assume positive distance\n   : let d\u2082  := 1.4 * x -- distance at 11 :22\n    let t  := 14 -- time difference between measurements (14 minutes)\n    let v  := (d\u2082 - x) / t -- speed of cyclist\n    let start_t  := 35 -- time from start to 11 :08\n    v * start_t = x -- distance equation\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []

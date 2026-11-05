@@ -92,7 +92,7 @@
     "708453c3": {
       "id": "708453c3",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem store_visits_problem\n    (total_stores  : \u2115)\n    (total_visits  : \u2115)\n    (total_visitors  : \u2115)\n    (two_store_visitors  : \u2115)\n    (h_stores  : total_stores = 8)\n    (h_visits  : total_visits = 23)\n    (h_visitors  : total_visitors = 12)\n    (h_two_visitors  : two_store_visitors = 8)  :\n    \u2203 (max_stores  : \u2115), max_stores = 4 \u2227 \n    \u2203 (visit_distribution  : \u2115 \u2192 \u2115), -- maps visitor number to number of stores visited\n    (max_stores \u2208 Set.range visit_distribution) \u2227 -- maximum stores occurs in the distribution\n    (\u2211 i in Finset.range total_visitors, visit_distribution i = total_visits) \u2227 -- total visits match\n    (\u2200 i < total_visitors, visit_distribution i \u2265 1) \u2227 -- everyone visited at least one store\n    (Finset.filter (fun i => visit_distribution i = 2) (Finset.range total_visitors)).card = two_store_visitors -- 8 people visited exactly 2 stores := by",
+      "theorem": "theorem store_visits_problem\n    (total_stores  : \u2115)\n    (total_visits  : \u2115)\n    (total_visitors  : \u2115)\n    (two_store_visitors  : \u2115)\n    (h_stores  : total_stores = 8)\n    (h_visits  : total_visits = 23)\n    (h_visitors  : total_visitors = 12)\n    (h_two_visitors  : two_store_visitors = 8)  :\n    \u2203 (max_stores  : \u2115), max_stores = 4 \u2227 \n    \u2203 (visit_distribution  : \u2115 \u2192 \u2115), -- maps visitor number to number of stores visited\n    (max_stores \u2208 Set.range visit_distribution) \u2227 -- maximum stores occurs in the distribution\n    (\u2211 i in Finset.range total_visitors, visit_distribution i = total_visits) \u2227 -- total visits match\n    (\u2200 i < total_visitors, visit_distribution i \u2265 1) \u2227 -- everyone visited at least one store\n    (Finset.filter (fun i => visit_distribution i = 2) (Finset.range total_visitors)).card = two_store_visitors -- 8 people visited exactly 2 stores\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []
@@ -588,7 +588,7 @@
     "2b8013c7": {
       "id": "2b8013c7",
       "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
-      "theorem": "theorem parabola_focus_15  : \n  let f (x y  : \u211d)  := x^2 - y -- equation of parabola x\u00b2 = y\n  let focus  : \u211d \u00d7 \u211d  := (0, 1) -- proposed focus point\n  (\u2200 x y  : \u211d, f x y = 0 \u2194 y = x^2) \u2192 -- parabola equation equivalence\n  focus.1 = 0 \u2227 focus.2 = 1 -- conclusion about focus coordinates := by",
+      "theorem": "theorem parabola_focus_15  : \n  let f (x y  : \u211d)  := x^2 - y -- equation of parabola x\u00b2 = y\n  let focus  : \u211d \u00d7 \u211d  := (0, 1) -- proposed focus point\n  (\u2200 x y  : \u211d, f x y = 0 \u2194 y = x^2) \u2192 -- parabola equation equivalence\n  focus.1 = 0 \u2227 focus.2 = 1 -- conclusion about focus coordinates\n  := by",
       "tag": "statement",
       "source": "d_3k",
       "proofs": []

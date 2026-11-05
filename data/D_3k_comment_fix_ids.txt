@@ -1,0 +1,49 @@
+id	theorem_name	last_line
+8069587c	age_ratio_10	B = 2 * C          -- ratio of B :C is 2 :1 := by
+c837f420	arithmetic_sequence_properties_9	(∃ a b  : ℝ, ∀ n  : ℕ, n > 0 → Sₙ n / n = a + (n - 1) * b) -- {Sₙ/n} is arithmetic := by
+fa51316d	bottle_cost_differences	∧ Y_per_cap = 1/30      -- $0.0333... := by
+25024d30	circle_central_symmetry	dist X₁ Q₁ = R -- X₁ is on circle S₁ := by
+fb609c33	circle_line_intersection_89	(∃ m₀  : ℝ, m₀ = -3/4) -- Value of m for shortest chord := by
+cc2e08b6	circle_tangency_existence_7	-- := by
+df6c77e1	cyclist_start_time	v * start_t = x -- distance equation := by
+d80d8bb6	decimal_320_properties	precision = 3            -- accurate to the thousandth place := by
+f21c89b0	ellipse_chord_midpoint_4	line E.1 E.2 ∧ line F.1 F.2 -- both points lie on the line := by
+284d463a	equilateral_perpendicular_locus	dot M B C / Real.sqrt (norm_sq M B * norm_sq M C) = -Real.sqrt 3 / 2  -- BMC is 150° := by
+7847a2a5	exp_function_properties_6	(∀ k  : ℝ, (k > 1 ↔ ∀ t ∈ Set.Icc 0 1, f (t^2 - 2*t) + f (2*t^2 - k) > 0)) -- Part 3 := by
+0d4f09f3	fraction_condition	(∃ x  : ℝ, 1/x < 1 ∧ ¬(x > 1))  -- not necessary := by
+e64f0bab	garden_animals_count	(total_legs - rabbits_legs) / 2 = 6  -- Number of ducks is 6 := by
+3e62049c	geometric_sequence_and_sum_15	(∀ n, ∑ k in Finset.range n, a (k + 2) * (k + 1) = 2^(n + 1) * (n - 1) + 2) -- Part 2 := by
+7e564184	geometric_sequence_condition	∀ n  : ℕ, n > 0 → a₁ * q^n > a₁ * q^(n-1)     -- then conclusion holds := by
+dc2d2e7b	hex_grid_min_removal	∀ k  : ℕ, k < min_removal → ∃ triangle  : Bool, triangle = true -- necessary condition := by
+4429adae	hyperbola_condition_39	¬(∀ m  : ℝ, isHyperbola m → m > 3)   -- not necessary := by
+631925c2	hyperbola_foci_coords_2	(c, 0) = (Real.sqrt 7, 0) -- focal coordinates := by
+6080f954	impossible_speed_improvement	(1 / new_speed = 1 / initial_speed - time_reduction) -- Time reduction equation := by
+0a70c880	inv_less_one_necessary_not_sufficient	∃ a  : ℝ, 1/a < 1 ∧ ¬(a > 1)   -- not sufficient := by
+49011bb8	inversion_similar_triangles	(OA' / OB' = OB / OA) -- then the ratios of sides are equal := by
+1d439dbb	island_ratio	: S = H / 2                   -- := by
+65eb5390	lamp_game_first_player_wins	(∀ x  : Fin (2^n), x ≠ matching x) -- ensures valid moves := by
+28691bb8	larry_river_problem	(r + v) = d / 14.4 -- rowing speed with current equals distance/time := by
+1d26e3c1	lean_workbook_49122_3	: (p - q) * 4 = 16  -- Number of problems left to grade := by
+606d568f	ln_abs_properties_2	(0 < x → 0 < y → x < y → Real.log (|x|) < Real.log (|y|)) -- increasing on (0,+∞) := by
+d814bd4e	machine_problem	-- := by
+42d5d5bf	moons_median_is_three	(middle₁ + middle₂) / 2 = 3  -- median formula := by
+3eac6e2b	only_statement_one_is_correct	n ≠ 4)  -- Statement 4 is incorrect := by
+2b8013c7	parabola_focus_15	focus.1 = 0 ∧ focus.2 = 1 -- conclusion about focus coordinates := by
+4c68fdf9	perpendicular_line_through_center	line2 (-1) 0 -- line2 passes through center := by
+fcf0cc7b	preimage_point	(∀ p  : ℝ × ℝ, f p = target → p = preimage) -- uniqueness := by
+da696dea	quadratic_with_complex_root_26	p z = 0                         -- z is a root of p := by
+e5bc4aba	quadrilateral_reflection_property	(∃ (inside  : Bool), inside = true) -- R is inside the quadrilateral := by
+5b4864b3	rotation_exists_for_skew_lines	A' ∈ (β ∪ {x | ∃ y ∈ β, y = x})) -- A' can be obtained by reflection over β := by
+f012f652	sequence_problem_92	(∀ k > 0, T k = Real.sqrt (4*k + 2) - Real.sqrt 2)  -- Formula for T_n := by
+29447867	shooter_events	(∃ x  : ℕ, x ∉ exact3 ∧ x ∉ exact4) -- not opposing := by
+8af389c9	shopping_tax_problem_9	C = 0.5 -- The conclusion we want to prove := by
+d9e24455	sine_shift_symmetry_2	(∀ m'  : ℝ, m' > 0 ∧ m' < m → ¬(∀ x  : ℝ, f (x + m') = f (-x + m'))) -- minimality := by
+4568aa94	speed_limit_and_monitor_coincidence	(∀ n m  : ℕ, speed_limit_seq n ≠ k ∨ monitor_seq m ≠ k)) -- no other coincidences before 55 km := by
+421d0b6f	square_fold_distance_3	Real.sqrt (2 * y^2) = 2 * Real.sqrt 6 -- distance moved is 2√6 := by
+b3aa3373	stones_game_2	a ≠ 0 ∧ b ≠ 0       -- boxes are non-empty := by
+708453c3	store_visits_problem	(Finset.filter (fun i => visit_distribution i = 2) (Finset.range total_visitors)).card = two_store_visitors -- 8 people visited exactly 2 stores := by
+fdb4f759	tangent_circles_perpendicular_2	x_A = x_P -- conclusion : A and P have same x-coordinate := by
+f1bdb90e	tangent_line_equation_2	y - P.2 = 4 * (x - P.1)        -- satisfy point-slope form := by
+1ec79f8c	test_scores_problem_11	(scores1.sum + a + b) / 6 = avg_final -- Average is 85 := by
+f79df3ab	three_digit_square_palindrome_ending_six	(n / 100 = n % 10) -- palindrome property for three digits := by
+e0911276	trading_profit_percentage_3	profit / P = 0.62 -- profit percentage is 62% := by
