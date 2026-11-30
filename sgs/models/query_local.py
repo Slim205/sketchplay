@@ -74,6 +74,13 @@ def process_chunk_on_gpu(chunk_data):
 
         # Set CUDA_VISIBLE_DEVICES to only show the specific GPU for this subprocess
         os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
+        # Give each concurrent GPU worker a distinct vLLM port base. Without this,
+        # vLLM's get_open_port() binds to port 0 (random free) with a TOCTOU race,
+        # so two of the 8 concurrent workers occasionally grab the same port ->
+        # "EADDRINUSE: address already in use" / "Engine core initialization failed".
+        # With VLLM_PORT set, vLLM starts here and increments past any taken port,
+        # fixing both the race and lingering ports from a prior iteration.
+        os.environ["VLLM_PORT"] = str(30000 + gpu_id * 100)
 
         # Set the GPU for this process
         torch.cuda.set_device(
@@ -86,6 +93,7 @@ def process_chunk_on_gpu(chunk_data):
             dtype=model_config.dtype,
             gpu_memory_utilization=0.9,  # Use most of the GPU memory
             seed=seed,
+            max_model_len=model_config.max_tokens,
         )
 
         sampling_params = SamplingParams(
@@ -111,11 +119,33 @@ def process_chunk_on_gpu(chunk_data):
                 conversations = [
                     [{"role": "user", "content": prompt}] for prompt in chunk_prompts
                 ]
-            results = vllm_model.chat(conversations, sampling_params=sampling_params)
+
+            prefill = getattr(model_config, "prefill", "") or ""
+            if prefill:
+                # Assistant-turn PREFILL (decomposition sketch generator): apply the chat
+                # template ourselves up to the assistant opener, append the prefill, and use
+                # plain generate so the first sampled token continues the prefilled lemma.
+                # Only reached when model_config.prefill is set -> other configs unaffected.
+                tokenizer = vllm_model.get_tokenizer()
+                templated_prompts = [
+                    tokenizer.apply_chat_template(
+                        conversation, tokenize=False, add_generation_prompt=True
+                    )
+                    + prefill
+                    for conversation in conversations
+                ]
+                results = vllm_model.generate(
+                    templated_prompts, sampling_params=sampling_params
+                )
+            else:
+                results = vllm_model.chat(conversations, sampling_params=sampling_params)
         else:
             results = vllm_model.generate(
                 chunk_prompts, sampling_params=sampling_params
             )
+
+        # Non-empty only for the prefill path; prepended so the extractor sees the opener.
+        prefill = getattr(model_config, "prefill", "") or ""
 
         # Extract token counts from the results
         query_results = []
@@ -127,7 +157,7 @@ def process_chunk_on_gpu(chunk_data):
 
             query_results.append(
                 QueryResult(
-                    response_text=result.outputs[0].text,
+                    response_text=prefill + result.outputs[0].text,
                     input_token_count=input_token_count,
                     output_token_count=output_token_count,
                     is_error=False,
@@ -140,8 +170,13 @@ def process_chunk_on_gpu(chunk_data):
         return query_results
 
     except Exception as e:
+        # Re-raise as a PLAIN RuntimeError so the real message (e.g. a vLLM/pydantic
+        # ValidationError that holds an unpicklable ArgsKwargs) survives the ProcessPoolExecutor
+        # pickle boundary, instead of being masked as "cannot pickle ArgsKwargs" in the parent.
+        import traceback
+
         print(f"Error in GPU {gpu_id} subprocess: {e}")
-        raise
+        raise RuntimeError(f"{type(e).__name__}: {e}\n{traceback.format_exc()}") from None
     finally:
         # Explicit cleanup (though OS will handle it anyway)
         try:
@@ -381,6 +416,7 @@ class QueryWorkerToServerTask(SubmititWorker):
         if gpu_id is not None:
             # Set CUDA_VISIBLE_DEVICES to only show the specific GPU for this subprocess
             os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
+            os.environ["VLLM_PORT"] = str(30000 + gpu_id * 100)
             # Set the GPU for this process
             torch.cuda.set_device(
                 0

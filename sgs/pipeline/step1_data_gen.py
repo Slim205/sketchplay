@@ -62,6 +62,7 @@ from sgs.verification.verify_client import (
     verify_lean_code,
     VerificationOutput,
 )
+from sgs.verification.verify_across_node import verify_across_node
 from sgs.pipeline.config import StatementSelectionMode
 from sgs.data.dataset_types import (
     ProverDataset,
@@ -197,7 +198,11 @@ def data_gen(
     prover_dataset_save_path: Optional[str] = None,
     verification_resources_config: Optional[ResourcesConfig] = None,
     num_master_verification_workers: int = 0,
+    verification_memory_limit: int = -1,
     pipeline_proving_and_verification: bool = False,
+    across_node: bool = False,
+    across_node_dir: str = "results_temp",
+    across_node_poll_seconds: int = 300,
     wandb_run: Optional[wandb.sdk.wandb_run.Run] = None,
 ) -> IterationMetadata:
     """
@@ -567,6 +572,7 @@ def data_gen(
             num_master_verification_workers=num_master_verification_workers,
             iteration=iteration,
             verifier_timeout=verifier_timeout,
+            verification_memory_limit=verification_memory_limit,
             wandb_run=wandb_run,
         )
         # Align downstream expectations used later (iteration metadata + util aggregation)
@@ -841,13 +847,23 @@ def data_gen(
         verification_outputs: List[VerificationOutput]
         verification_reports: List[UtilizationReport]  # type: ignore
 
-        verification_outputs, verification_reports = verify_lean_code(
-            verifier_address=verifier_address,
-            lean_code=all_lean_files,
-            resources_config=verification_resources_config,
-            timeout=verifier_timeout,
-            master_num_workers=num_master_verification_workers,
-        )
+        if across_node:
+            # Don't verify on this (GPU) node: dump lean files, poll for verdicts
+            # written back by the separate CPU verifier job.
+            verification_outputs, verification_reports = verify_across_node(
+                lean_code=all_lean_files,
+                iteration=iteration,
+                across_node_dir=across_node_dir,
+                poll_seconds=across_node_poll_seconds,
+            )
+        else:
+            verification_outputs, verification_reports = verify_lean_code(
+                verifier_address=verifier_address,
+                lean_code=all_lean_files,
+                resources_config=verification_resources_config,
+                timeout=verifier_timeout,
+                master_num_workers=num_master_verification_workers,
+            )
         end_verification_time = time.time()
 
         log_utilization_report_timings(
@@ -1163,9 +1179,30 @@ def data_gen(
                 conjecture.conjecture, proof.proof_str, proof.is_correct
             )
 
+    # Logical-structure metrics over the conjecturer-training slice
+    # (conjectures_selected_for_training_conjecturer = the 0 < solve_rate <= p70
+    # examples that actually train the conjecturer). Simple unicode-substring
+    # detection of the Lean connectives, matching the repo's analysis convention.
+    _train_conjs = conjectures_selected_for_training_conjecturer
+    _n_train = len(_train_conjs)
+
+    def _pct_with(sym: str) -> float:
+        if _n_train == 0:
+            return 0.0
+        return 100.0 * sum(1 for c in _train_conjs if sym in (c.conjecture or "")) / _n_train
+
+    conjecture_structure_metrics = {
+        "conjectures/num_conjecturer_train_examples": _n_train,
+        "conjectures/pct_with_disjunction": _pct_with("∨"),
+        "conjectures/pct_with_conjunction": _pct_with("∧"),
+        "conjectures/pct_with_forall": _pct_with("∀"),
+        "conjectures/pct_with_exists": _pct_with("∃"),
+    }
+
     log_data(
         wandb_run,
         {
+            **conjecture_structure_metrics,
             f"iteration_{iteration}/pipeline_data_samples/step_4_provable_statements": statement_table,
             f"iteration_{iteration}/pipeline_data_samples/step_4_provable_conjectures": conjecture_table,
             "data_gen/num_provable_statements": len(provable_statements),

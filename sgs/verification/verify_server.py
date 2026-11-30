@@ -39,7 +39,7 @@ class VerifyServer(TaskServer):
             self.workers.append(job)
 
     # This is a fast and dirty solution
-    def launch_master_worker(self, num_workers: int) -> None:
+    def launch_master_worker(self, num_workers: int, memory_limit: int = -1) -> None:
         """
         Launches a worker as a subprocess on the master machine.
         """

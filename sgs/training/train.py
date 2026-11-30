@@ -52,9 +52,16 @@ def finetune_model(
         if os.path.exists(model_config.model_name):
             shutil.copytree(model_config.model_name, model_save_path)
         else:
-            print(f"Input model path does not exist: {model_config.model_name}")
-            print(f"So we will just create an empty dir at the target")
+            # model_name is an HF repo id (e.g. the base model at iter 0), NOT a local path. An empty
+            # dir here makes the NEXT iteration's vLLM load fail with a masked "cannot pickle
+            # ArgsKwargs" (see sgs-pickle-argskwargs-crash). Materialize the real model so "no
+            # training data this iteration" (e.g. completeness_hard cold-start: 0 complete sketches)
+            # becomes a safe no-op that just keeps the current model.
+            from huggingface_hub import snapshot_download
+
+            print(f"Input model is an HF repo id: {model_config.model_name}; materializing snapshot to {model_save_path}")
             os.makedirs(model_save_path, exist_ok=True)
+            snapshot_download(repo_id=model_config.model_name, local_dir=model_save_path)
 
         return result
 

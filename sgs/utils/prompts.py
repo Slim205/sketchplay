@@ -95,6 +95,67 @@ def get_deepseek_prover_v2_conjecturer_prompt(
 
 
 # ------------------------------------------------------------
+# Decomposition sketch generator (used ONLY by the sketch-decomposition pipeline)
+# ------------------------------------------------------------
+
+# DeepSeek-Prover-V2 is SFT'd to PROVE, so with an empty assistant turn it ignores the
+# "emit standalone lemmas" instruction and re-proves the target directly (nothing to
+# decompose). Prefilling the assistant turn with ```` ```lean4\nlemma ```` forces the first
+# emitted token to open a lemma declaration. Leaving the turn empty collapses valid sketches
+# to ~0, so the prefill is REQUIRED. See assets/prompt.md.
+SKETCH_GENERATOR_PREFILL = "```lean4\nlemma "
+
+NO_SKETCH_FOUND_TAG = "NO SKETCH FOUND"
+
+
+def get_deepseek_prover_v2_sketch_prompt(
+    *,
+    seed_theorem: str,
+    conjecturer_config: ConjecturerConfig,
+    seed_proof: Optional[str] = None,
+) -> str:
+    """Prompt the (frozen) generator to DECOMPOSE the target into standalone helper lemmas
+    plus a glue theorem. ``seed_theorem`` is the formal target (header + theorem). Paired with
+    ``SKETCH_GENERATOR_PREFILL`` on the assistant turn.
+    """
+    prompt = (
+        "You are a proof planner. Decompose the proof of the target theorem into standalone\n"
+        "helper LEMMAS and then GLUE them into a proof of the target.\n\n"
+        "Output rules:\n"
+        "- First, output 3 to 5 top-level `lemma` declarations, each ending in `:= by sorry`. Do NOT prove\n"
+        "  them. Each lemma is self-contained (declares its own variables and hypotheses) and states one\n"
+        "  step of the proof; together they should let the target be proved by simply combining them.\n"
+        "- Then, output the target `theorem` with a GLUE proof that combines the helper lemmas. Reference\n"
+        "  the helper lemmas BY NAME: `exact lemmaName ...`, `have h := lemmaName ...`, `apply lemmaName`.\n"
+        "  The glue is a REGROUPING of the lemmas, not a direct proof.\n"
+        "  Reproduce the target theorem's signature EXACTLY as given above (same name, binders,\n"
+        "  hypotheses and goal) - do NOT rename, reorder, weaken, add, or move hypotheses into the goal.\n"
+        "- The target theorem proof must contain NO `sorry`. Keep the helper lemmas unchanged (still\n"
+        "  `:= by sorry`) above the theorem.\n"
+        "- Output a single ```lean4 code block containing the `lemma ... := by sorry` declarations followed\n"
+        "  by the target theorem and its glue proof.\n\n"
+        "Target theorem:\n"
+        "```lean4\n"
+        f"{seed_theorem}\n"
+        "```\n"
+    )
+    return prompt
+
+
+def extract_sketch_deepseek_v2(generation: str) -> str:
+    """Return the LAST ```lean4 fenced block of a sketch generation (helper lemmas + glue), or
+    NO_SKETCH_FOUND_TAG. The block is parsed downstream by sgs.utils.sketch_parse."""
+    import re as _re
+
+    blocks = _re.findall(r"```lean4?\s*\n(.*?)```", generation or "", _re.DOTALL)
+    if not blocks:
+        blocks = _re.findall(r"```\s*\n(.*?)```", generation or "", _re.DOTALL)
+    if not blocks:
+        return NO_SKETCH_FOUND_TAG
+    return blocks[-1].strip()
+
+
+# ------------------------------------------------------------
 # Prompt output parsing utils
 # ------------------------------------------------------------
 

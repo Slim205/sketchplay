@@ -27,6 +27,25 @@ from sgs.models.query import QueryServer
 from sgs.verification.verify_server import VerifyServer
 
 
+# Substrings that indicate a Lean verification failed because it hit the memory
+# cap (RLIMIT_AS) / ran out of memory, rather than a normal proof error or timeout.
+MEMORY_ERROR_PATTERNS = (
+    "bad_alloc",
+    "cannot allocate memory",
+    "failed to create thread",
+    "out of memory",
+)
+
+
+def _is_memory_error(output) -> bool:
+    """Best-effort: does this verification output look like an OOM / memory-cap hit?"""
+    try:
+        text = json.dumps(output).lower()
+    except Exception:
+        text = str(output).lower()
+    return any(pat in text for pat in MEMORY_ERROR_PATTERNS)
+
+
 def run_pipeline_proving_and_verification(
     target_statements: List[Statement],
     conjectures: List[Conjecture],
@@ -37,6 +56,7 @@ def run_pipeline_proving_and_verification(
     num_master_verification_workers: int,
     iteration: int,
     verifier_timeout: int = 500,
+    verification_memory_limit: int = -1,
     wandb_run=None,
 ):
     """
@@ -198,9 +218,11 @@ def run_pipeline_proving_and_verification(
                     ):
                         print(
                             f"Launching {num_master_verification_workers} master verification workers"
+                            f" (per-worker memory_limit={verification_memory_limit} GB)"
                         )
                         verify_server.launch_master_worker(  # type: ignore
-                            num_master_verification_workers
+                            num_master_verification_workers,
+                            memory_limit=verification_memory_limit,
                         )  # type: ignore
                     verify_workers_launched = True
 
@@ -404,6 +426,24 @@ def run_pipeline_proving_and_verification(
             num_timeout_errors = sum(
                 1 for t in verification_times if t > (verifier_timeout - 0.5)
             )
+            # Of the system errors, how many are out-of-memory hits (RLIMIT_AS / bad_alloc)
+            # vs other system errors? This tells us if the memory cap is being hit.
+            num_memory_errors = sum(
+                1
+                for v in verification_verdicts
+                if v.system_error and _is_memory_error(v.output)
+            )
+            num_other_system_errors = num_system_errors - num_memory_errors
+            total_verified = max(
+                1, len(statement_lean_files) + len(conjecture_lean_files)
+            )
+            print(
+                f"[verification stats] iteration={iteration} "
+                f"total={total_verified} "
+                f"timeouts={num_timeout_errors} "
+                f"memory_hits={num_memory_errors} "
+                f"other_system_errors={num_other_system_errors}"
+            )
 
             # Timing and throughput (best-effort; prover/verify overlap in pipeline)
             total_prompts = len(all_prompts)
@@ -519,12 +559,18 @@ def run_pipeline_proving_and_verification(
                     # Verification stats
                     "data_gen/num_verification_system_errors": num_system_errors,
                     "data_gen/num_verification_timeout_errors": num_timeout_errors,
+                    "data_gen/num_verification_memory_errors": num_memory_errors,
+                    "data_gen/num_verification_other_system_errors": num_other_system_errors,
                     "data_gen/prop_verification_errors": (
                         num_system_errors
                         / max(1, len(statement_lean_files) + len(conjecture_lean_files))
                     ),
                     "data_gen/prop_verification_timeout_errors": (
                         num_timeout_errors
+                        / max(1, len(statement_lean_files) + len(conjecture_lean_files))
+                    ),
+                    "data_gen/prop_verification_memory_errors": (
+                        num_memory_errors
                         / max(1, len(statement_lean_files) + len(conjecture_lean_files))
                     ),
                     # Summary

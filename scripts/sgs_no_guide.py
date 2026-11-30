@@ -48,6 +48,12 @@ def run_experiment(
     training_config.prover_learning_rate = lr
     training_config.conjecturer_learning_rate = lr
     training_config.batch_size = 32
+    # ZeRO-2 (NOT ZeRO-3): ZeRO-2 saves consolidated HF weights that vLLM can load
+    # for the next iteration's generation. ZeRO-3 trained fine but saved *sharded*
+    # weights -> the train->generate handoff failed ("model_conjecturer not found").
+    # The original 40GB ZeRO-2 OOM was marginal fragmentation; it's fixed by
+    # PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True (set in run_sgs.sh).
+    training_config.zero_stage = 2
     training_config.reset_trainer = True
 
     training_resource_config = get_local_running_config()
@@ -60,7 +66,11 @@ def run_experiment(
     pipeline_config = PipelineConfig(
         save_data_extension="pkl",
         eval_init_model=False,
-        num_master_verification_workers=110,
+        # 32 UNCAPPED verification workers: still well within the 886 GiB / 96 vCPU
+        # node (32 concurrent Lean ~ a few GB each), no per-worker memory cap (cap
+        # could kill the long-lived worker mid-proof and deadlock the verify server).
+        num_master_verification_workers=32,
+        verification_memory_limit=-1,
         pipeline_proving_and_verification=True,
         eval_in_seperate_job=False,
         eval_gen_resources_config=eval_gen_resource_config,
@@ -79,6 +89,9 @@ def run_experiment(
         num_train_examples=None,
         conjecture_multiplier=None,
         prover_model_config=prover_config,
+        # Run on a random subsample of 1000 target statements per iteration
+        # (instead of the full ~3.2k D_3K set)
+        # subsample_target_statements=1000,
         # Conjecturer
         conjectures_per_statement=conjectures_per_statement,
         conjecturer_model_config=conjecturer_config,
@@ -88,6 +101,7 @@ def run_experiment(
         guide_config=guide_config,
         # Verification
         verification_address="server",
+        verifier_timeout=300,
         eval_every=200,
         # Pipeline level
         pipeline_class="PipelineRunnerStandard",  # We eval() this to instantiate the pipeline

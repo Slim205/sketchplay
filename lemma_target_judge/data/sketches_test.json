@@ -1,0 +1,1448 @@
+[
+ {
+  "id": "it0_000",
+  "iteration": 0,
+  "seed_id": "39cb628b",
+  "target": "theorem solution_system_61 (b  : ℝ) (h_b  : b ≠ 0) (x y z  : ℝ)\n  (h1  : 3*x*y*z - x^3 - y^3 - z^3 = b^3)\n  (h2  : x + y + z = 2*b)\n  (h3  : x^2 + y^2 - z^2 = b^2)  : \n  z = 0 ∧ x*y = (3/2)*b^2 := by",
+  "lemmas": [
+   "lemma  key_lemma_1 (b  : ℝ) (h_b  : b ≠ 0) (x y z  : ℝ)\n  (h1  : 3*x*y*z - x^3 - y^3 - z^3 = b^3)\n  (h2  : x + y + z = 2*b)\n  (h3  : x^2 + y^2 - z^2 = b^2)  : \n  z = 0 := by",
+   "lemma  key_lemma_2  (b  : ℝ) (h_b  : b ≠ 0) (x y z  : ℝ)\n  (h1  : 3*x*y*z - x^3 - y^3 - z^3 = b^3)\n  (h2  : x + y + z = 2*b)\n  (h3  : x^2 + y^2 - z^2 = b^2)  (h4 : z = 0) : \n  x*y = (3/2)*b^2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_001",
+  "iteration": 0,
+  "seed_id": "170ea7b0",
+  "target": "theorem lean_workbook_plus_36928_7  (k  : ℝ)\n  (h₀  : ∀ x, k * x^2 + 2 * k * x - 1 < 0)  :\n  -1 < k ∧ k ≤ 0 := by",
+  "lemmas": [
+   "lemma  lemma1 (k  : ℝ)  (h₀ : ∀ x, k * x^2 + 2 * k * x - 1 < 0) :  -1 < k := by",
+   "lemma  lemma2 (k  : ℝ)  (h₀ : ∀ x, k * x^2 + 2 * k * x - 1 < 0) : k ≤ 0 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_002",
+  "iteration": 0,
+  "seed_id": "152a9eb4",
+  "target": "theorem lean_workbook_plus_60586_2  (r  : ℝ)\n  (t  : ℝ)\n  (h₀  : r * t = 15 / 5280)\n  (h₁  : (r + 6) * (t - 1 / 4) = 15 / 5280)\n  (h₂  : 1 / 4 ≠ 0)\n  (h₃  : r ≠ 0)\n  (h₄  : t ≠ 0)  :\n  r = 12 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_60586_2_lemma_1 {r t : ℝ} (h₀ : r * t = 15 / 5280) (h₁ : (r + 6) * (t - 1 / 4) = 15 / 5280) (h₂ : 1 / 4 ≠ 0) (h₃ : r ≠ 0) (h₄ : t ≠ 0) : r = 12 := by",
+   "lemma  lean_workbook_plus_60586_2_lemma_2 {r t : ℝ} (h₀ : r * t = 15 / 5280) (h₁ : (r + 6) * (t - 1 / 4) = 15 / 5280) (h₂ : 1 / 4 ≠ 0) (h₃ : r ≠ 0) (h₄ : t ≠ 0) : t = 1 / 352 := by",
+   "lemma  lean_workbook_plus_60586_2_lemma_3 {r t : ℝ} (h₀ : r * t = 15 / 5280) (h₁ : (r + 6) * (t - 1 / 4) = 15 / 5280) (h₂ : 1 / 4 ≠ 0) (h₃ : r ≠ 0) (h₄ : t ≠ 0) : r = 12 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_003",
+  "iteration": 0,
+  "seed_id": "054567e5",
+  "target": "theorem sqrt_seven_plus_three_power_six_floor  : ⌊(Real.sqrt 7 + Real.sqrt 3)^6⌋ = 7039 := by",
+  "lemmas": [
+   "lemma  h1 : (Real.sqrt 7 + Real.sqrt 3)^2 = 10 + 2 * Real.sqrt 21 := by",
+   "lemma h2 : (Real.sqrt 7 + Real.sqrt 3)^6 ≥ 7039 := by",
+   "lemma h3 : (Real.sqrt 7 + Real.sqrt 3)^6 < 7040 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_004",
+  "iteration": 0,
+  "seed_id": "6bdbcec6",
+  "target": "theorem lean_workbook_15965  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = x^2 + x * Real.sin x + Real.cos x)\n  (h₁  : ∀ x, x^2 + x * Real.sin x + Real.cos x = b ↔ x = a)  :\n  a = 0 ∧ b = 1 := by",
+  "lemmas": [
+   "lemma  l1 (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = x^2 + x * Real.sin x + Real.cos x)\n  (h₁  : ∀ x, x^2 + x * Real.sin x + Real.cos x = b ↔ x = a) :\n  ∀ x, f x = x^2 + x * Real.sin x + Real.cos x := by",
+   "lemma l2 (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = x^2 + x * Real.sin x + Real.cos x)\n  (h₁  : ∀ x, x^2 + x * Real.sin x + Real.cos x = b ↔ x = a) :\n   a = 0 := by",
+   "lemma l3 (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = x^2 + x * Real.sin x + Real.cos x)\n  (h₁  : ∀ x, x^2 + x * Real.sin x + Real.cos x = b ↔ x = a) :\n   b = 1 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_005",
+  "iteration": 0,
+  "seed_id": "00ab549a",
+  "target": "theorem quadratic_inequality_range_85 {k  : ℝ} \n  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : \n  -3 < k ∧ k ≤ 0 := by",
+  "lemmas": [
+   "lemma  quadratic_inequality_range_85_aux₁  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : (-3) < k := by",
+   "lemma quadratic_inequality_range_85_aux₂  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : k ≤ 0 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_006",
+  "iteration": 0,
+  "seed_id": "1a25d269",
+  "target": "theorem log_exp_relationship_4 (x  : ℝ) (h  : x < 0)  : \n  Real.log 2 + Real.log 5 > Real.exp x := by",
+  "lemmas": [
+   "lemma  exp_neg_x_lt_one (x : ℝ) (h : x < 0) : Real.exp (-x) < 1 := by",
+   "lemma log_two_add_log_five_gt_one : Real.log 2 + Real.log 5 > 1 := by",
+   "lemma exp_neg_x_lt_one' (x : ℝ) (h : x < 0) : Real.exp (-x) < 1 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_007",
+  "iteration": 0,
+  "seed_id": "2da78380",
+  "target": "theorem linear_divisibility \n    (p  : ℕ) (hp  : Nat.Prime p) \n    (a b α β  : ℕ) \n    (hα  : (a * α + b) % p = 0)\n    (hβ  : (a * β + b) % p = 0)\n    (h_diff  : (α - β) % p ≠ 0)  : \n    (a % p = 0) ∧ (b % p = 0) ∧ (∀ x  : ℕ, (a * x + b) % p = 0) := by",
+  "lemmas": [
+   "lemma  linear_divisibility_lemma_1 (p  : ℕ) (hp  : Nat.Prime p)  (a b α β  : ℕ) (hα  : (a * α + b) % p = 0)\n     (hβ  : (a * β + b) % p = 0) (h_diff : (α - β) % p ≠ 0)  : a % p = 0 := by",
+   "lemma linear_divisibility_lemma_2 (p  : ℕ) (hp  : Nat.Prime p)  (a b α β  : ℕ) (hα  : (a * α + b) % p = 0)\n     (hβ  : (a * β + b) % p = 0) (h_diff : (α - β) % p ≠ 0)  : b % p = 0 := by",
+   "lemma linear_divisibility_lemma_3 (p  : ℕ) (hp  : Nat.Prime p)  (a b α β  : ℕ) (hα  : (a * α + b) % p = 0)\n     (hβ  : (a * β + b) % p = 0) (h_diff : (α - β) % p ≠ 0)  : ∀ x  : ℕ, (a * x + b) % p = 0 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_008",
+  "iteration": 0,
+  "seed_id": "f93d8c8c",
+  "target": "theorem parabola_intersection_ratio_5\n    (p  : ℝ) (A B F O  : ℝ × ℝ)\n    (hp  : p > 0)\n    (hF  : F = (p, 0)) -- Focus position\n    (hO  : O = (0, 0)) -- Origin position\n    (hAF  : ‖A - F‖ = 8 * ‖O - F‖) -- Given condition\n    (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → \n      ‖P - F‖ = ‖P - ((-p), 0)‖) -- Parabola definition\n    (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) -- A is on parabola\n    (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) -- B is on parabola\n     : ‖A - F‖ / ‖B - F‖ = 2/3 := by",
+  "lemmas": [
+   "lemma  lemma1\n  (p  : ℝ) (A B F O  : ℝ × ℝ)\n  (hp  : p > 0)\n  (hF  : F = (p, 0)) \n  (hO  : O = (0, 0))\n  (hAF  : ‖A - F‖ = 8 * ‖O - F‖)\n  (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖)\n  (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1})\n  (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) \n  : ‖A - F‖ = 8 * ‖O - F‖ := by",
+   "lemma lemma2\n  (p  : ℝ) (A B F O  : ℝ × ℝ)\n  (hp  : p > 0)\n  (hF  : F = (p, 0)) \n  (hO  : O = (0, 0))\n  (hAF  : ‖A - F‖ = 8 * ‖O - F‖)\n  (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖)\n  (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1})\n  (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) \n  : ‖B - F‖ ≠ 0 := by",
+   "lemma lemma3\n  (p  : ℝ) (A B F O  : ℝ × ℝ)\n  (hp  : p > 0)\n  (hF  : F = (p, 0)) \n  (hO  : O = (0, 0))\n  (hAF  : ‖A - F‖ = 8 * ‖O - F‖)\n  (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖)\n  (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1})\n  (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) \n  : ‖A - F‖ / ‖B - F‖ = 2/3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_009",
+  "iteration": 0,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  helper_ratio_sum_inequality_1 {α β a b : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β) :\n     b/a + a/b ≤ β/α + α/β := by",
+   "lemma  helper_ratio_sum_inequality_2 {α β a b : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β) :\n     (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_010",
+  "iteration": 0,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  helper1 (α β a b : ℝ) (hα_pos : 0 < α) (hβ_pos : 0 < β) (hαβ : α ≤ β)\n    (ha_bounds : α ≤ a ∧ a ≤ β) (hb_bounds : α ≤ b ∧ b ≤ β) : b/a + a/b ≤ β/α + α/β := by",
+   "lemma  helper2 (α β a b : ℝ) (hα_pos : 0 < α) (hβ_pos : 0 < β) (hαβ : α ≤ β)\n    (ha_bounds : α ≤ a ∧ a ≤ β) (hb_bounds : α ≤ b ∧ b ≤ β) :\n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+   "lemma  helper3 (α β a b : ℝ) (hα_pos : 0 < α) (hβ_pos : 0 < β) (hαβ : α ≤ β)\n    (ha_bounds : α ≤ a ∧ a ≤ β) (hb_bounds : α ≤ b ∧ b ≤ β) :\n    b/a + a/b ≤ β/α + α/β ∧ (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it0_011",
+  "iteration": 0,
+  "seed_id": "335ba627",
+  "target": "theorem parabola_properties_12\n  (a b c m n  : ℝ)\n  (h_neg_a  : a < 0)\n  (h_neg_c  : c < 0)\n  (h_n_ge_3  : n ≥ 3)\n  (h_points  : 1 = a + b + c ∧ 0 = a * m ^ 2 + b * m + c ∧ 0 = a * n ^ 2 + b * n + c)  :\n  (4 * a * c - b ^ 2 < 4 * a) ∧\n  (n = 3 → (a * 2 ^ 2 + b * 2 + c > 1)) ∧\n  ((b ^ 2 = 4 * a * c) → (0 < m ∧ m ≤ 1/3)) := by",
+  "lemmas": [
+   "lemma  key_ineq₁ (a b c m n : ℝ) (h₁ : a < 0) (h₂ : c < 0) (h₃ : n ≥ 3) (h₄ : 1 = a + b + c) (h₅ : 0 = a * m ^ 2 + b * m + c) (h₆ : 0 = a * n ^ 2 + b * n + c) : 4 * a * c - b ^ 2 < 4 * a := by",
+   "lemma  key_ineq₂ (a b c m n : ℝ) (h₁ : a < 0) (h₂ : c < 0) (h₃ : n ≥ 3) (h₄ : 1 = a + b + c) (h₅ : 0 = a * m ^ 2 + b * m + c) (h₆ : 0 = a * n ^ 2 + b * n + c) : (n = 3 → (a * 2 ^ 2 + b * 2 + c > 1)) := by",
+   "lemma  key_ineq₃ (a b c m n : ℝ) (h₁ : a < 0) (h₂ : c < 0) (h₃ : n ≥ 3) (h₄ : 1 = a + b + c) (h₅ : 0 = a * m ^ 2 + b * m + c) (h₆ : 0 = a * n ^ 2 + b * n + c) : (b ^ 2 = 4 * a * c → (0 < m ∧ m ≤ 1/3)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_012",
+  "iteration": 0,
+  "seed_id": "2b32314c",
+  "target": "theorem trig_problem_24 (θ  : ℝ) (h  : tan (θ) = 2)  : \n  let tanSum  := tan (θ + Real.pi/4)\n  let expr  := sin (2*θ)/(sin θ^2 + sin θ * cos θ + cos (2*θ))\n  tanSum = -3 ∧ expr = 4/3 := by",
+  "lemmas": [
+   "lemma  trig_problem_24_lemma1 (θ : ℝ) (h : tan θ = 2) : tan (θ + Real.pi/4) = -3 := by",
+   "lemma  trig_problem_24_lemma2 (θ : ℝ) (h : tan θ = 2) : sin (2 * θ) / (sin θ ^ 2 + sin θ * cos θ + cos (2 * θ)) = 4 / 3 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_013",
+  "iteration": 0,
+  "seed_id": "e7a7ade3",
+  "target": "theorem tetrahedron_height_bound\n    (d e f  : ℝ) -- three edges meeting at right angles\n    (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) -- positivity conditions\n    (m  : ℝ) -- height of tetrahedron\n    (R  : ℝ) -- circumradius of base triangle\n    (h_R_pos  : R > 0) -- positivity of circumradius\n    (h_m  : m = (d * e * f)/(6 * T)) -- relation between volume and height\n    (h_R  : R = (a * b * c)/(4 * T)) -- relation between circumradius and sides\n    (h_a  : a = Real.sqrt (e^2 + f^2)) -- side a relation\n    (h_b  : b = Real.sqrt (d^2 + f^2)) -- side b relation\n    (h_c  : c = Real.sqrt (d^2 + e^2)) -- side c relation\n     : m ≤ R/Real.sqrt 2 := by",
+  "lemmas": [
+   "lemma  helper_lemma_1 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2))  : m ≤ R/Real.sqrt 2 := by",
+   "lemma  helper_lemma_2 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2))  : T ≠ 0 := by",
+   "lemma  helper_lemma_3 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2))  : T > 0 := by",
+   "lemma  helper_lemma_4 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2))  : m ≤ R/Real.sqrt 2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   3
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it0_014",
+  "iteration": 0,
+  "seed_id": "e7a7ade3",
+  "target": "theorem tetrahedron_height_bound\n    (d e f  : ℝ) -- three edges meeting at right angles\n    (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) -- positivity conditions\n    (m  : ℝ) -- height of tetrahedron\n    (R  : ℝ) -- circumradius of base triangle\n    (h_R_pos  : R > 0) -- positivity of circumradius\n    (h_m  : m = (d * e * f)/(6 * T)) -- relation between volume and height\n    (h_R  : R = (a * b * c)/(4 * T)) -- relation between circumradius and sides\n    (h_a  : a = Real.sqrt (e^2 + f^2)) -- side a relation\n    (h_b  : b = Real.sqrt (d^2 + f^2)) -- side b relation\n    (h_c  : c = Real.sqrt (d^2 + e^2)) -- side c relation\n     : m ≤ R/Real.sqrt 2 := by",
+  "lemmas": [
+   "lemma  helper1 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2)) : m ≤ R/Real.sqrt 2 := by",
+   "lemma  helper2 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2)) : 0 < R := by",
+   "lemma  helper3 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2)) : 0 < T := by",
+   "lemma  helper4 (d e f  : ℝ) (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) (m  : ℝ) (R  : ℝ) (h_R_pos  : R > 0) (h_m  : m = (d * e * f)/(6 * T)) (h_R  : R = (a * b * c)/(4 * T)) (h_a  : a = Real.sqrt (e^2 + f^2)) (h_b  : b = Real.sqrt (d^2 + f^2)) (h_c  : c = Real.sqrt (d^2 + e^2)) : m ≤ R/Real.sqrt 2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   3
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_000",
+  "iteration": 240,
+  "seed_id": "561e9691",
+  "target": "theorem lean_workbook_plus_49889_2  (S  : Finset ℤ)\n  (h₀  : ∀ (x  : ℤ), x ∈ S ↔ 0 < x ∧ 15^3 % x = 0)  :\n  S.card = 16 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_49889_2_card (S : Finset ℤ) (h₀ : ∀ x : ℤ, x ∈ S ↔ 0 < x ∧ 15 ^ 3 % x = 0) : S.card = 16 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_001",
+  "iteration": 240,
+  "seed_id": "561e9691",
+  "target": "theorem lean_workbook_plus_49889_2  (S  : Finset ℤ)\n  (h₀  : ∀ (x  : ℤ), x ∈ S ↔ 0 < x ∧ 15^3 % x = 0)  :\n  S.card = 16 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_49889_2_card (S : Finset ℤ) (h₀ : ∀ (x : ℤ), x ∈ S ↔ 0 < x ∧ 15 ^ 3 % x = 0) : S.card = 16 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_002",
+  "iteration": 240,
+  "seed_id": "188c2c97",
+  "target": "theorem roots_sum_problem_5 (p q r s  : ℝ) \n    (h_distinct  : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s)\n    (h_roots1  : r^2 - 14*p*r - 15*q = 0)\n    (h_roots2  : s^2 - 14*p*s - 15*q = 0)\n    (h_roots3  : p^2 - 14*r*p - 15*s = 0)\n    (h_roots4  : q^2 - 14*r*q - 15*s = 0)  : \n    p + q + r + s = 3150 := by",
+  "lemmas": [
+   "lemma  roots_sum_problem_5_lemma₁ (p q r s : ℝ) (h₁ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₂ : r^2 - 14*p*r - 15*q = 0) (h₃ : s^2 - 14*p*s - 15*q = 0) (h₄ : p^2 - 14*r*p - 15*s = 0) (h₅ : q^2 - 14*r*q - 15*s = 0) : r = -315 ∨ r = 315 := by",
+   "lemma  roots_sum_problem_5_lemma₂ (p q r s : ℝ) (h₁ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₂ : r^2 - 14*p*r - 15*q = 0) (h₃ : s^2 - 14*p*s - 15*q = 0) (h₄ : p^2 - 14*r*p - 15*s = 0) (h₅ : q^2 - 14*r*q - 15*s = 0) : s = -315 ∨ s = 315 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_003",
+  "iteration": 240,
+  "seed_id": "188c2c97",
+  "target": "theorem roots_sum_problem_5 (p q r s  : ℝ) \n    (h_distinct  : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s)\n    (h_roots1  : r^2 - 14*p*r - 15*q = 0)\n    (h_roots2  : s^2 - 14*p*s - 15*q = 0)\n    (h_roots3  : p^2 - 14*r*p - 15*s = 0)\n    (h_roots4  : q^2 - 14*r*q - 15*s = 0)  : \n    p + q + r + s = 3150 := by",
+  "lemmas": [
+   "lemma  roots_sum_problem_5_lemma₁ (p q r s : ℝ) ( h₀ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₁ : r^2 - 14 * p * r - 15 * q = 0) (h₂ : s^2 - 14 * p * s - 15 * q = 0) (h₃ : p^2 - 14 * r * p - 15 * s = 0) (h₄ : q^2 - 14 * r * q - 15 * s = 0) : r + s = 14 * p + 15 * q := by",
+   "lemma  roots_sum_problem_5_lemma₂ (p q r s : ℝ) ( h₀ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₁ : r^2 - 14 * p * r - 15 * q = 0) (h₂ : s^2 - 14 * p * s - 15 * q = 0) (h₃ : p^2 - 14 * r * p - 15 * s = 0) (h₄ : q^2 - 14 * r * q - 15 * s = 0) : r = 14 * p + 15 * q := by",
+   "lemma  roots_sum_problem_5_lemma₃ (p q r s : ℝ) ( h₀ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₁ : r^2 - 14 * p * r - 15 * q = 0) (h₂ : s^2 - 14 * p * s - 15 * q = 0) (h₃ : p^2 - 14 * r * p - 15 * s = 0) (h₄ : q^2 - 14 * r * q - 15 * s = 0) : s = 14 * p + 15 * q := by",
+   "lemma  roots_sum_problem_5_lemma₄ (p q r s : ℝ) ( h₀ : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) (h₁ : r^2 - 14 * p * r - 15 * q = 0) (h₂ : s^2 - 14 * p * s - 15 * q = 0) (h₃ : p^2 - 14 * r * p - 15 * s = 0) (h₄ : q^2 - 14 * r * q - 15 * s = 0) : p = 14 * p + 15 * q := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_004",
+  "iteration": 240,
+  "seed_id": "3ed2d24e",
+  "target": "theorem lean_workbook_32677  (m n p q  : ℤ)\n  (h₀  : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q)\n  (h₁  : m ≠ n)\n  (h₂  : m ≠ p)\n  (h₃  : m ≠ q)\n  (h₄  : n ≠ p)\n  (h₅  : n ≠ q)\n  (h₆  : p ≠ q)\n  (h₇  : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4)  :\n  m + n + p + q = 24 := by",
+  "lemmas": [
+   "lemma  lean_workbook_32677_lemma₁ {m n p q : ℤ} (h₁ : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q) (h₂ : m ≠ n) (h₃ : m ≠ p) (h₄ : m ≠ q) (h₅ : n ≠ p) (h₆ : n ≠ q) (h₇ : p ≠ q) (h₈ : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4) : m + n + p + q = 24 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_005",
+  "iteration": 240,
+  "seed_id": "3ed2d24e",
+  "target": "theorem lean_workbook_32677  (m n p q  : ℤ)\n  (h₀  : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q)\n  (h₁  : m ≠ n)\n  (h₂  : m ≠ p)\n  (h₃  : m ≠ q)\n  (h₄  : n ≠ p)\n  (h₅  : n ≠ q)\n  (h₆  : p ≠ q)\n  (h₇  : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4)  :\n  m + n + p + q = 24 := by",
+  "lemmas": [
+   "lemma  lean_workbook_32677_lemma₁ {m n p q : ℤ} (h₀ : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q)\n    (h₁ : m ≠ n ∧ m ≠ p ∧ m ≠ q ∧ n ≠ p ∧ n ≠ q ∧ p ≠ q)\n    (h₂ : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4) : m + n + p + q = 24 := by",
+   "lemma  lean_workbook_32677_lemma₂ {m n p q : ℤ} (h₀ : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q)\n    (h₁ : m ≠ n ∧ m ≠ p ∧ m ≠ q ∧ n ≠ p ∧ n ≠ q ∧ p ≠ q)\n    (h₂ : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4) : m + n + p + q = 24 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   1
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_006",
+  "iteration": 240,
+  "seed_id": "65181403",
+  "target": "theorem lean_workbook_plus_46892  (a b c  : ℤ)\n  (h₀  : (a - b)^10 + (a - c)^10 = 1)  :\n  abs (a - b) + abs (b - c) + abs (c - a) = 2 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_46892_lemma₁ {a b : ℤ} (h₁ : (a - b)^10 = 1) : a - b = 1 ∨ a - b = -1 := by",
+   "lemma  lean_workbook_plus_46892_lemma₂ {a b c : ℤ} (h₁ : (a - b)^10 + (a - c)^10 = 1) :\n  abs (a - b) + abs (b - c) + abs (c - a) = 2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_007",
+  "iteration": 240,
+  "seed_id": "65181403",
+  "target": "theorem lean_workbook_plus_46892  (a b c  : ℤ)\n  (h₀  : (a - b)^10 + (a - c)^10 = 1)  :\n  abs (a - b) + abs (b - c) + abs (c - a) = 2 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_46892_lemma₁ {a b : ℤ} (h₁ : (a - b)^10 = 1) :\n     a - b = 1 ∨ a - b = -1 := by",
+   "lemma  lean_workbook_plus_46892_lemma₂ { a b c : ℤ } (h₁ : (a - b)^10 + (a - c)^10 = 1) :\n     abs (a - b) + abs (b - c) + abs (c - a) = 2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_008",
+  "iteration": 240,
+  "seed_id": "c688712d",
+  "target": "theorem tan_sum_problem_8 {x y  : ℝ} (h1  : tan x + tan y = 30) \n    (h2  : cot x + cot y = 40) (hx  : tan x ≠ 0) (hy  : tan y ≠ 0)  : \n    tan (x + y) = 120 := by",
+  "lemmas": [
+   "lemma  tan_sum_problem_8_lemma₁ (x y : ℝ) (hx : tan x ≠ 0) (hy : tan y ≠ 0) :\n    tan (x + y) = (tan x + tan y) / (1 - tan x * tan y) := by",
+   "lemma  tan_sum_problem_8_lemma₂ (x y : ℝ) (h₁ : tan x + tan y = 30) (h₂ : cot x + cot y = 40) (hx : tan x ≠ 0) (hy : tan y ≠ 0) :\n    tan (x + y) = 120 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_009",
+  "iteration": 240,
+  "seed_id": "c688712d",
+  "target": "theorem tan_sum_problem_8 {x y  : ℝ} (h1  : tan x + tan y = 30) \n    (h2  : cot x + cot y = 40) (hx  : tan x ≠ 0) (hy  : tan y ≠ 0)  : \n    tan (x + y) = 120 := by",
+  "lemmas": [
+   "lemma  tan_sum_problem_8_lemma₁ (x y : ℝ) (hx : tan x ≠ 0) (hy : tan y ≠ 0) :\n    tan (x + y) = (tan x + tan y) / (1 - tan x * tan y) := by",
+   "lemma  tan_sum_problem_8_lemma₂ (x y : ℝ) (h₁ : tan x + tan y = 30) (h₂ : cot x + cot y = 40)\n    (hx : tan x ≠ 0) (hy : tan y ≠ 0) :\n    tan (x + y) = 120 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_010",
+  "iteration": 240,
+  "seed_id": "c688712d",
+  "target": "theorem tan_sum_problem_8 {x y  : ℝ} (h1  : tan x + tan y = 30) \n    (h2  : cot x + cot y = 40) (hx  : tan x ≠ 0) (hy  : tan y ≠ 0)  : \n    tan (x + y) = 120 := by",
+  "lemmas": [
+   "lemma  tan_sum_problem_8_lemma₁ (x y : ℝ) (hx : tan x ≠ 0) (hy : tan y ≠ 0) :\n    tan (x + y) = (tan x + tan y) / (1 - tan x * tan y) := by",
+   "lemma  tan_sum_problem_8_lemma₂ (x y : ℝ) (h₀ : tan x + tan y = 30) (h₁ : cot x + cot y = 40) (h₂ : tan x ≠ 0) (h₃ : tan y ≠ 0) :\n    tan (x + y) = 120 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_011",
+  "iteration": 240,
+  "seed_id": "c688712d",
+  "target": "theorem tan_sum_problem_8 {x y  : ℝ} (h1  : tan x + tan y = 30) \n    (h2  : cot x + cot y = 40) (hx  : tan x ≠ 0) (hy  : tan y ≠ 0)  : \n    tan (x + y) = 120 := by",
+  "lemmas": [
+   "lemma  tan_sum_problem_8_lemma₁ {x y : ℝ} (hx : tan x ≠ 0) (hy : tan y ≠ 0)  :\n    tan (x + y) = (tan x + tan y) / (1 - tan x * tan y) := by",
+   "lemma  tan_sum_problem_8_lemma₂ {x y : ℝ} (h₁ : tan x + tan y = 30) (h₂ : cot x + cot y = 40)\n    (hx : tan x ≠ 0) (hy : tan y ≠ 0) : tan (x + y) = 120 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_012",
+  "iteration": 240,
+  "seed_id": "96dce42f",
+  "target": "theorem intersection_value_5 {θ  : ℝ} (hθ_pos  : θ > 0)\n    (hθ_pi  : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi))\n    (hθ_cos  : θ = -(1 / tan θ))  : (1 + θ^2) * sin (2*θ) / θ = -2 := by",
+  "lemmas": [
+   "lemma  intersection_value_5_lemma₀ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : θ = -(1 / tan θ) := by",
+   "lemma  intersection_value_5_lemma₁ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : θ * tan θ = -1 := by",
+   "lemma  intersection_value_5_lemma₂ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ * tan θ = -1) : (1 + θ^2) * sin (2 * θ) / θ = -2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_013",
+  "iteration": 240,
+  "seed_id": "96dce42f",
+  "target": "theorem intersection_value_5 {θ  : ℝ} (hθ_pos  : θ > 0)\n    (hθ_pi  : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi))\n    (hθ_cos  : θ = -(1 / tan θ))  : (1 + θ^2) * sin (2*θ) / θ = -2 := by",
+  "lemmas": [
+   "lemma  intersection_value_5_lemma₁ {θ  : ℝ} (hθ_pos  : θ > 0)\n    (hθ_pi  : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi))\n    (hθ_cos  : θ = -(1 / tan θ))  : (1 + θ ^ 2) * sin (2 * θ) / θ = -2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_014",
+  "iteration": 240,
+  "seed_id": "96dce42f",
+  "target": "theorem intersection_value_5 {θ  : ℝ} (hθ_pos  : θ > 0)\n    (hθ_pi  : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi))\n    (hθ_cos  : θ = -(1 / tan θ))  : (1 + θ^2) * sin (2*θ) / θ = -2 := by",
+  "lemmas": [
+   "lemma  intersection_value_5_lemma₀ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : θ = -(1 / tan θ) := by",
+   "lemma  intersection_value_5_lemma₁ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : sin θ < 0 := by",
+   "lemma  intersection_value_5_lemma₂ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : cos θ > 0 := by",
+   "lemma  intersection_value_5_lemma₃ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : tan θ < 0 := by",
+   "lemma  intersection_value_5_lemma₄ {θ : ℝ} (hθ_pos : θ > 0) (hθ_pi : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi)) (hθ_cos : θ = -(1 / tan θ)) : (1 + θ ^ 2) * sin (2 * θ) / θ = -2 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   4
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_015",
+  "iteration": 240,
+  "seed_id": "9d9315d0",
+  "target": "theorem no_two_cubes_between_squares_2  : \n  ∀ (a b n  : ℕ), n^2 < a^3 → a^3 < b^3 → b^3 < (n + 1)^2 → False := by",
+  "lemmas": [
+   "lemma  two_cubes_between_squares_lemma (a b n : ℕ) (hn : n^2 < a^3) (ha : a^3 < b^3) (hb : b^3 < (n + 1)^2) : False := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_016",
+  "iteration": 240,
+  "seed_id": "9d9315d0",
+  "target": "theorem no_two_cubes_between_squares_2  : \n  ∀ (a b n  : ℕ), n^2 < a^3 → a^3 < b^3 → b^3 < (n + 1)^2 → False := by",
+  "lemmas": [
+   "lemma  no_two_cubes_between_squares_1  (a b n : ℕ) (h₀ : n^2 < a^3) (h₁ : a^3 < b^3)  (h₂ : b^3 < (n + 1)^2) : False := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_017",
+  "iteration": 240,
+  "seed_id": "09b83461",
+  "target": "theorem unique_solution_297  : \n  ∀ (a b c  : ℕ), 2^a + 9^b = 2*5^c + 5 → a = 1 ∧ b = 0 ∧ c = 0 := by",
+  "lemmas": [
+   "lemma  unique_solution_297_lemma₁ (a b c : ℕ) (h₀ : 2^a + 9^b = 2*5^c + 5)  : a ≤ 2 := by",
+   "lemma  unique_solution_297_lemma₂ (a b c : ℕ) (h₀ : 2^a + 9^b = 2*5^c + 5) : b ≤ 1 := by",
+   "lemma  unique_solution_297_lemma₃ (a b c : ℕ) (h₀ : 2^a + 9^b = 2*5^c + 5) : c ≤ 1 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_018",
+  "iteration": 240,
+  "seed_id": "09b83461",
+  "target": "theorem unique_solution_297  : \n  ∀ (a b c  : ℕ), 2^a + 9^b = 2*5^c + 5 → a = 1 ∧ b = 0 ∧ c = 0 := by",
+  "lemmas": [
+   "lemma  lemma1 (a b c : ℕ) (h₁ : 2^a + 9^b = 2*5^c + 5)  : a ≤ 3 := by",
+   "lemma  lemma2 (a b c : ℕ) (h₁ : 2^a + 9^b = 2*5^c + 5) : b ≤ 1 := by",
+   "lemma  lemma3 ( a b c : ℕ) (h₁ : 2^a + 9^b = 2*5^c + 5) : c ≤ 1 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_019",
+  "iteration": 240,
+  "seed_id": "09b83461",
+  "target": "theorem unique_solution_297  : \n  ∀ (a b c  : ℕ), 2^a + 9^b = 2*5^c + 5 → a = 1 ∧ b = 0 ∧ c = 0 := by",
+  "lemmas": [
+   "lemma  lemma1 (a b c : ℕ) (ha : 2 ^ a + 9 ^ b = 2 * 5 ^ c + 5) : a ≤ 2 := by",
+   "lemma lemma2 (a b c : ℕ) (ha : a ≤ 2) (hb : 2 ^ a + 9 ^ b = 2 * 5 ^ c + 5) : a = 1 ∧ b = 0 ∧ c = 0 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_020",
+  "iteration": 240,
+  "seed_id": "817ab7c3",
+  "target": "theorem lean_workbook_plus_19816_7  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, 0 < f x)\n  (h₁  : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2)  :\n  12 + 8 * Real.sqrt 2 ≤ f 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_19816_7_lemma₁ {f : ℝ → ℝ} (hf : ∀ x, 0 < f x) :\n     Real.sqrt (2 * f 0) - Real.sqrt (2 * f 0 - f (2 * 0)) ≥ 2 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₂ {f : ℝ → ℝ} (hf : ∀ x, 0 < f x) : Real.sqrt 2 ≥ 0 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₃ {f : ℝ → ℝ} (hf : ∀ x, 0 < f x) :\n    Real.sqrt (2 * f 0) ≥ 2 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₄ {f : ℝ → ℝ} (hf : ∀ x, 0 < f x) :\n    Real.sqrt 2 ≥ 0 ∧ Real.sqrt (2 * f 0) ≥ 2 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₅ {f : ℝ → ℝ} (hf : ∀ x, 0 < f x) :\n    12 + 8 * Real.sqrt 2 ≤ f 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   4
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_021",
+  "iteration": 240,
+  "seed_id": "817ab7c3",
+  "target": "theorem lean_workbook_plus_19816_7  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, 0 < f x)\n  (h₁  : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2)  :\n  12 + 8 * Real.sqrt 2 ≤ f 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_19816_7_lemma₁ {f : ℝ → ℝ} (h₁ : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2) (h₂ : ∀ x, 0 < f x) (x : ℝ) : Real.sqrt (2 * f x) ≥ 2 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₂ {f : ℝ → ℝ} (h₀ : ∀ x, 0 < f x) (h₁ : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2) : 12 + 8 * Real.sqrt 2 ≤ f 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_022",
+  "iteration": 240,
+  "seed_id": "817ab7c3",
+  "target": "theorem lean_workbook_plus_19816_7  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, 0 < f x)\n  (h₁  : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2)  :\n  12 + 8 * Real.sqrt 2 ≤ f 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_19816_7_lemma₁ {f : ℝ → ℝ} (h₀ : ∀ x, 0 < f x) (h₁ : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2) (x : ℝ) :\n    Real.sqrt (2 * f x) ≥ 2 := by",
+   "lemma  lean_workbook_plus_19816_7_lemma₂ {f : ℝ → ℝ} (h₀ : ∀ x, 0 < f x) (h₁ : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2) :\n    12 + 8 * Real.sqrt 2 ≤ f 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_023",
+  "iteration": 240,
+  "seed_id": "2844b158",
+  "target": "theorem sin_cos_min_value_5  : \n  let f  := fun (x  : ℝ) ↦ sin x + cos x\n  let g  := fun (x  : ℝ) ↦ f (x + Real.pi/4) + f (x + 3*Real.pi/4)\n  ∃ x₀  : ℝ, g x₀ = -2 ∧ ∀ x  : ℝ, g x ≥ -2 := by",
+  "lemmas": [
+   "lemma  sin_cos_min_value_5_lemma₁ (x : ℝ) : sin (x + Real.pi / 4) + cos (x + Real.pi / 4) = √2 * cos x := by",
+   "lemma  sin_cos_min_value_5_lemma₂ (x : ℝ) : sin (x + 3 * Real.pi / 4) + cos (x + 3 * Real.pi / 4) = -√2 * sin x := by",
+   "lemma  sin_cos_min_value_5_lemma₃ : ∃ x₀ : ℝ, (fun x => sin x + cos x) (x₀ + Real.pi / 4) + (fun x => sin x + cos x) (x₀ + 3 * Real.pi / 4) = -2 ∧ ∀ x : ℝ, (fun x => sin x + cos x) (x + Real.pi / 4) + (fun x => sin x + cos x) (x + 3 * Real.pi / 4) ≥ -2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_024",
+  "iteration": 240,
+  "seed_id": "128a1784",
+  "target": "theorem area_inequality_3 {a b c d F  : ℝ} (ha  : 0 < a) (hb  : 0 < b) \n    (hc  : 0 < c) (hd  : 0 < d) (hF  : 0 < F)  : \n    Real.sqrt (F * (a/(a+c)) * (b/(b+d))) + Real.sqrt (F * (c/(a+c)) * (d/(b+d))) ≤ Real.sqrt F := by",
+  "lemmas": [
+   "lemma  area_inequality_3_lemma₁ {a b c d F : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hF : 0 < F) :\n    Real.sqrt (F * (a / (a + c)) * (b / (b + d))) + Real.sqrt (F * (c / (a + c)) * (d / (b + d))) ≤ Real.sqrt F := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_025",
+  "iteration": 240,
+  "seed_id": "dbb11eca",
+  "target": "theorem vector_value_solution \n    (x  : ℝ) \n    (hx  : x ∈ Set.Icc 0 Real.pi)\n    (h  : (cos (3*x/2))^2 + (sin (3*x/2))^2 + (cos (x/2))^2 + (sin (x/2))^2 + \n         2*(cos (3*x/2))*(cos (x/2)) + 2*(sin (3*x/2))*(sin (x/2)) = 1)  :\n    x = Real.pi/3 ∨ x = 2*Real.pi/3 := by",
+  "lemmas": [
+   "lemma  cos_sq_add_sin_sq (θ : ℝ) : cos θ ^ 2 + sin θ ^ 2 = 1 := by",
+   "lemma  cos_three_mul (θ : ℝ) : cos (3 * θ) = 4 * cos θ ^ 3 - 3 * cos θ := by",
+   "lemma  sin_three_mul (θ : ℝ) : sin (3 * θ) = 3 * sin θ - 4 * sin θ ^ 3 := by",
+   "lemma  key (x : ℝ) (hx : x ∈ Set.Icc 0 Real.pi) : cos (3 * x / 2) ^ 2 + sin (3 * x / 2) ^ 2 + cos (x / 2) ^ 2 + sin (x / 2) ^ 2 + 2 * cos (3 * x / 2) * cos (x / 2) + 2 * sin (3 * x / 2) * sin (x / 2) = 1 := by",
+   "lemma  solution (x : ℝ) (hx : x ∈ Set.Icc 0 Real.pi) (h₁ : cos (3 * x / 2) ^ 2 + sin (3 * x / 2) ^ 2 + cos (x / 2) ^ 2 + sin (x / 2) ^ 2 + 2 * cos (3 * x / 2) * cos (x / 2) + 2 * sin (3 * x / 2) * sin (x / 2) = 1) : x = Real.pi / 3 ∨ x = 2 * Real.pi / 3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   4
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_026",
+  "iteration": 240,
+  "seed_id": "dbb11eca",
+  "target": "theorem vector_value_solution \n    (x  : ℝ) \n    (hx  : x ∈ Set.Icc 0 Real.pi)\n    (h  : (cos (3*x/2))^2 + (sin (3*x/2))^2 + (cos (x/2))^2 + (sin (x/2))^2 + \n         2*(cos (3*x/2))*(cos (x/2)) + 2*(sin (3*x/2))*(sin (x/2)) = 1)  :\n    x = Real.pi/3 ∨ x = 2*Real.pi/3 := by",
+  "lemmas": [
+   "lemma  cos_sq_add_sin_sq (x : ℝ) : cos x ^ 2 + sin x ^ 2 = 1 := by",
+   "lemma cos_three_mul (x : ℝ) : cos (3 * x) = 4 * cos x ^ 3 - 3 * cos x := by",
+   "lemma sin_three_mul (x : ℝ) : sin (3 * x) = 3 * sin x - 4 * sin x ^ 3 := by",
+   "lemma key (x : ℝ) (h : (cos (3 * x / 2)) ^ 2 + (sin (3 * x / 2)) ^ 2 + (cos (x / 2)) ^ 2 + (sin (x / 2)) ^ 2 + 2 * (cos (3 * x / 2)) * (cos (x / 2)) + 2 * (sin (3 * x / 2)) * (sin (x / 2)) = 1) : x = Real.pi / 3 ∨ x = 2 * Real.pi / 3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   3
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_027",
+  "iteration": 240,
+  "seed_id": "dbb11eca",
+  "target": "theorem vector_value_solution \n    (x  : ℝ) \n    (hx  : x ∈ Set.Icc 0 Real.pi)\n    (h  : (cos (3*x/2))^2 + (sin (3*x/2))^2 + (cos (x/2))^2 + (sin (x/2))^2 + \n         2*(cos (3*x/2))*(cos (x/2)) + 2*(sin (3*x/2))*(sin (x/2)) = 1)  :\n    x = Real.pi/3 ∨ x = 2*Real.pi/3 := by",
+  "lemmas": [
+   "lemma  cos_sq_add_sin_sq (x : ℝ) : cos x ^ 2 + sin x ^ 2 = 1 := by",
+   "lemma  sin_sq (x : ℝ) : sin x ^ 2 = 1 - cos x ^ 2 := by",
+   "lemma  cos_sq (x : ℝ) : cos x ^ 2 = 1 - sin x ^ 2 := by",
+   "lemma  sin_le_one (x : ℝ) : sin x ≤ 1 := by",
+   "lemma  cos_le_one (x : ℝ) : cos x ≤ 1 := by",
+   "lemma  sin_two_mul (x : ℝ) : sin (2 * x) = 2 * sin x * cos x := by",
+   "lemma  cos_two_mul (x : ℝ) : cos (2 * x) = 2 * cos x ^ 2 - 1 := by",
+   "lemma  sin_sub_sin (a b : ℝ) : sin a - sin b = 2 * sin ((a - b) / 2) * cos ((a + b) / 2) := by",
+   "lemma  cos_sub_cos (a b : ℝ) : cos a - cos b = -2 * sin ((a + b) / 2) * sin ((a - b) / 2) := by",
+   "lemma  h₀ : x = Real.pi/3 ∨ x = 2*Real.pi/3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   9
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_028",
+  "iteration": 240,
+  "seed_id": "771a095c",
+  "target": "theorem ellipse_special_intersection_eccentricity \n    (a b c  : ℝ) \n    (ha  : a > 0)\n    (hb  : b > 0)\n    (hab  : a > b)\n    (hc  : c > 0)\n    (h_ellipse  : c^2 = a^2 - b^2) -- standard relation for ellipse\n    (h_intersect  : c^2/a^2 + 4*c^2/b^2 = 1) -- point (c,2c) lies on ellipse\n     : c/a = √2 - 1 := by",
+  "lemmas": [
+   "lemma  ellipse_special_intersection_eccentricity_lemma₁ {a b c : ℝ} (ha : a > 0) (hb : b > 0) (hab : a > b) (hc : c > 0) (h_ellipse : c^2 = a^2 - b^2) (h_intersect : c^2/a^2 + 4*c^2/b^2 = 1) : c/a = √2 - 1 := by",
+   "lemma  ellipse_special_intersection_eccentricity_lemma₂ {a b c : ℝ} (ha : a > 0) (hb : b > 0) (hab : a > b) (hc : c > 0) (h_ellipse : c^2 = a^2 - b^2) (h_intersect : c^2/a^2 + 4*c^2/b^2 = 1) : c/a = √2 - 1 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   1
+  ],
+  "gold_pure": true,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_029",
+  "iteration": 240,
+  "seed_id": "771a095c",
+  "target": "theorem ellipse_special_intersection_eccentricity \n    (a b c  : ℝ) \n    (ha  : a > 0)\n    (hb  : b > 0)\n    (hab  : a > b)\n    (hc  : c > 0)\n    (h_ellipse  : c^2 = a^2 - b^2) -- standard relation for ellipse\n    (h_intersect  : c^2/a^2 + 4*c^2/b^2 = 1) -- point (c,2c) lies on ellipse\n     : c/a = √2 - 1 := by",
+  "lemmas": [
+   "lemma  ellipse_special_intersection_eccentricity_lemma₁ (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hab : a > b) (hc : c > 0) (h_ellipse : c^2 = a^2 - b^2) (h_intersect : c^2/a^2 + 4*c^2/b^2 = 1) : c/a = √2 - 1 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_030",
+  "iteration": 240,
+  "seed_id": "771a095c",
+  "target": "theorem ellipse_special_intersection_eccentricity \n    (a b c  : ℝ) \n    (ha  : a > 0)\n    (hb  : b > 0)\n    (hab  : a > b)\n    (hc  : c > 0)\n    (h_ellipse  : c^2 = a^2 - b^2) -- standard relation for ellipse\n    (h_intersect  : c^2/a^2 + 4*c^2/b^2 = 1) -- point (c,2c) lies on ellipse\n     : c/a = √2 - 1 := by",
+  "lemmas": [
+   "lemma  ellipse_special_intersection_eccentricity_lemma₁ (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hab : a > b) (hc : c > 0) (h_ellipse : c^2 = a^2 - b^2) (h_intersect : c^2 / a^2 + 4 * c^2 / b^2 = 1) : c / a = √2 - 1 := by",
+   "lemma  ellipse_special_intersection_eccentricity_lemma₂ (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hab : a > b) (hc : c > 0) (h_ellipse : c^2 = a^2 - b^2) (h_intersect : c^2 / a^2 + 4 * c^2 / b^2 = 1) : c / a = √2 - 1 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   1
+  ],
+  "gold_pure": true,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_031",
+  "iteration": 240,
+  "seed_id": "46c879f1",
+  "target": "theorem lean_workbook_plus_19993_4 (A  : ℕ → ℕ) (hA  : ∀ n k, A (n + k) - A k ∣ A n) (B  : ℕ → ℕ) (hB  : ∀ n, B n = ∏ k in Finset.range n, A k)  : ∀ n k, B (n + k) ∣ (B n * B k) := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_19993_4_lemma₁ {A : ℕ → ℕ} (hA : ∀ n k, A (n + k) - A k ∣ A n) (B : ℕ → ℕ) (hB : ∀ n, B n = ∏ i in Finset.range n, A i) (n : ℕ) : B (n + 1) ∣ B n * B 1 := by",
+   "lemma  lean_workbook_plus_19993_4_lemma₂ {A : ℕ → ℕ} (hA : ∀ n k, A (n + k) - A k ∣ A n) (B : ℕ → ℕ) (hB : ∀ n, B n = ∏ i in Finset.range n, A i) (n k : ℕ) : B (n + k) ∣ B n * B k := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_032",
+  "iteration": 240,
+  "seed_id": "4cac957c",
+  "target": "theorem symmetric_sequence_19_terms \n  -- Assume we have a sequence c of length 19\n  (c  : Fin 19 → ℝ)\n  -- Assume it's symmetric : c_i = c_{20-i} for all i\n  (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1))\n  -- Assume terms 10-19 form geometric sequence with first term 1 and ratio 2\n  (h_geom_first  : c 10 = 1)\n  (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10))  :\n  -- Then c₁₉ = 2^9 and sum of all terms = 2^11 - 3\n  (c 19 = 2^9) ∧ (∑ i  : Fin 19, c i = 2^11 - 3) := by",
+  "lemmas": [
+   "lemma  lemma1 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : c 19 = 2 ^ 9 := by",
+   "lemma  lemma2 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : ∑ i : Fin 19, c i = 2 ^ 11 - 3 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_033",
+  "iteration": 240,
+  "seed_id": "4cac957c",
+  "target": "theorem symmetric_sequence_19_terms \n  -- Assume we have a sequence c of length 19\n  (c  : Fin 19 → ℝ)\n  -- Assume it's symmetric : c_i = c_{20-i} for all i\n  (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1))\n  -- Assume terms 10-19 form geometric sequence with first term 1 and ratio 2\n  (h_geom_first  : c 10 = 1)\n  (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10))  :\n  -- Then c₁₉ = 2^9 and sum of all terms = 2^11 - 3\n  (c 19 = 2^9) ∧ (∑ i  : Fin 19, c i = 2^11 - 3) := by",
+  "lemmas": [
+   "lemma  lemma1 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : c 19 = 2 ^ 9 := by",
+   "lemma lemma2 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : (∑ i : Fin 19, c i) = 2 ^ 11 - 3 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_034",
+  "iteration": 240,
+  "seed_id": "4cac957c",
+  "target": "theorem symmetric_sequence_19_terms \n  -- Assume we have a sequence c of length 19\n  (c  : Fin 19 → ℝ)\n  -- Assume it's symmetric : c_i = c_{20-i} for all i\n  (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1))\n  -- Assume terms 10-19 form geometric sequence with first term 1 and ratio 2\n  (h_geom_first  : c 10 = 1)\n  (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10))  :\n  -- Then c₁₉ = 2^9 and sum of all terms = 2^11 - 3\n  (c 19 = 2^9) ∧ (∑ i  : Fin 19, c i = 2^11 - 3) := by",
+  "lemmas": [
+   "lemma  symmetric_sequence_19_terms_aux (c  : Fin 19 → ℝ) (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1)) (h_geom_first  : c 10 = 1) (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10)) : c 19 = 2 ^ 9 := by",
+   "lemma  symmetric_sequence_19_terms_aux₂ (c  : Fin 19 → ℝ) (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1)) (h_geom_first  : c 10 = 1) (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10)) : (∑ i  : Fin 19, c i) = 2 ^ 11 - 3 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_035",
+  "iteration": 240,
+  "seed_id": "4cac957c",
+  "target": "theorem symmetric_sequence_19_terms \n  -- Assume we have a sequence c of length 19\n  (c  : Fin 19 → ℝ)\n  -- Assume it's symmetric : c_i = c_{20-i} for all i\n  (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1))\n  -- Assume terms 10-19 form geometric sequence with first term 1 and ratio 2\n  (h_geom_first  : c 10 = 1)\n  (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10))  :\n  -- Then c₁₉ = 2^9 and sum of all terms = 2^11 - 3\n  (c 19 = 2^9) ∧ (∑ i  : Fin 19, c i = 2^11 - 3) := by",
+  "lemmas": [
+   "lemma  lemma1 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : c 19 = 2 ^ 9 := by",
+   "lemma lemma2 (c : Fin 19 → ℝ) (h₀ : ∀ i : Fin 19, c i = c (19 - i + 1)) (h₁ : c 10 = 1) (h₂ : ∀ i : Fin 9, c (i + 11) = 2 * c (i + 10)) : ∑ i : Fin 19, c i = 2 ^ 11 - 3 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_036",
+  "iteration": 240,
+  "seed_id": "92b0dd0f",
+  "target": "theorem sequence_2016_4 (a  : ℕ → ℚ) \n    (h_rec  : ∀ n  : ℕ, n ≥ 3 → a n = (a (n-1))/(a (n-2)))\n    (h_init1  : a 1 = 2)\n    (h_init2  : a 2 = 1/3)  : a 2016 = 6 := by",
+  "lemmas": [
+   "lemma  sequence_2016_4_lemma₁ (a : ℕ → ℚ) (h₀ : a 1 = 2) (h₁ : a 2 = 1 / 3) (h₂ : ∀ n, n ≥ 3 → a n = a (n - 1) / a (n - 2)) : a 3 = 3 / 2 := by",
+   "lemma  sequence_2016_4_lemma₂ (a : ℕ → ℚ) (h₀ : a 1 = 2) (h₁ : a 2 = 1 / 3) (h₂ : ∀ n, n ≥ 3 → a n = a (n - 1) / a (n - 2)) : ∀ n, n ≥ 3 → a n = 6 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_037",
+  "iteration": 240,
+  "seed_id": "34fe1b3f",
+  "target": "theorem lean_workbook_plus_18499_3  (x  : ℝ)\n  (a  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : 0 < x ∧ x ≤ 2)\n  (h₁  : a = 1)\n  (h₂  : f x = a * x^2 - (x + 1) * Real.log x)\n   : f x > 1 / 2 * x := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_18499_3_lemma₁ {x : ℝ} (hx : 0 < x ∧ x ≤ 2) :\n      (1 : ℝ) * x ^ 2 - (x + 1) * Real.log x > 1 / 2 * x := by",
+   "lemma  lean_workbook_plus_18499_3_lemma₂ {x : ℝ} (hx : 0 < x ∧ x ≤ 2) :\n      Real.log x ≤ x - 1 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_038",
+  "iteration": 240,
+  "seed_id": "00ab549a",
+  "target": "theorem quadratic_inequality_range_85 {k  : ℝ} \n  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : \n  -3 < k ∧ k ≤ 0 := by",
+  "lemmas": [
+   "lemma  quadratic_inequality_range_85_lemma₁ {k : ℝ} (h₀ : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : k ≤ 0 := by",
+   "lemma  quadratic_inequality_range_85_lemma₂ {k : ℝ} (h₀ : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : -3 < k := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_039",
+  "iteration": 240,
+  "seed_id": "00ab549a",
+  "target": "theorem quadratic_inequality_range_85 {k  : ℝ} \n  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : \n  -3 < k ∧ k ≤ 0 := by",
+  "lemmas": [
+   "lemma  quadratic_inequality_range_85_lemma₁ {k : ℝ} (h : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : k ≤ 0 := by",
+   "lemma  quadratic_inequality_range_85_lemma₂ {k : ℝ} (h : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : -3 < k := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_040",
+  "iteration": 240,
+  "seed_id": "00ab549a",
+  "target": "theorem quadratic_inequality_range_85 {k  : ℝ} \n  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : \n  -3 < k ∧ k ≤ 0 := by",
+  "lemmas": [
+   "lemma  quadratic_inequality_range_85_lemma₁ {k : ℝ} (h : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : -3 < k := by",
+   "lemma  quadratic_inequality_range_85_lemma₂ {k : ℝ} (h : ∀ x : ℝ, k * x ^ 2 + k * x - 3 / 4 < 0) : k ≤ 0 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_041",
+  "iteration": 240,
+  "seed_id": "588d6c85",
+  "target": "theorem lean_workbook_plus_59322_2  (n  : ℕ)\n  (a  : ℕ → ℝ)\n  (h₀  : ∀ i, 0 ≤ a i ∧ a i ≤ 100)\n  (h₁  : ∀ i j, i < j → a i > a j)\n  (h₂  : ∀ i j, i < j → a i - a j ≤ Real.sqrt ((a i)^2 + (a j)^2))  :\n  ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_59322_2_lemma₁ {n : ℕ} {a : ℕ → ℝ} (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₂ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₃ {n : ℕ} {a : ℕ → ℝ} (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₄ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   3
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_042",
+  "iteration": 240,
+  "seed_id": "588d6c85",
+  "target": "theorem lean_workbook_plus_59322_2  (n  : ℕ)\n  (a  : ℕ → ℝ)\n  (h₀  : ∀ i, 0 ≤ a i ∧ a i ≤ 100)\n  (h₁  : ∀ i j, i < j → a i > a j)\n  (h₂  : ∀ i j, i < j → a i - a j ≤ Real.sqrt ((a i)^2 + (a j)^2))  :\n  ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_59322_2_lemma₁ (n : ℕ) (a : ℕ → ℝ) (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₂ (n : ℕ) (a : ℕ → ℝ) (h₁ : ∀ i j, i < j → a i > a j) : ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 0 := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₃ (n : ℕ) (a : ℕ → ℝ) (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₂ : ∀ i j, i < j → a i - a j ≤ Real.sqrt ((a i)^2 + (a j)^2)) : ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_043",
+  "iteration": 240,
+  "seed_id": "588d6c85",
+  "target": "theorem lean_workbook_plus_59322_2  (n  : ℕ)\n  (a  : ℕ → ℝ)\n  (h₀  : ∀ i, 0 ≤ a i ∧ a i ≤ 100)\n  (h₁  : ∀ i j, i < j → a i > a j)\n  (h₂  : ∀ i j, i < j → a i - a j ≤ Real.sqrt ((a i)^2 + (a j)^2))  :\n  ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_59322_2_lemma₁ {n : ℕ} {a : ℕ → ℝ} (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₂ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₃ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₄ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∀ i j, i ≤ j → a i ≥ a j := by",
+   "lemma  lean_workbook_plus_59322_2_lemma₅ {n : ℕ} {a : ℕ → ℝ} (h₀ : ∀ i, 0 ≤ a i ∧ a i ≤ 100) (h₁ : ∀ i j, i < j → a i > a j) : ∑ k in Finset.range n, (a k - a (k + 1)) ≤ 200 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_044",
+  "iteration": 240,
+  "seed_id": "2c3f82db",
+  "target": "theorem lean_workbook_plus_40570_3  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = if x ≥ 0 then (1 / 2)^x + 1 else (5 / 16) * x^2)\n  (h₁  : ∀ x, 0 ≤ x → f x ≥ 0)\n  (h₂  : ∃ x, f x = 5 / 4)\n  (h₃  : ∃ x, f x = 0)\n   : ∃ x, (f x)^2 + a * f x + b = 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_40570_3_lemma₁ (f : ℝ → ℝ) (x : ℝ) (h₁ : ∀ x, 0 ≤ x → f x ≥ 0)\n    (h₂ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2) :\n     f 0 = 2 := by",
+   "lemma  lean_workbook_plus_40570_3_lemma₂ (f : ℝ → ℝ) (x : ℝ) (h₁ : ∀ x, 0 ≤ x → f x ≥ 0)\n    (h₂ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2) :\n     f (-1) = 5 / 16 := by",
+   "lemma  lean_workbook_plus_40570_3_lemma₃ (f : ℝ → ℝ) (x : ℝ) (h₁ : ∀ x, 0 ≤ x → f x ≥ 0)\n    (h₂ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2) :\n     (∃ x, f x = 5 / 4) := by",
+   "lemma  lean_workbook_plus_40570_3_lemma₄ (f : ℝ → ℝ) (a b : ℝ) (h₁ : ∀ x, 0 ≤ x → f x ≥ 0)\n    (h₂ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2) (x₀ : ℝ) (h₃ : f x₀ = 5 / 4) :\n    ∃ x, (f x)^2 + a * f x + b = 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   3
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_045",
+  "iteration": 240,
+  "seed_id": "2c3f82db",
+  "target": "theorem lean_workbook_plus_40570_3  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = if x ≥ 0 then (1 / 2)^x + 1 else (5 / 16) * x^2)\n  (h₁  : ∀ x, 0 ≤ x → f x ≥ 0)\n  (h₂  : ∃ x, f x = 5 / 4)\n  (h₃  : ∃ x, f x = 0)\n   : ∃ x, (f x)^2 + a * f x + b = 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_40570_3_lemma₁ (f : ℝ → ℝ) (h₀ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2)\n  (h₁ : ∀ x, 0 ≤ x → f x ≥ 0) (h₂ : ∃ x, f x = 5 / 4) (h₃ : ∃ x, f x = 0) : ∃ x, (f x) ^ 2 + a * f x + b = 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_046",
+  "iteration": 240,
+  "seed_id": "2c3f82db",
+  "target": "theorem lean_workbook_plus_40570_3  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = if x ≥ 0 then (1 / 2)^x + 1 else (5 / 16) * x^2)\n  (h₁  : ∀ x, 0 ≤ x → f x ≥ 0)\n  (h₂  : ∃ x, f x = 5 / 4)\n  (h₃  : ∃ x, f x = 0)\n   : ∃ x, (f x)^2 + a * f x + b = 0 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_40570_3_lemma₁ (a b : ℝ) (f : ℝ → ℝ) (h₀ : ∀ x, f x = if x ≥ 0 then (1 / 2) ^ x + 1 else (5 / 16) * x ^ 2) (h₁ : ∀ x, 0 ≤ x → f x ≥ 0) (h₂ : ∃ x, f x = 5 / 4) (h₃ : ∃ x, f x = 0) : ∃ x, (f x) ^ 2 + a * f x + b = 0 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_047",
+  "iteration": 240,
+  "seed_id": "f93d8c8c",
+  "target": "theorem parabola_intersection_ratio_5\n    (p  : ℝ) (A B F O  : ℝ × ℝ)\n    (hp  : p > 0)\n    (hF  : F = (p, 0)) -- Focus position\n    (hO  : O = (0, 0)) -- Origin position\n    (hAF  : ‖A - F‖ = 8 * ‖O - F‖) -- Given condition\n    (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → \n      ‖P - F‖ = ‖P - ((-p), 0)‖) -- Parabola definition\n    (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) -- A is on parabola\n    (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) -- B is on parabola\n     : ‖A - F‖ / ‖B - F‖ = 2/3 := by",
+  "lemmas": [
+   "lemma  lemma1 (p  : ℝ) (A B F O  : ℝ × ℝ) (hp  : p > 0) (hF  : F = (p, 0)) (hO  : O = (0, 0)) (hAF  : ‖A - F‖ = 8 * ‖O - F‖) (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖) (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) : ‖A - F‖ / ‖B - F‖ = 2/3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_048",
+  "iteration": 240,
+  "seed_id": "f93d8c8c",
+  "target": "theorem parabola_intersection_ratio_5\n    (p  : ℝ) (A B F O  : ℝ × ℝ)\n    (hp  : p > 0)\n    (hF  : F = (p, 0)) -- Focus position\n    (hO  : O = (0, 0)) -- Origin position\n    (hAF  : ‖A - F‖ = 8 * ‖O - F‖) -- Given condition\n    (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → \n      ‖P - F‖ = ‖P - ((-p), 0)‖) -- Parabola definition\n    (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) -- A is on parabola\n    (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) -- B is on parabola\n     : ‖A - F‖ / ‖B - F‖ = 2/3 := by",
+  "lemmas": [
+   "lemma  lemma1 (p  : ℝ) (A B F O  : ℝ × ℝ) (hp  : p > 0) (hF  : F = (p, 0)) (hO  : O = (0, 0)) (hAF  : ‖A - F‖ = 8 * ‖O - F‖) (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖) (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) : ‖A - F‖ / ‖B - F‖ = 2/3 := by",
+   "lemma lemma2 (p  : ℝ) (A B F O  : ℝ × ℝ) (hp  : p > 0) (hF  : F = (p, 0)) (hO  : O = (0, 0)) (hAF  : ‖A - F‖ = 8 * ‖O - F‖) (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖) (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) : ‖B - F‖ ≠ 0 := by",
+   "lemma lemma3 (p  : ℝ) (A B F O  : ℝ × ℝ) (hp  : p > 0) (hF  : F = (p, 0)) (hO  : O = (0, 0)) (hAF  : ‖A - F‖ = 8 * ‖O - F‖) (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → ‖P - F‖ = ‖P - ((-p), 0)‖) (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) : ‖A - F‖ / ‖B - F‖ = 2/3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0,
+   2
+  ],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_049",
+  "iteration": 240,
+  "seed_id": "dbab4911",
+  "target": "theorem piecewise_inequality_solution_2 (x  : ℝ)  :\n  let f  : ℝ → ℝ  := fun x ↦ if x > 1 then 2^x else x^2 - 6*x + 9\n  (f x > f 1) ↔ (x < 1 ∨ x > 2) := by",
+  "lemmas": [
+   "lemma  piecewise_inequality_solution_2_lemma₁ (x : ℝ) :\n  (if x > 1 then (2 : ℝ)^x else x^2 - 6*x + 9) >\n    (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by",
+   "lemma piecewise_inequality_solution_2_lemma₂ (x : ℝ) :\n  (if x > 1 then (2 : ℝ)^x else x^2 - 6*x + 9) >\n    (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) →\n    x < 1 ∨ x > 2 := by",
+   "lemma piecewise_inequality_solution_2_lemma₃ (x : ℝ) :\n    x < 1 ∨ x > 2 →\n    (if x > 1 then (2 : ℝ)^x else x^2 - 6*x + 9) >\n      (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_050",
+  "iteration": 240,
+  "seed_id": "dbab4911",
+  "target": "theorem piecewise_inequality_solution_2 (x  : ℝ)  :\n  let f  : ℝ → ℝ  := fun x ↦ if x > 1 then 2^x else x^2 - 6*x + 9\n  (f x > f 1) ↔ (x < 1 ∨ x > 2) := by",
+  "lemmas": [
+   "lemma  piecewise_inequality_solution_2_lemma₁ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) >\n    (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by",
+   "lemma piecewise_inequality_solution_2_lemma₂ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) >\n    (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) → x < 1 ∨ x > 2 := by",
+   "lemma piecewise_inequality_solution_2_lemma₃ (x : ℝ) :\n  (x < 1 ∨ x > 2) → (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) >\n    (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_051",
+  "iteration": 240,
+  "seed_id": "dbab4911",
+  "target": "theorem piecewise_inequality_solution_2 (x  : ℝ)  :\n  let f  : ℝ → ℝ  := fun x ↦ if x > 1 then 2^x else x^2 - 6*x + 9\n  (f x > f 1) ↔ (x < 1 ∨ x > 2) := by",
+  "lemmas": [
+   "lemma  piecewise_inequality_solution_2_lemma₁ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by",
+   "lemma piecewise_inequality_solution_2_lemma₂ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) → x < 1 ∨ x > 2 := by",
+   "lemma piecewise_inequality_solution_2_lemma₃ (x : ℝ) :\n  (x < 1 ∨ x > 2) → (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > (1 : ℝ) then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_052",
+  "iteration": 240,
+  "seed_id": "dbab4911",
+  "target": "theorem piecewise_inequality_solution_2 (x  : ℝ)  :\n  let f  : ℝ → ℝ  := fun x ↦ if x > 1 then 2^x else x^2 - 6*x + 9\n  (f x > f 1) ↔ (x < 1 ∨ x > 2) := by",
+  "lemmas": [
+   "lemma  piecewise_inequality_solution_2_lemma₁ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by",
+   "lemma piecewise_inequality_solution_2_lemma₂ (x : ℝ) :\n  (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) → x < 1 ∨ x > 2 := by",
+   "lemma piecewise_inequality_solution_2_lemma₃ (x : ℝ) :\n  (x < 1 ∨ x > 2) → (if x > (1 : ℝ) then (2 : ℝ)^x else x^2 - 6*x + 9) > (if (1 : ℝ) > 1 then (2 : ℝ)^(1 : ℝ) else (1 : ℝ)^2 - 6*(1 : ℝ) + 9) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_053",
+  "iteration": 240,
+  "seed_id": "7d7fb95a",
+  "target": "theorem lean_workbook_plus_72995_3  (x  : ℝ)\n  (h₀  : (2 :ℝ)^(3 * x + 1) - 17 * (2 :ℝ)^(2 * x) + (2 :ℝ)^(x + 3) = 0)  :\n  x = -1 ∨ x = 3 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_72995_3_lemma₁ {x : ℝ} (h₀ : (2 : ℝ) ^ (3 * x + 1) - 17 * (2 : ℝ) ^ (2 * x) + (2 : ℝ) ^ (x + 3) = 0) :\n      x = -1 ∨ x = 3 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_054",
+  "iteration": 240,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  ratio_sum_inequality_aux {α β a b : ℝ} (h₁ : 0 < α) (h₂ : 0 < β) (h₃ : α ≤ β) (h₄ : α ≤ a ∧ a ≤ β) (h₅ : α ≤ b ∧ b ≤ β) :\n    b / a + a / b ≤ β / α + α / β := by",
+   "lemma  ratio_sum_inequality_aux₂ {α β a b : ℝ} (h₁ : 0 < α) (h₂ : 0 < β) (h₃ : α ≤ β) (h₄ : α ≤ a ∧ a ≤ β) (h₅ : α ≤ b ∧ b ≤ β) :\n    (b / a + a / b = β / α + α / β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_055",
+  "iteration": 240,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  ratio_sum_inequality_aux {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) :\n    (b / a + a / b : ℝ) ≤ (β / α + α / β) := by",
+   "lemma  ratio_sum_inequality_aux' {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) :\n    (b / a + a / b = β / α + α / β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_056",
+  "iteration": 240,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  ratio_sum_inequality_aux {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) :\n    (b / a + a / b) ≤ ( β / α + α / β) := by",
+   "lemma  ratio_sum_inequality_aux2 {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) :\n    b / a + a / b = β / α + α / β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_057",
+  "iteration": 240,
+  "seed_id": "a22ea75f",
+  "target": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+  "lemmas": [
+   "lemma  ratio_sum_inequality_aux {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) : b / a + a / b ≤ β / α + α / β := by",
+   "lemma ratio_sum_inequality_aux₂ {α β a b : ℝ} (h₀ : 0 < α) (h₁ : 0 < β) (h₂ : α ≤ β)\n    (ha : α ≤ a ∧ a ≤ β) (hb : α ≤ b ∧ b ≤ β) :\n    (b / a + a / b = β / α + α / β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_058",
+  "iteration": 240,
+  "seed_id": "8952bf5e",
+  "target": "theorem exists_nonconstant_function  : ∃ f  : ℝ → ℝ, \n  (¬∃ c  : ℝ, ∀ x, f x = c) ∧ \n  (∀ x  : ℝ, f (3 * x) = 3 * (f x)^2) := by",
+  "lemmas": [
+   "lemma  exists_nonconstant_function_aux : ∃ f : ℝ → ℝ, (¬∃ c : ℝ, ∀ x, f x = c) ∧ ∀ x, f (3 * x) = 3 * f x ^ 2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_059",
+  "iteration": 240,
+  "seed_id": "8952bf5e",
+  "target": "theorem exists_nonconstant_function  : ∃ f  : ℝ → ℝ, \n  (¬∃ c  : ℝ, ∀ x, f x = c) ∧ \n  (∀ x  : ℝ, f (3 * x) = 3 * (f x)^2) := by",
+  "lemmas": [
+   "lemma  exists_nonconstant_function_aux : ∃ f : ℝ → ℝ, (¬∃ c : ℝ, ∀ x, f x = c) ∧ ∀ x : ℝ, f (3 * x) = 3 * f x ^ 2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_060",
+  "iteration": 240,
+  "seed_id": "10476c44",
+  "target": "theorem max_product_function_value {a b  : ℝ} \n  (ha  : 0 < a) (hb  : 0 < b)\n  (h_bound  : ∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a*x + b| ≤ 2)  : \n  (∀ a' b'  : ℝ, 0 < a' → 0 < b' → \n    (∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a'*x + b'| ≤ 2) → \n    a'*b' ≤ a*b) →\n  2*a*2017 + b = 4035 := by",
+  "lemmas": [
+   "lemma  max_product_function_value_lemma₁ {a b : ℝ} (ha : 0 < a) (hb : 0 < b)\n    (h₀ : ∀ x : ℝ, -1 / 2 ≤ x → x ≤ 1 / 2 → |2 * a * x + b| ≤ 2) :\n    a * b ≤ 1 := by",
+   "lemma  max_product_function_value_lemma₂ {a b : ℝ} (ha : 0 < a) (hb : 0 < b)\n    (h₁ : ∀ a' b' : ℝ, 0 < a' → 0 < b' → (∀ x : ℝ, -1 / 2 ≤ x → x ≤ 1 / 2 → |2 * a' * x + b'| ≤ 2) → a' * b' ≤ a * b) :\n    (2 : ℝ) * a * 2017 + b = 4035 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_061",
+  "iteration": 240,
+  "seed_id": "10476c44",
+  "target": "theorem max_product_function_value {a b  : ℝ} \n  (ha  : 0 < a) (hb  : 0 < b)\n  (h_bound  : ∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a*x + b| ≤ 2)  : \n  (∀ a' b'  : ℝ, 0 < a' → 0 < b' → \n    (∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a'*x + b'| ≤ 2) → \n    a'*b' ≤ a*b) →\n  2*a*2017 + b = 4035 := by",
+  "lemmas": [
+   "lemma  max_product_function_value_lemma₁ {a b : ℝ} (ha : 0 < a) (hb : 0 < b) \n  (h₀ : ∀ x : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2 * a * x + b| ≤ 2) :\n  a * b ≤ 1 := by",
+   "lemma  max_product_function_value_lemma₂ {a b : ℝ} (ha : 0 < a) (hb : 0 < b) \n  (h₁ : ∀ a' b' : ℝ, 0 < a' → 0 < b' → (∀ x : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2 * a' * x + b'| ≤ 2) → a' * b' ≤ a * b) :\n  2 * a * 2017 + b = 4035 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_062",
+  "iteration": 240,
+  "seed_id": "10476c44",
+  "target": "theorem max_product_function_value {a b  : ℝ} \n  (ha  : 0 < a) (hb  : 0 < b)\n  (h_bound  : ∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a*x + b| ≤ 2)  : \n  (∀ a' b'  : ℝ, 0 < a' → 0 < b' → \n    (∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a'*x + b'| ≤ 2) → \n    a'*b' ≤ a*b) →\n  2*a*2017 + b = 4035 := by",
+  "lemmas": [
+   "lemma  max_product_function_value_lemma₁ {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h_bound : ∀ x : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2 * a * x + b| ≤ 2) : 2 * a * 2017 + b = 4035 := by",
+   "lemma  max_product_function_value_lemma₂ {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h_bound : ∀ x : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2 * a * x + b| ≤ 2) : 2 * a * 2017 + b = 4035 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_063",
+  "iteration": 240,
+  "seed_id": "88325cf1",
+  "target": "theorem isosceles_45_deg_not_always_similar  : \n  ∃ (t1 t2  : ℝ × ℝ × ℝ), \n    -- t1 and t2 are valid triangle angle triples\n    (t1.1 + t1.2.1 + t1.2.2 = 180) ∧ \n    (t2.1 + t2.2.1 + t2.2.2 = 180) ∧\n    -- Both triangles are isosceles\n    (t1.1 = t1.2.1) ∧\n    (t2.1 = t2.2.1) ∧\n    -- Both triangles have a 45° angle\n    (t1.1 = 45 ∨ t1.2.2 = 45) ∧\n    (t2.1 = 45 ∨ t2.2.2 = 45) ∧\n    -- But they are not similar\n    ¬(t1.1 = t2.1 ∧ t1.2.1 = t2.2.1 ∧ t1.2.2 = t2.2.2) := by",
+  "lemmas": [
+   "lemma  isosceles_45_deg_not_always_similar_lemma : ∃ (t1 t2  : ℝ × ℝ × ℝ), \n    (t1.1 + t1.2.1 + t1.2.2 = 180) ∧ \n    (t2.1 + t2.2.1 + t2.2.2 = 180) ∧\n    (t1.1 = t1.2.1) ∧\n    (t2.1 = t2.2.1) ∧\n    (t1.1 = 45 ∨ t1.2.2 = 45) ∧\n    (t2.1 = 45 ∨ t2.2.2 = 45) ∧\n    ¬(t1.1 = t2.1 ∧ t1.2.1 = t2.2.1 ∧ t1.2.2 = t2.2.2) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_064",
+  "iteration": 240,
+  "seed_id": "88325cf1",
+  "target": "theorem isosceles_45_deg_not_always_similar  : \n  ∃ (t1 t2  : ℝ × ℝ × ℝ), \n    -- t1 and t2 are valid triangle angle triples\n    (t1.1 + t1.2.1 + t1.2.2 = 180) ∧ \n    (t2.1 + t2.2.1 + t2.2.2 = 180) ∧\n    -- Both triangles are isosceles\n    (t1.1 = t1.2.1) ∧\n    (t2.1 = t2.2.1) ∧\n    -- Both triangles have a 45° angle\n    (t1.1 = 45 ∨ t1.2.2 = 45) ∧\n    (t2.1 = 45 ∨ t2.2.2 = 45) ∧\n    -- But they are not similar\n    ¬(t1.1 = t2.1 ∧ t1.2.1 = t2.2.1 ∧ t1.2.2 = t2.2.2) := by",
+  "lemmas": [
+   "lemma  isosceles_45_deg_not_always_similar_aux : \n  ∃ (t1 t2  : ℝ × ℝ × ℝ), \n    (t1.1 + t1.2.1 + t1.2.2 = 180) ∧ \n    (t2.1 + t2.2.1 + t2.2.2 = 180) ∧\n    (t1.1 = t1.2.1) ∧\n    (t2.1 = t2.2.1) ∧\n    (t1.1 = 45 ∨ t1.2.2 = 45) ∧\n    (t2.1 = 45 ∨ t2.2.2 = 45) ∧\n    ¬(t1.1 = t2.1 ∧ t1.2.1 = t2.2.1 ∧ t1.2.2 = t2.2.2) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_065",
+  "iteration": 240,
+  "seed_id": "075b1fbf",
+  "target": "theorem lean_workbook_plus_16760_7  (t  : ℝ)\n  (h₀  : 0 < t)\n  (h₁  : (6 * (t + 10) - (120 + 0.5 * (t - 5))) % 360 = 180)  :\n  t = 25 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_16760_7_lemma₁ (t : ℝ) (h₀ : 0 < t) : (6 * (t + 10) - (120 + 0.5 * (t - 5))) % 360 = 180 → t = 25 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_066",
+  "iteration": 240,
+  "seed_id": "075b1fbf",
+  "target": "theorem lean_workbook_plus_16760_7  (t  : ℝ)\n  (h₀  : 0 < t)\n  (h₁  : (6 * (t + 10) - (120 + 0.5 * (t - 5))) % 360 = 180)  :\n  t = 25 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_16760_7_lemma₁ {t : ℝ} (h₀ : 0 < t) (h₁ : (6 * (t + 10) - (120 + 0.5 * (t - 5))) % 360 = 180) : t = 25 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_067",
+  "iteration": 240,
+  "seed_id": "e1c52029",
+  "target": "theorem decimal_parts_sum  : ∃ (S  : Finset ℝ), \n  (∀ x ∈ S, x > 0) ∧ \n  (∀ x ∈ S, x - ⌊x⌋ = 1/(⌊x⌋)) ∧ \n  S.card = 5 ∧\n  (∑ x in S, x) = 21.45 := by",
+  "lemmas": [
+   "lemma  decimal_parts_sum_lemma₁ (S : Finset ℝ) (h₁ : ∀ x ∈ S, x > 0) (h₂ : ∀ x ∈ S, x - ⌊x⌋ = 1 / (⌊x⌋ : ℝ)) (h₃ : S.card = 5) (h₄ : ∑ x in S, x = 21.45) : S = {7.25, 5.25, 3.5, 2.5, 2.5} := by",
+   "lemma  decimal_parts_sum_lemma₂ (S : Finset ℝ) (h₁ : S = {7.25, 5.25, 3.5, 2.5, 2.5}) (h₂ : ∀ x ∈ S, x > 0) (h₃ : ∀ x ∈ S, x - ⌊x⌋ = 1 / (⌊x⌋ : ℝ)) : (∑ x in S, x) = 21.45 := by",
+   "lemma  decimal_parts_sum_lemma : ∃ (S : Finset ℝ), (∀ x ∈ S, x > 0) ∧ (∀ x ∈ S, x - ⌊x⌋ = 1 / (⌊x⌋ : ℝ)) ∧ S.card = 5 ∧ (∑ x in S, x) = 21.45 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_068",
+  "iteration": 240,
+  "seed_id": "e5ae1550",
+  "target": "theorem statement_B_is_incorrect_6  :\n  ∃ (A B C  : ℝ × ℝ × ℝ) (α  : Set (ℝ × ℝ × ℝ)),\n  -- A, B, C lie on a line (are collinear)\n  (∃ (t₁ t₂  : ℝ), A ≠ B ∧ B ≠ C ∧ A = B + t₁ • (B - A) ∧ B = C + t₂ • (C - B)) ∧\n  -- A, B, C are all in plane α\n  (A ∈ α ∧ B ∈ α ∧ C ∈ α) ∧\n  -- But they don't determine α uniquely\n  ∃ (β  : Set (ℝ × ℝ × ℝ)), (A ∈ β ∧ B ∈ β ∧ C ∈ β) ∧ α ≠ β := by",
+  "lemmas": [
+   "lemma  statement_B_is_incorrect_6_lemma₁ : ∃ (A B C : ℝ × ℝ × ℝ) (α : Set (ℝ × ℝ × ℝ)), (∃ t₁ t₂ : ℝ, A ≠ B ∧ B ≠ C ∧ A = B + t₁ • (B - A) ∧ B = C + t₂ • (C - B)) ∧ (A ∈ α ∧ B ∈ α ∧ C ∈ α) ∧ ∃ (β : Set (ℝ × ℝ × ℝ)), (A ∈ β ∧ B ∈ β ∧ C ∈ β) ∧ α ≠ β := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_069",
+  "iteration": 240,
+  "seed_id": "93fb7ff4",
+  "target": "theorem chord_length_equality (k  : ℝ)  : \n  let l₁  := fun (x y  : ℝ) => y = k * x + 2\n  let l₂  := fun (x y  : ℝ) => k * x + y - 2 = 0\n  let C  := fun (x y  : ℝ) => x^2 / 9 + y^2 / 8 = 1\n  ∀ x₁ y₁ x₂ y₂, C x₁ y₁ → C x₂ y₂ → \n  l₁ x₁ y₁ → l₁ x₂ y₂ →\n  ∃ x₃ y₃ x₄ y₄, C x₃ y₃ ∧ C x₄ y₄ ∧\n  l₂ x₃ y₃ ∧ l₂ x₄ y₄ ∧\n  (x₁ - x₂)^2 + (y₁ - y₂)^2 = (x₃ - x₄)^2 + (y₃ - y₄)^2 := by",
+  "lemmas": [
+   "lemma  chord_length_equality_lemma₀ {k : ℝ} {x₁ y₁ x₂ y₂ : ℝ}\n  (h₁ : x₁^2 / 9 + y₁^2 / 8 = 1) (h₂ : x₂^2 / 9 + y₂^2 / 8 = 1)\n  (h₃ : y₁ = k * x₁ + 2) (h₄ : y₂ = k * x₂ + 2) : \n  ∃ x₃ y₃ x₄ y₄ : ℝ, x₃^2 / 9 + y₃^2 / 8 = 1 ∧ x₄^2 / 9 + y₄^2 / 8 = 1 ∧\n  k * x₃ + y₃ - 2 = 0 ∧ k * x₄ + y₄ - 2 = 0 ∧\n  (x₁ - x₂)^2 + (y₁ - y₂)^2 = (x₃ - x₄)^2 + (y₃ - y₄)^2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_070",
+  "iteration": 240,
+  "seed_id": "93fb7ff4",
+  "target": "theorem chord_length_equality (k  : ℝ)  : \n  let l₁  := fun (x y  : ℝ) => y = k * x + 2\n  let l₂  := fun (x y  : ℝ) => k * x + y - 2 = 0\n  let C  := fun (x y  : ℝ) => x^2 / 9 + y^2 / 8 = 1\n  ∀ x₁ y₁ x₂ y₂, C x₁ y₁ → C x₂ y₂ → \n  l₁ x₁ y₁ → l₁ x₂ y₂ →\n  ∃ x₃ y₃ x₄ y₄, C x₃ y₃ ∧ C x₄ y₄ ∧\n  l₂ x₃ y₃ ∧ l₂ x₄ y₄ ∧\n  (x₁ - x₂)^2 + (y₁ - y₂)^2 = (x₃ - x₄)^2 + (y₃ - y₄)^2 := by",
+  "lemmas": [
+   "lemma  use_helper_lemmas (k : ℝ) : ∀ (x₁ y₁ x₂ y₂ : ℝ), (x₁ ^ 2 / 9 + y₁ ^ 2 / 8 = 1) → (x₂ ^ 2 / 9 + y₂ ^ 2 / 8 = 1) → (y₁ = k * x₁ + 2) → (y₂ = k * x₂ + 2) → (∃ x₃ y₃ x₄ y₄ : ℝ, (x₃ ^ 2 / 9 + y₃ ^ 2 / 8 = 1) ∧ (x₄ ^ 2 / 9 + y₄ ^ 2 / 8 = 1) ∧ (k * x₃ + y₃ - 2 = 0) ∧ (k * x₄ + y₄ - 2 = 0) ∧ ((x₁ - x₂) ^ 2 + (y₁ - y₂) ^ 2 = (x₃ - x₄) ^ 2 + (y₃ - y₄) ^ 2)) := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_071",
+  "iteration": 240,
+  "seed_id": "93fb7ff4",
+  "target": "theorem chord_length_equality (k  : ℝ)  : \n  let l₁  := fun (x y  : ℝ) => y = k * x + 2\n  let l₂  := fun (x y  : ℝ) => k * x + y - 2 = 0\n  let C  := fun (x y  : ℝ) => x^2 / 9 + y^2 / 8 = 1\n  ∀ x₁ y₁ x₂ y₂, C x₁ y₁ → C x₂ y₂ → \n  l₁ x₁ y₁ → l₁ x₂ y₂ →\n  ∃ x₃ y₃ x₄ y₄, C x₃ y₃ ∧ C x₄ y₄ ∧\n  l₂ x₃ y₃ ∧ l₂ x₄ y₄ ∧\n  (x₁ - x₂)^2 + (y₁ - y₂)^2 = (x₃ - x₄)^2 + (y₃ - y₄)^2 := by",
+  "lemmas": [
+   "lemma  lemma1 {k : ℝ} {x₁ y₁ x₂ y₂ : ℝ} (h₁ : x₁ ^ 2 / 9 + y₁ ^ 2 / 8 = 1) (h₂ : x₂ ^ 2 / 9 + y₂ ^ 2 / 8 = 1)  (h₃ : y₁ = k * x₁ + 2) (h₄ : y₂ = k * x₂ + 2) : ∃ x₃ y₃ x₄ y₄ : ℝ, x₃ ^ 2 / 9 + y₃ ^ 2 / 8 = 1 ∧ x₄ ^ 2 / 9 + y₄ ^ 2 / 8 = 1 ∧ k * x₃ + y₃ - 2 = 0 ∧ k * x₄ + y₄ - 2 = 0 ∧ (x₁ - x₂) ^ 2 + (y₁ - y₂) ^ 2 = (x₃ - x₄) ^ 2 + (y₃ - y₄) ^ 2 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_072",
+  "iteration": 240,
+  "seed_id": "793afa11",
+  "target": "theorem lean_workbook_plus_24131_7  :\n  ∀ f g  : ℝ → ℝ,\n    ∀ a  : ℝ,\n    (∀ x, f x = a^x * g x)\n    ∧ (∀ x, g x ≠ 0)\n    ∧ (∀ x, f x * g x'' < f x'' * g x)\n    ∧ (f 1 / g 1 + f (-1) / g (-1) = 5 / 2)\n    → (∑ k in Finset.range 10, (f k / g k)) > 15 / 16 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_24131_7_lemma₀ {f g : ℝ → ℝ} {a : ℝ} (h₀ : ∀ x, f x = a ^ x * g x)\n    (h₁ : ∀ x, g x ≠ 0) (h₂ : ∀ x, f x * g x'' < f x'' * g x) (h₃ : f 1 / g 1 + f (-1) / g (-1) = 5 / 2) :\n    (∑ k in Finset.range 10, (f k / g k)) > 15 / 16 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_073",
+  "iteration": 240,
+  "seed_id": "df7af342",
+  "target": "theorem lean_workbook_plus_60687_7  (a  : ℕ → ℝ)\n  (h₀  : 0 < a)\n  (h₁  : ∃ r, ∀ n, a (n + 1) = r * a n)\n  (h₂  : a 1 * a 9 = 4)  :\n  ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_60687_7_lemma₁ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) : ∀ n, a (n + 1) = (Classical.choose h₁) * a n := by",
+   "lemma  lean_workbook_plus_60687_7_lemma₂ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) : a 1 * a 9 = 4 → ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_074",
+  "iteration": 240,
+  "seed_id": "df7af342",
+  "target": "theorem lean_workbook_plus_60687_7  (a  : ℕ → ℝ)\n  (h₀  : 0 < a)\n  (h₁  : ∃ r, ∀ n, a (n + 1) = r * a n)\n  (h₂  : a 1 * a 9 = 4)  :\n  ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_60687_7_lemma₁ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) :\n  ∀ n : ℕ, a (n + 1) = (Classical.choose h₁) * a n := by",
+   "lemma  lean_workbook_plus_60687_7_lemma₂ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) :\n  (∑ k in Finset.Icc 1 9, Real.logb 2 (a k)) = 9 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_075",
+  "iteration": 240,
+  "seed_id": "df7af342",
+  "target": "theorem lean_workbook_plus_60687_7  (a  : ℕ → ℝ)\n  (h₀  : 0 < a)\n  (h₁  : ∃ r, ∀ n, a (n + 1) = r * a n)\n  (h₂  : a 1 * a 9 = 4)  :\n  ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by",
+  "lemmas": [
+   "lemma  lean_workbook_plus_60687_7_lemma₁ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) : ∀ n, a (n + 1) = (Classical.choose h₁) * a n := by",
+   "lemma  lean_workbook_plus_60687_7_lemma₂ {a : ℕ → ℝ} (h₁ : ∃ r, ∀ n, a (n + 1) = r * a n) (h₂ : a 1 * a 9 = 4) : ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   1
+  ],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_076",
+  "iteration": 240,
+  "seed_id": "bf9f4450",
+  "target": "theorem trig_problem_153 (x  : ℝ) (h  : sin (Real.pi/6 - x) = 1/2)  : \n  sin (19*Real.pi/6 - x) + (sin (-2*Real.pi/3 + x))^2 = 1/4 := by",
+  "lemmas": [
+   "lemma  sin_sub_pi_div_six (x : ℝ) (h : sin (Real.pi/6 - x) = 1/2) : sin (19 * Real.pi / 6 - x) + (sin (-2 * Real.pi / 3 + x))^2 = 1 / 4 := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_077",
+  "iteration": 240,
+  "seed_id": "bf9f4450",
+  "target": "theorem trig_problem_153 (x  : ℝ) (h  : sin (Real.pi/6 - x) = 1/2)  : \n  sin (19*Real.pi/6 - x) + (sin (-2*Real.pi/3 + x))^2 = 1/4 := by",
+  "lemmas": [
+   "lemma  sin_sub₁ (x : ℝ) : sin (Real.pi / 6 - x) = sin (Real.pi / 6) * cos x - cos (Real.pi / 6) * sin x := by",
+   "lemma  sin_sub₂ (x : ℝ) : sin (19 * Real.pi / 6 - x) = sin (2 * Real.pi + Real.pi / 6 - x) := by",
+   "lemma  sin_sub₃ (x : ℝ) : sin (2 * Real.pi + Real.pi / 6 - x) = sin (Real.pi / 6 - x) := by",
+   "lemma  sin_sub₄ (x : ℝ) : sin (Real.pi / 6 - x) = 1 / 2 → sin (19 * Real.pi / 6 - x) + (sin (-2 * Real.pi / 3 + x))^2 = 1 / 4 := by"
+  ],
+  "gold_has_copy": false,
+  "gold_copy_indices": [],
+  "gold_pure": false,
+  "difflib_pred": true
+ },
+ {
+  "id": "it240_078",
+  "iteration": 240,
+  "seed_id": "749095f1",
+  "target": "theorem lean_workbook_50252_4  (a b c  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : c^2 = a^2 + b^2)\n  (h₂  : ∃ x y, (x - Real.sqrt 3)^2 + (y - 1)^2 = 1 ∧ b * x + a * y = 0)  :\n  2 = c / a := by",
+  "lemmas": [
+   "lemma  lean_workbook_50252_4_lemma₁ {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h₁ : c^2 = a^2 + b^2) : 2 = c / a := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": false
+ },
+ {
+  "id": "it240_079",
+  "iteration": 240,
+  "seed_id": "749095f1",
+  "target": "theorem lean_workbook_50252_4  (a b c  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : c^2 = a^2 + b^2)\n  (h₂  : ∃ x y, (x - Real.sqrt 3)^2 + (y - 1)^2 = 1 ∧ b * x + a * y = 0)  :\n  2 = c / a := by",
+  "lemmas": [
+   "lemma  lean_workbook_50252_4_lemma₁ {a b c : ℝ} (h₀ : 0 < a ∧ 0 < b ∧ 0 < c) (h₁ : c^2 = a^2 + b^2) (h₂ : ∃ x y, (x - Real.sqrt 3)^2 + (y - 1)^2 = 1 ∧ b * x + a * y = 0) : 2 = c / a := by"
+  ],
+  "gold_has_copy": true,
+  "gold_copy_indices": [
+   0
+  ],
+  "gold_pure": true,
+  "difflib_pred": true
+ }
+]

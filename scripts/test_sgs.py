@@ -67,12 +67,12 @@ def run_experiment(
     pipeline_config = PipelineConfig(
         save_data_extension="pkl",
         eval_init_model=False,
-        num_master_verification_workers=110,
+        num_master_verification_workers=64,
         pipeline_proving_and_verification=True,
         eval_in_seperate_job=False,
         eval_gen_resources_config=eval_gen_resource_config,
         # Data
-        prover_dataset_path="data/D_3k_small_prover_dataset.json",
+        prover_dataset_path="data/D_3k_prover_dataset_guide_ratio_no1_top1000.json",
         conjecturer_dataset_path="data/conjecturer_dataset.json",
         proofs_per_sample=8,
         # Models
@@ -114,6 +114,7 @@ def run_experiment(
         # Wandb
         wandb_project="sgs",
         wandb_tags=wandb_tags,
+        wandb_resume_id=False,  # always start a fresh ONLINE run (never cloud-resume a stale wandb.json)
         freeze_prover=False,
         statement_selection_mode=StatementSelectionMode.HARD,
     )

@@ -5,6 +5,9 @@ from sgs.utils.prompts import (
     extract_conjecture_deepseek_v2,
     get_deepseek_prover_v2_prompt,
     get_deepseek_prover_v2_conjecturer_prompt,
+    get_deepseek_prover_v2_sketch_prompt,
+    extract_sketch_deepseek_v2,
+    SKETCH_GENERATOR_PREFILL,
 )
 from sgs.models.model_types import (
     ProverConfig,
@@ -179,6 +182,28 @@ def get_deepseek_prover_v2_conjecturer_config(
         chat=True,
     )
     return conjecturer_config
+
+
+def get_deepseek_prover_v2_sketch_generator_config() -> ConjecturerConfig:
+    """Frozen decomposition SKETCH generator (DeepSeek-Prover-V2-7B).
+
+    Generates a decomposition sketch (helper ``lemma ... := by sorry`` declarations + a glue
+    theorem) for a target. Uses the required assistant-turn PREFILL so the first emitted token
+    opens a lemma instead of the model re-proving the target directly. Consumed ONLY by the
+    sketch-decomposition pipeline; the standard SGS runs never build it.
+    """
+    sketch_config = ConjecturerConfig(
+        model_name="deepseek-ai/DeepSeek-Prover-V2-7B",
+        model_type=ModelType.LOCAL,
+        prompt_getter=get_deepseek_prover_v2_sketch_prompt,
+        output_extractor=extract_sketch_deepseek_v2,
+        max_tokens=4096,
+        dtype="bfloat16",
+        setup=ConjecturerSetup.SKETCH_DECOMPOSITION,
+        chat=True,
+        prefill=SKETCH_GENERATOR_PREFILL,
+    )
+    return sketch_config
 
 
 # ------------------------------------------------------------

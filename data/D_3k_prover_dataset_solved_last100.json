@@ -1,0 +1,805 @@
+{
+  "iterations": [],
+  "target_statements": {
+    "db5d9392": {
+      "id": "db5d9392",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_34546  (a b c d e f  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧ 0 < f)\n  (h₁  : a + b + c + d + e + f = 1)\n  (h₂  : a / b + b / c + c / d + d / e + e / f + f / a = 1)  :\n  (a / c + b / d + c / e + d / f + e / a + f / b) = 3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "39cb628b": {
+      "id": "39cb628b",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem solution_system_61 (b  : ℝ) (h_b  : b ≠ 0) (x y z  : ℝ)\n  (h1  : 3*x*y*z - x^3 - y^3 - z^3 = b^3)\n  (h2  : x + y + z = 2*b)\n  (h3  : x^2 + y^2 - z^2 = b^2)  : \n  z = 0 ∧ x*y = (3/2)*b^2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "561e9691": {
+      "id": "561e9691",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_49889_2  (S  : Finset ℤ)\n  (h₀  : ∀ (x  : ℤ), x ∈ S ↔ 0 < x ∧ 15^3 % x = 0)  :\n  S.card = 16 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "170ea7b0": {
+      "id": "170ea7b0",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_36928_7  (k  : ℝ)\n  (h₀  : ∀ x, k * x^2 + 2 * k * x - 1 < 0)  :\n  -1 < k ∧ k ≤ 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "188c2c97": {
+      "id": "188c2c97",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem roots_sum_problem_5 (p q r s  : ℝ) \n    (h_distinct  : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s)\n    (h_roots1  : r^2 - 14*p*r - 15*q = 0)\n    (h_roots2  : s^2 - 14*p*s - 15*q = 0)\n    (h_roots3  : p^2 - 14*r*p - 15*s = 0)\n    (h_roots4  : q^2 - 14*r*q - 15*s = 0)  : \n    p + q + r + s = 3150 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "3ed2d24e": {
+      "id": "3ed2d24e",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_32677  (m n p q  : ℤ)\n  (h₀  : 0 < m ∧ 0 < n ∧ 0 < p ∧ 0 < q)\n  (h₁  : m ≠ n)\n  (h₂  : m ≠ p)\n  (h₃  : m ≠ q)\n  (h₄  : n ≠ p)\n  (h₅  : n ≠ q)\n  (h₆  : p ≠ q)\n  (h₇  : (6 - m) * (6 - n) * (6 - p) * (6 - q) = 4)  :\n  m + n + p + q = 24 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "65181403": {
+      "id": "65181403",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_46892  (a b c  : ℤ)\n  (h₀  : (a - b)^10 + (a - c)^10 = 1)  :\n  abs (a - b) + abs (b - c) + abs (c - a) = 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "79b7304d": {
+      "id": "79b7304d",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem intersection_points_largest_value\n  (a b c d e  : ℝ)\n  (h_roots  : ∃ p q r  : ℝ, \n    ∀ x  : ℝ, x^6 - 14*x^5 + 45*x^4 - 30*x^3 + a*x^2 + b*x + c - (d*x + e) = \n            (x-p)^2 * (x-q)^2 * (x-r)^2)  :\n  ∃ p q r  : ℝ, \n    (∀ x  : ℝ, x^6 - 14*x^5 + 45*x^4 - 30*x^3 + a*x^2 + b*x + c - (d*x + e) = \n              (x-3)^2 * (x-6)^2 * (x-8)^2) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "7e5ff903": {
+      "id": "7e5ff903",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem arithmetic_seq_sum_177  : \n  ∀ (a  : ℕ → ℚ), -- arithmetic sequence\n  (∀ n m  : ℕ, a (n + 1) - a n = a (m + 1) - a m) → -- arithmetic sequence property\n  a 0 = 2 → -- first term is 2\n  (a 1)^2 = 2 * a 3 → -- second term squared equals twice fourth term\n  (a 0 + a 1 + a 2 + a 3 + a 4 + a 5 + a 6 + a 7 + a 8 + a 9 = 20) ∨ \n  (a 0 + a 1 + a 2 + a 3 + a 4 + a 5 + a 6 + a 7 + a 8 + a 9 = 110) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "c688712d": {
+      "id": "c688712d",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem tan_sum_problem_8 {x y  : ℝ} (h1  : tan x + tan y = 30) \n    (h2  : cot x + cot y = 40) (hx  : tan x ≠ 0) (hy  : tan y ≠ 0)  : \n    tan (x + y) = 120 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "74ff2bc8": {
+      "id": "74ff2bc8",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem relationship_between_y  : \n  let y₁  := Real.rpow 4 0.2\n  let y₂  := Real.rpow (1/2) (-0.3)\n  let y₃  := Real.log 8 / Real.log (1/2)\n  y₁ > y₂ ∧ y₂ > y₃ := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "7b56d198": {
+      "id": "7b56d198",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem fourth_term_value_4 (x  : ℝ)  :\n  let seq  := fun n => (2 * n - 1) * x^n\n  seq 1 = x ∧ \n  seq 2 = 3 * x^2 ∧ \n  seq 3 = 5 * x^3 ∧ \n  seq 5 = 9 * x^5 →\n  seq 4 = 7 * x^4 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "96dce42f": {
+      "id": "96dce42f",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem intersection_value_5 {θ  : ℝ} (hθ_pos  : θ > 0)\n    (hθ_pi  : θ ∈ Set.Ioo (3 * Real.pi / 2) (2 * Real.pi))\n    (hθ_cos  : θ = -(1 / tan θ))  : (1 + θ^2) * sin (2*θ) / θ = -2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "9d9315d0": {
+      "id": "9d9315d0",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem no_two_cubes_between_squares_2  : \n  ∀ (a b n  : ℕ), n^2 < a^3 → a^3 < b^3 → b^3 < (n + 1)^2 → False := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "09b83461": {
+      "id": "09b83461",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem unique_solution_297  : \n  ∀ (a b c  : ℕ), 2^a + 9^b = 2*5^c + 5 → a = 1 ∧ b = 0 ∧ c = 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "5f391370": {
+      "id": "5f391370",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem acid_concentration_problem  :\n  ∀ (W  : ℝ), -- total water amount\n  W > 0 → -- water amount is positive\n  (10 / (10 + 190) = 1 / 20) → -- first flask condition\n  (20 / (20 + (W - 190)) = 7 / 30) → -- second flask condition\n  (30 / (30 + W) = 21 / 200) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "e643fd4e": {
+      "id": "e643fd4e",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_80046_5  (r b w  : Finset ℕ)\n  (h₀  : r.card = 9 ∧ b.card = 9 ∧ w.card = 9)\n  (h₁  : r ∪ b ∪ w = Finset.Icc 1 27)\n  (h₂  : ∀ x y z  : ℕ, x ∈ r ∧ y ∈ b ∧ z ∈ w → x ≠ y ∧ y ≠ z ∧ z ≠ x)\n  (h₃  : ∀ x y z  : ℕ, x ∈ r ∧ y ∈ b ∧ z ∈ w → x + y + z = 27)  :\n  ∃ A B C  : Fin 3 → Fin 3 → Fin 3 → ℕ, ∀ i j k, (A i j k ∈ r ∧ B i j k ∈ b ∧ C i j k ∈ w) ∧ (A i j k ≠ B i j k ∧ B i j k ≠ C i j k ∧ C i j k ≠ A i j k) ∧ (A i j k + B i j k + C i j k = 27) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "152a9eb4": {
+      "id": "152a9eb4",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_60586_2  (r  : ℝ)\n  (t  : ℝ)\n  (h₀  : r * t = 15 / 5280)\n  (h₁  : (r + 6) * (t - 1 / 4) = 15 / 5280)\n  (h₂  : 1 / 4 ≠ 0)\n  (h₃  : r ≠ 0)\n  (h₄  : t ≠ 0)  :\n  r = 12 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "054567e5": {
+      "id": "054567e5",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem sqrt_seven_plus_three_power_six_floor  : ⌊(Real.sqrt 7 + Real.sqrt 3)^6⌋ = 7039 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "817ab7c3": {
+      "id": "817ab7c3",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_19816_7  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, 0 < f x)\n  (h₁  : ∀ x, Real.sqrt (2 * f x) - Real.sqrt (2 * f x - f (2 * x)) ≥ 2)  :\n  12 + 8 * Real.sqrt 2 ≤ f 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "2844b158": {
+      "id": "2844b158",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem sin_cos_min_value_5  : \n  let f  := fun (x  : ℝ) ↦ sin x + cos x\n  let g  := fun (x  : ℝ) ↦ f (x + Real.pi/4) + f (x + 3*Real.pi/4)\n  ∃ x₀  : ℝ, g x₀ = -2 ∧ ∀ x  : ℝ, g x ≥ -2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "128a1784": {
+      "id": "128a1784",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem area_inequality_3 {a b c d F  : ℝ} (ha  : 0 < a) (hb  : 0 < b) \n    (hc  : 0 < c) (hd  : 0 < d) (hF  : 0 < F)  : \n    Real.sqrt (F * (a/(a+c)) * (b/(b+d))) + Real.sqrt (F * (c/(a+c)) * (d/(b+d))) ≤ Real.sqrt F := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "3a9522ad": {
+      "id": "3a9522ad",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_42568  (a b c  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : c < a + b)\n  (h₂  : b < a + c)\n  (h₃  : a < b + c)  :\n  ∃ (x  : ℝ), ∃ (y  : ℝ), ∀ (d  : ℝ), (d ∈ Set.Icc 0 1 → ∃ (e  : ℝ), e ∈ Set.Icc 0 1 ∧ (x + d * (y - x) = e * (a + b) ∧ y - x = (b - a) * (y + x - (a + b)) / (2 * (a + b)))) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "dbb11eca": {
+      "id": "dbb11eca",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem vector_value_solution \n    (x  : ℝ) \n    (hx  : x ∈ Set.Icc 0 Real.pi)\n    (h  : (cos (3*x/2))^2 + (sin (3*x/2))^2 + (cos (x/2))^2 + (sin (x/2))^2 + \n         2*(cos (3*x/2))*(cos (x/2)) + 2*(sin (3*x/2))*(sin (x/2)) = 1)  :\n    x = Real.pi/3 ∨ x = 2*Real.pi/3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "771a095c": {
+      "id": "771a095c",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem ellipse_special_intersection_eccentricity \n    (a b c  : ℝ) \n    (ha  : a > 0)\n    (hb  : b > 0)\n    (hab  : a > b)\n    (hc  : c > 0)\n    (h_ellipse  : c^2 = a^2 - b^2) -- standard relation for ellipse\n    (h_intersect  : c^2/a^2 + 4*c^2/b^2 = 1) -- point (c,2c) lies on ellipse\n     : c/a = √2 - 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "46c879f1": {
+      "id": "46c879f1",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_19993_4 (A  : ℕ → ℕ) (hA  : ∀ n k, A (n + k) - A k ∣ A n) (B  : ℕ → ℕ) (hB  : ∀ n, B n = ∏ k in Finset.range n, A k)  : ∀ n k, B (n + k) ∣ (B n * B k) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "970a7b64": {
+      "id": "970a7b64",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem geometric_sequence_problem_314\n  (a  : ℕ → ℝ)  -- The sequence\n  (S  : ℕ → ℝ)  -- The partial sums\n  (T  : ℕ → ℝ)  -- The partial sums of {naₙ}\n  (h_a1  : a 1 = 1/2)  -- First term is 1/2\n  (h_geom  : ∃ q  : ℝ, q > 0 ∧ ∀ n  : ℕ, n > 0 → a (n+1) = a n * q)  -- Geometric sequence\n  (h_S  : ∀ n  : ℕ, n > 0 → S n = ∑ i in Finset.range n, a (i+1))  -- Definition of Sₙ\n  (h_T  : ∀ n  : ℕ, n > 0 → T n = ∑ i in Finset.range n, (i+1) * a (i+1))  -- Definition of Tₙ\n  (h_arith  : 2 * (S 5 + a 5) = (S 3 + a 3) + (S 4 + a 4))  -- Arithmetic sequence condition\n   : (∀ n  : ℕ, n > 0 → a n = 1/(2^n)) ∧ \n    (∀ n  : ℕ, n > 0 → T n = 2 - (n+2)/(2^n)) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "f9c44e81": {
+      "id": "f9c44e81",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem parabola_distance_minimum_3  : \n  let parabola  := {P  : ℝ × ℝ | (P.2)^2 = 4 * P.1}\n  let axis  := {P  : ℝ × ℝ | P.1 = -1}  -- axis of symmetry x = -1\n  let line  := {P  : ℝ × ℝ | 4 * P.1 - 3 * P.2 + 11 = 0}\n  let dist_to_axis (P  : ℝ × ℝ)  := |P.1 - (-1)|  -- distance from point to vertical axis\n  let dist_to_line (P  : ℝ × ℝ)  := |4 * P.1 - 3 * P.2 + 11| / Real.sqrt (16 + 9)\n  ∀ P ∈ parabola, dist_to_axis P + dist_to_line P ≥ 3 ∧ \n  ∃ P₀ ∈ parabola, dist_to_axis P₀ + dist_to_line P₀ = 3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "ced7b525": {
+      "id": "ced7b525",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem quadratic_min_value_13 (a  : ℝ)  : \n  let f  := fun x  : ℝ => x^2 - 2*a*x - 1\n  ∀ x ≥ 2, \n    ((a ≤ 2 → f x ≥ 3 - 4*a) ∧ \n     (a > 2 → f x ≥ -a^2 - 1)) ∧\n    (∃ x₀ ≥ 2, \n      ((a ≤ 2 → f x₀ = 3 - 4*a) ∧ \n       (a > 2 → f x₀ = -a^2 - 1))) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "4cac957c": {
+      "id": "4cac957c",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem symmetric_sequence_19_terms \n  -- Assume we have a sequence c of length 19\n  (c  : Fin 19 → ℝ)\n  -- Assume it's symmetric : c_i = c_{20-i} for all i\n  (h_sym  : ∀ i  : Fin 19, c i = c (19 - i + 1))\n  -- Assume terms 10-19 form geometric sequence with first term 1 and ratio 2\n  (h_geom_first  : c 10 = 1)\n  (h_geom_ratio  : ∀ i  : Fin 9, c (i + 11) = 2 * c (i + 10))  :\n  -- Then c₁₉ = 2^9 and sum of all terms = 2^11 - 3\n  (c 19 = 2^9) ∧ (∑ i  : Fin 19, c i = 2^11 - 3) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "71905a91": {
+      "id": "71905a91",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem negative_real_inequality {x y  : ℝ} (hx  : x < 0) (hy  : y < 0)  :\n    x^4/y^4 + y^4/x^4 - x^2/y^2 - y^2/x^2 + x/y + y/x ≥ 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "d0f8cf54": {
+      "id": "d0f8cf54",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_14745_3  (n  : ℕ)\n  (h₀  : 0 < n)\n  (h₁  : 9 * (∑ k in Finset.range n, 9 * 10^k) = (∑ k in Finset.range (n + 1), 8 * 10^k))  :\n  n = 111 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "6bdbcec6": {
+      "id": "6bdbcec6",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_15965  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = x^2 + x * Real.sin x + Real.cos x)\n  (h₁  : ∀ x, x^2 + x * Real.sin x + Real.cos x = b ↔ x = a)  :\n  a = 0 ∧ b = 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "92b0dd0f": {
+      "id": "92b0dd0f",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem sequence_2016_4 (a  : ℕ → ℚ) \n    (h_rec  : ∀ n  : ℕ, n ≥ 3 → a n = (a (n-1))/(a (n-2)))\n    (h_init1  : a 1 = 2)\n    (h_init2  : a 2 = 1/3)  : a 2016 = 6 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "2120c493": {
+      "id": "2120c493",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_19346_5  (x y p m  : ℝ)\n  (h₀  : 0 < p ∧ 0 < m)\n  (h₁  : m = (x + p / 2) / (Real.sqrt ((x + p / 2)^2 + y^2)))\n  (h₂  : x^2 + y^2 = 2 * p * x)  :\n  m ≥ Real.sqrt 2 / 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "fb88adc3": {
+      "id": "fb88adc3",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem ellipse_projection_max  : \n  ∀ x y  : ℝ, x^2/25 + y^2/9 = 1 → 48*x/(x^2 + y^2) ≤ 10 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "34fe1b3f": {
+      "id": "34fe1b3f",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_18499_3  (x  : ℝ)\n  (a  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : 0 < x ∧ x ≤ 2)\n  (h₁  : a = 1)\n  (h₂  : f x = a * x^2 - (x + 1) * Real.log x)\n   : f x > 1 / 2 * x := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "672c9d30": {
+      "id": "672c9d30",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem inequality_proof_49 (a b x y  : ℝ)  : \n  |a * x^2 + 2 * b * x * y - a * y^2| ≤ Real.sqrt (a^2 + b^2) * (x^2 + y^2) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "00ab549a": {
+      "id": "00ab549a",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem quadratic_inequality_range_85 {k  : ℝ} \n  (h  : ∀ x  : ℝ, k*x^2 + k*x - (3/4) < 0)  : \n  -3 < k ∧ k ≤ 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "1a25d269": {
+      "id": "1a25d269",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem log_exp_relationship_4 (x  : ℝ) (h  : x < 0)  : \n  Real.log 2 + Real.log 5 > Real.exp x := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "588d6c85": {
+      "id": "588d6c85",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_59322_2  (n  : ℕ)\n  (a  : ℕ → ℝ)\n  (h₀  : ∀ i, 0 ≤ a i ∧ a i ≤ 100)\n  (h₁  : ∀ i j, i < j → a i > a j)\n  (h₂  : ∀ i j, i < j → a i - a j ≤ Real.sqrt ((a i)^2 + (a j)^2))  :\n  ∑ i in Finset.range n, (a i - a (i + 1)) ≤ 200 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "2da78380": {
+      "id": "2da78380",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem linear_divisibility \n    (p  : ℕ) (hp  : Nat.Prime p) \n    (a b α β  : ℕ) \n    (hα  : (a * α + b) % p = 0)\n    (hβ  : (a * β + b) % p = 0)\n    (h_diff  : (α - β) % p ≠ 0)  : \n    (a % p = 0) ∧ (b % p = 0) ∧ (∀ x  : ℕ, (a * x + b) % p = 0) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "9b776668": {
+      "id": "9b776668",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem unique_solution_279 (x  : ℝ) (h  : 5 * 5^x + Real.sqrt (25 * 25^x) = 50)  : x = 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "2c3f82db": {
+      "id": "2c3f82db",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_40570_3  (a b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = if x ≥ 0 then (1 / 2)^x + 1 else (5 / 16) * x^2)\n  (h₁  : ∀ x, 0 ≤ x → f x ≥ 0)\n  (h₂  : ∃ x, f x = 5 / 4)\n  (h₃  : ∃ x, f x = 0)\n   : ∃ x, (f x)^2 + a * f x + b = 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "f93d8c8c": {
+      "id": "f93d8c8c",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem parabola_intersection_ratio_5\n    (p  : ℝ) (A B F O  : ℝ × ℝ)\n    (hp  : p > 0)\n    (hF  : F = (p, 0)) -- Focus position\n    (hO  : O = (0, 0)) -- Origin position\n    (hAF  : ‖A - F‖ = 8 * ‖O - F‖) -- Given condition\n    (hpara  : ∀ P  : ℝ × ℝ, P ∈ {P | (P.2)^2 = 2 * p * P.1} → \n      ‖P - F‖ = ‖P - ((-p), 0)‖) -- Parabola definition\n    (hA  : A ∈ {P | (P.2)^2 = 2 * p * P.1}) -- A is on parabola\n    (hB  : B ∈ {P | (P.2)^2 = 2 * p * P.1}) -- B is on parabola\n     : ‖A - F‖ / ‖B - F‖ = 2/3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "65557848": {
+      "id": "65557848",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_33874_3  (s c m  : Finset ℕ)\n  (h₀  : ∀ (x  : ℕ), x ∈ s ∨ x ∈ c ∨ x ∈ m)\n  (h₁  : ∀ (x  : ℕ), x ∈ s ∧ x ∈ c ∧ x ∈ m)\n  (h₂  : c.card = 15)\n  (h₃  : m.card = 20)\n  (h₄  : (c ∩ m).card = 8)\n   : s.card = 23 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "65eb5390": {
+      "id": "65eb5390",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lamp_game_first_player_wins \n    (n  : ℕ) -- number of lamps (2012 in the original problem)\n    (hn  : n > 0) -- assume positive number of lamps\n     : ∃ (matching  : Fin (2^n) → Fin (2^n)), \n      -- matching represents the winning strategy\n      -- properties of the matching :\n      (∀ x  : Fin (2^n), matching (matching x) = x) ∧  -- is involutive\n      (∀ x y  : Fin (2^n), matching x = matching y → x = y) ∧  -- is injective\n      (∀ x  : Fin (2^n), x ≠ matching x) -- ensures valid moves := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "ac7673f2": {
+      "id": "ac7673f2",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem equal_values_from_equal_quadratics \n  (x  : Fin 1996 → ℝ) \n  (h_quad  : ∀ (a b c  : ℝ), ∃ (i j k  : Fin 1996), i ≠ j ∧ j ≠ k ∧ i ≠ k ∧ \n    a*(x i)^2 + b*(x i) + c = a*(x j)^2 + b*(x j) + c ∧ \n    a*(x j)^2 + b*(x j) + c = a*(x k)^2 + b*(x k) + c)  :\n  ∃ (i j k  : Fin 1996), i ≠ j ∧ j ≠ k ∧ i ≠ k ∧ x i = x j ∧ x j = x k := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "66dfab4b": {
+      "id": "66dfab4b",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_28572  (x y  : ℕ)\n  (h₀  : 0 < x ∧ 0 < y)\n  (h₁  : x^2 - y^2 = 1979)  :\n  x = 990 ∧ y = 989 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "82662bb9": {
+      "id": "82662bb9",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_47321_7  (a b c d e f  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧ 0 < f)\n  (h₁  : a + b + c + d + e + f = 25)\n  (h₂  : a * b * c * d * e * f = 20 * 25)\n  (h₃  : a * b + c * d + e * f = 25)\n  (h₄  : a * c + b * d + e * f = 20)\n  (h₅  : a * d + b * c + e * f = 22.5)\n  (h₆  : a * e + b * f + c * d = 24.5)\n  (h₇  : a * f + b * e + c * d = 26.5)\n   : 4 * Real.sqrt (25 / 2 * (20 / 2) ^ 2 + (25 / 2) ^ 2) = 64.04 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "d99df3c5": {
+      "id": "d99df3c5",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem middle_zero_in_unit_interval \n    (a  : ℝ) (h_a_pos  : 0 < a) (h_a_bound  : a < 2)\n    (f  : ℝ → ℝ) (hf  : ∀ x, f x = x^3 - 4*x + a)\n    (x₁ x₂ x₃  : ℝ) \n    (h_zeros  : ∀ i ∈ ({x₁, x₂, x₃}  : Set ℝ), f i = 0)\n    (h_order  : x₁ < x₂ ∧ x₂ < x₃)  : 0 < x₂ ∧ x₂ < 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "0ed08e51": {
+      "id": "0ed08e51",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_24562_3  : ∃ a b c d e f  : ℕ, a ≠ b ∧ b ≠ c ∧ c ≠ d ∧ d ≠ e ∧ e ≠ f ∧ a + b + c + d + e + f = 100 ∧ a * b + b * c + c * d + d * e + e * f + f * a = 300 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "4c3b18ff": {
+      "id": "4c3b18ff",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_78864_4  (x  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = Real.log x - 2 / x)\n  (h₁  : 0 < x)\n  (h₂  : f x = 0)  :\n  ↑2 ≤ x ∧ x < ↑3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "dbab4911": {
+      "id": "dbab4911",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem piecewise_inequality_solution_2 (x  : ℝ)  :\n  let f  : ℝ → ℝ  := fun x ↦ if x > 1 then 2^x else x^2 - 6*x + 9\n  (f x > f 1) ↔ (x < 1 ∨ x > 2) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "7d7fb95a": {
+      "id": "7d7fb95a",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_72995_3  (x  : ℝ)\n  (h₀  : (2 :ℝ)^(3 * x + 1) - 17 * (2 :ℝ)^(2 * x) + (2 :ℝ)^(x + 3) = 0)  :\n  x = -1 ∨ x = 3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "89e205d7": {
+      "id": "89e205d7",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_34604  (a  : ℝ)\n  (h₀  : {x | a^2 - a * x + x - 1 = 0} ∪ {x | 0 ≤ x} = {x | 0 ≤ x})  :\n  -1 ≤ a ∧ a ≠ 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "57d9dca5": {
+      "id": "57d9dca5",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_59291_2  (b  : ℝ)\n  (f  : ℝ → ℝ)\n  (h₀  : ∀ x, f x = 2 * x^2 - b * x)\n  (h₁  : 0 < x)  :\n  ∃ b, Even (fun x => 2 * x^2 - b * x) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "a22ea75f": {
+      "id": "a22ea75f",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem ratio_sum_inequality {α β a b  : ℝ} (hα_pos  : 0 < α) (hβ_pos  : 0 < β) \n    (hαβ  : α ≤ β) (ha_bounds  : α ≤ a ∧ a ≤ β) (hb_bounds  : α ≤ b ∧ b ≤ β)  :\n    b/a + a/b ≤ β/α + α/β ∧ \n    (b/a + a/b = β/α + α/β ↔ (a = α ∧ b = β) ∨ (a = β ∧ b = α)) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "8952bf5e": {
+      "id": "8952bf5e",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem exists_nonconstant_function  : ∃ f  : ℝ → ℝ, \n  (¬∃ c  : ℝ, ∀ x, f x = c) ∧ \n  (∀ x  : ℝ, f (3 * x) = 3 * (f x)^2) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "10476c44": {
+      "id": "10476c44",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem max_product_function_value {a b  : ℝ} \n  (ha  : 0 < a) (hb  : 0 < b)\n  (h_bound  : ∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a*x + b| ≤ 2)  : \n  (∀ a' b'  : ℝ, 0 < a' → 0 < b' → \n    (∀ x  : ℝ, -1/2 ≤ x → x ≤ 1/2 → |2*a'*x + b'| ≤ 2) → \n    a'*b' ≤ a*b) →\n  2*a*2017 + b = 4035 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "b5b344d6": {
+      "id": "b5b344d6",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_70540  (f  : ℝ → ℝ)\n  (h₀  : ∃ α, ∀ x, f x = x^α)\n  (h₁  : f 2 = Real.sqrt 2 / 2)  :\n  f 9 = 1 / 3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "b59a7647": {
+      "id": "b59a7647",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem min_vector_magnitude\n    (a b  : ℝ × ℝ)  -- Working in ℝ² for concrete vectors\n    (h_norm  : ‖a‖ = 1)  -- a is a unit vector\n    (h_dot  : a • b = 1)  : -- dot product is 1\n    ‖b‖ ≥ 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "6178afcf": {
+      "id": "6178afcf",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem quadratic_roots_difference_75 (q  : ℝ) (hq  : q > 0) \n    (h_roots  : let x₁  := (-((2*q - 1) + Real.sqrt (4*q^2 - 8*q + 1)))/2\n               let x₂  := (-((2*q - 1) - Real.sqrt (4*q^2 - 8*q + 1)))/2\n               |x₁ - x₂| = 2)  : \n    q = 1 + Real.sqrt 7/2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "108eef91": {
+      "id": "108eef91",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem quadratic_root_problem_2\n  (a b c  : ℝ) -- The coefficients\n  (ha  : a ≠ 0) -- a is nonzero\n  (hb  : b ≠ 0) -- b is nonzero\n  (hc  : c ≠ 0) -- c is nonzero\n  (hab  : a ≠ b) -- a and b are distinct\n  (hac  : a ≠ c) -- a and c are distinct\n  (hbc  : b ≠ c) -- b and c are distinct\n  (h_root  : a * 2^2 - (a + b + c) * 2 + (b + c) = 0) -- 2 is a root\n   : let r  := (b + c - a)/a\n    a * r^2 - (a + b + c) * r + (b + c) = 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "49fb68dd": {
+      "id": "49fb68dd",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem exists_m_divides_f_iter  : ∃ m  : ℕ, 1988 ∣ (3^100 * m + (3^100 - 1)) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "63d85f96": {
+      "id": "63d85f96",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem distance_bounds_6 (A B S  : ℝ × ℝ) (d  : ℝ) \n    (h_dist_AS  : dist A S = 5)\n    (h_dist_BS  : dist B S = 2)\n    (h_dist_AB  : dist A B = d)  : 3 ≤ d ∧ d ≤ 7 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "335ba627": {
+      "id": "335ba627",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem parabola_properties_12\n  (a b c m n  : ℝ)\n  (h_neg_a  : a < 0)\n  (h_neg_c  : c < 0)\n  (h_n_ge_3  : n ≥ 3)\n  (h_points  : 1 = a + b + c ∧ 0 = a * m ^ 2 + b * m + c ∧ 0 = a * n ^ 2 + b * n + c)  :\n  (4 * a * c - b ^ 2 < 4 * a) ∧\n  (n = 3 → (a * 2 ^ 2 + b * 2 + c > 1)) ∧\n  ((b ^ 2 = 4 * a * c) → (0 < m ∧ m ≤ 1/3)) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "88325cf1": {
+      "id": "88325cf1",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem isosceles_45_deg_not_always_similar  : \n  ∃ (t1 t2  : ℝ × ℝ × ℝ), \n    -- t1 and t2 are valid triangle angle triples\n    (t1.1 + t1.2.1 + t1.2.2 = 180) ∧ \n    (t2.1 + t2.2.1 + t2.2.2 = 180) ∧\n    -- Both triangles are isosceles\n    (t1.1 = t1.2.1) ∧\n    (t2.1 = t2.2.1) ∧\n    -- Both triangles have a 45° angle\n    (t1.1 = 45 ∨ t1.2.2 = 45) ∧\n    (t2.1 = 45 ∨ t2.2.2 = 45) ∧\n    -- But they are not similar\n    ¬(t1.1 = t2.1 ∧ t1.2.1 = t2.2.1 ∧ t1.2.2 = t2.2.2) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "8f3a1adf": {
+      "id": "8f3a1adf",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem trig_sum_equals_sqrt3_div_2_2  : \n  sin (47 * Real.pi / 180) * sin (103 * Real.pi / 180) + \n  sin (43 * Real.pi / 180) * cos (77 * Real.pi / 180) = Real.sqrt 3 / 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "a0c541b5": {
+      "id": "a0c541b5",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem trig_expr_equals_sqrt3  : \n  let a  := -(35/6  : ℝ) * Real.pi\n  let expr  := (2 * Real.sin (Real.pi + a) * Real.cos (Real.pi - a) - Real.cos (Real.pi + a)) /\n              (1 + Real.sin a * Real.sin a + Real.sin (Real.pi - a) - Real.cos (Real.pi + a) * Real.cos (Real.pi + a))\n  expr = Real.sqrt 3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "f2b49ed8": {
+      "id": "f2b49ed8",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_52341_2  (k  : ℝ)\n  (h₀  : 0 < k)\n  (h₁  : Real.logb 3 k - Real.logb 3 (k + 5) = 0.6)  :\n  k = 5 * (27^(1 / 5) + 1) / (27^(2 / 5) - 1) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "075b1fbf": {
+      "id": "075b1fbf",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_16760_7  (t  : ℝ)\n  (h₀  : 0 < t)\n  (h₁  : (6 * (t + 10) - (120 + 0.5 * (t - 5))) % 360 = 180)  :\n  t = 25 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "3ea3700b": {
+      "id": "3ea3700b",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_57811_3  (a b c d e  : Fin 5 → Fin 5 → Matrix (Fin 5) (Fin 5) ℕ)\n  (h₀  : ∀ i j, (a i j = 0 ∨ a i j = 1))\n  (h₁  : ∀ i j, (b i j = 0 ∨ b i j = 1))\n  (h₂  : ∀ i j, (c i j = 0 ∨ c i j = 1))\n  (h₃  : ∀ i j, (d i j = 0 ∨ d i j = 1))\n  (h₄  : ∀ i j, (e i j = 0 ∨ e i j = 1))\n  (h₅  : ∀ i, ∑ j, a i j = 1)\n  (h₆  : ∀ i, ∑ j, b i j = 1)\n  (h₇  : ∀ i, ∑ j, c i j = 1)\n  (h₈  : ∀ i, ∑ j, d i j = 1)\n  (h₉  : ∀ i, ∑ j, e i j = 1)\n  (h₁₀  : ∀ j, ∑ i, a i j = 1)\n  (h₁₁  : ∀ j, ∑ i, b i j = 1)\n  (h₁₂  : ∀ j, ∑ i, c i j = 1)\n  (h₁₃  : ∀ j, ∑ i, d i j = 1)\n  (h₁₄  : ∀ j, ∑ i, e i j = 1)\n  (h₁₅  : ∀ i, ∑ j, a i j + b i j + c i j + d i j + e i j = 5)\n  (h₁₆  : ∀ j, ∑ i, a i j + b i j + c i j + d i j + e i j = 5)\n  (h₁₇  : ∑ i, ∑ j, a i j = ∑ i, ∑ j, b i j)\n  (h₁₈  : ∑ i, ∑ j, a i j + ∑ i, ∑ j, b i j = 2 * ∑ i, ∑ j, c i j)\n  (h₁₉  : ∑ i, ∑ j, a i j + ∑ i, ∑ j, b i j + ∑ i, ∑ j, c i j = 3 * ∑ i, ∑ j, d i j)\n  (h₂₀  : ∑ i, ∑ j, a i j + ∑ i, ∑ j, b i j + ∑ i, ∑ j, c i j + ∑ i, ∑ j, d i j = 4 * ∑ i, ∑ j, e i j)\n  (h₂₁  : ∑ i, ∑ j, a i j + ∑ i, ∑ j, b i j + ∑ i, ∑ j, c i j + ∑ i, ∑ j, d i j + ∑ i, ∑ j, e i j = 5 * ∑ i, ∑ j, a i j)\n  (h₂₂  : ∑ i, ∑ j, b i j + ∑ i, ∑ j, c i j + ∑ i, ∑ j, d i j + ∑ i, ∑ j, e i j = 5 * ∑ i, ∑ j, b i j)\n  (h₂₃  : ∑ i, ∑ j, c i j + ∑ i, ∑ j, d i j + ∑ i, ∑ j, e i j = 5 * ∑ i, ∑ j, c i j)\n  (h₂₄  : ∑ i, ∑ j, d i j + ∑ i, ∑ j, e i j = 5 * ∑ i, ∑ j, d i j)\n  (h₂₅  : ∑ i, ∑ j, e i j = 5 * ∑ i, ∑ j, e i j)  :\n  (∑ i, ∑ j, a i j = 5 ∧ ∑ i, ∑ j, b i j = 5 ∧ ∑ i, ∑ j, c i j = 5 ∧ ∑ i, ∑ j, d i j = 5 ∧ ∑ i, ∑ j, e i j = 5) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "cb6a17ee": {
+      "id": "cb6a17ee",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem triangle_height_max_4 {A B C  : ℝ} (hA  : A = Real.pi/6) \n    (h_dot  : B * C * Real.cos A = Real.sqrt 3)  : \n    let height  := 1/Real.sqrt (2*B*C - 2*B*C*Real.cos A)\n    height ≤ (Real.sqrt 3 + 1)/2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "e1c52029": {
+      "id": "e1c52029",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem decimal_parts_sum  : ∃ (S  : Finset ℝ), \n  (∀ x ∈ S, x > 0) ∧ \n  (∀ x ∈ S, x - ⌊x⌋ = 1/(⌊x⌋)) ∧ \n  S.card = 5 ∧\n  (∑ x in S, x) = 21.45 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "0d5c6e1f": {
+      "id": "0d5c6e1f",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_32227_3  (n  : ℝ)\n  (h₀  : 0 < n)\n  (h₁  : (10 :ℝ)^n = (10 :ℝ)⁻¹^3 * Real.sqrt ((10 :ℝ)^53 / 0.0001))  :\n  n = 25.5 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "2b32314c": {
+      "id": "2b32314c",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem trig_problem_24 (θ  : ℝ) (h  : tan (θ) = 2)  : \n  let tanSum  := tan (θ + Real.pi/4)\n  let expr  := sin (2*θ)/(sin θ^2 + sin θ * cos θ + cos (2*θ))\n  tanSum = -3 ∧ expr = 4/3 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "e5ae1550": {
+      "id": "e5ae1550",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem statement_B_is_incorrect_6  :\n  ∃ (A B C  : ℝ × ℝ × ℝ) (α  : Set (ℝ × ℝ × ℝ)),\n  -- A, B, C lie on a line (are collinear)\n  (∃ (t₁ t₂  : ℝ), A ≠ B ∧ B ≠ C ∧ A = B + t₁ • (B - A) ∧ B = C + t₂ • (C - B)) ∧\n  -- A, B, C are all in plane α\n  (A ∈ α ∧ B ∈ α ∧ C ∈ α) ∧\n  -- But they don't determine α uniquely\n  ∃ (β  : Set (ℝ × ℝ × ℝ)), (A ∈ β ∧ B ∈ β ∧ C ∈ β) ∧ α ≠ β := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "e5c724ad": {
+      "id": "e5c724ad",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_27616_2  :\n  (Nat.card { (a, b)  : ℕ × ℕ | 1 ≤ a ∧ a ≤ 6 ∧ 1 ≤ b ∧ b ≤ 6 ∧ a < b }  : ℚ) / (6 * 6) = 5 / 12 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "e7a7ade3": {
+      "id": "e7a7ade3",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem tetrahedron_height_bound\n    (d e f  : ℝ) -- three edges meeting at right angles\n    (h_pos  : d > 0 ∧ e > 0 ∧ f > 0) -- positivity conditions\n    (m  : ℝ) -- height of tetrahedron\n    (R  : ℝ) -- circumradius of base triangle\n    (h_R_pos  : R > 0) -- positivity of circumradius\n    (h_m  : m = (d * e * f)/(6 * T)) -- relation between volume and height\n    (h_R  : R = (a * b * c)/(4 * T)) -- relation between circumradius and sides\n    (h_a  : a = Real.sqrt (e^2 + f^2)) -- side a relation\n    (h_b  : b = Real.sqrt (d^2 + f^2)) -- side b relation\n    (h_c  : c = Real.sqrt (d^2 + e^2)) -- side c relation\n     : m ≤ R/Real.sqrt 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "93fb7ff4": {
+      "id": "93fb7ff4",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem chord_length_equality (k  : ℝ)  : \n  let l₁  := fun (x y  : ℝ) => y = k * x + 2\n  let l₂  := fun (x y  : ℝ) => k * x + y - 2 = 0\n  let C  := fun (x y  : ℝ) => x^2 / 9 + y^2 / 8 = 1\n  ∀ x₁ y₁ x₂ y₂, C x₁ y₁ → C x₂ y₂ → \n  l₁ x₁ y₁ → l₁ x₂ y₂ →\n  ∃ x₃ y₃ x₄ y₄, C x₃ y₃ ∧ C x₄ y₄ ∧\n  l₂ x₃ y₃ ∧ l₂ x₄ y₄ ∧\n  (x₁ - x₂)^2 + (y₁ - y₂)^2 = (x₃ - x₄)^2 + (y₃ - y₄)^2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "c297a806": {
+      "id": "c297a806",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem quadratic_always_positive_43 {x  : ℝ} (hx_pos  : 0 < x) (hx_lt_one  : x < 1) (y  : ℝ)  :\n    y^2 - (5^x - 1)*(y - 1) > 0 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "d9b2570d": {
+      "id": "d9b2570d",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem arithmetic_sequence_solution_14 (d  : ℝ) (h_d_pos  : d > 0)\n    (h_prod  : (2 + d) * (3 + 3*d) = 36)\n    (m k  : ℕ) (h_m_pos  : m > 0) (h_k_pos  : k > 0)\n    (h_sum  : (((k + 1) * (2*m + k - 1))  : ℝ) / 2 = 65)  :\n    d = 2 ∧ m = 5 ∧ k = 4 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "eee81d27": {
+      "id": "eee81d27",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_46041_4  (a b c d e f a' b' c'  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : 0 < d ∧ 0 < e ∧ 0 < f)\n  (h₂  : 0 < a' ∧ 0 < b' ∧ 0 < c')\n  (h₃  : a + b > c)\n  (h₄  : b + c > a)\n  (h₅  : a + c > b)\n  (h₆  : a' + b' > c')\n  (h₇  : b' + c' > a')\n  (h₈  : a' + c' > b')\n  (h₉  : a * b * c = a' * b' * c')\n  (h₁₀  : a + b + c = a' + b' + c')\n  (h₁₁  : a * b + b * c + c * a = a' * b' + b' * c' + c' * a')\n  (h₁₂  : a^2 + b^2 + c^2 = a'^2 + b'^2 + c'^2)\n  (h₁₃  : a * b * c * (a + b + c) = a' * b' * c' * (a' + b' + c'))  :\n  a * b * c * (a^3 + b^3 + c^3) = a' * b' * c' * (a'^3 + b'^3 + c'^3) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "62a1ac51": {
+      "id": "62a1ac51",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem octadecagon_side_radius_relation {a r  : ℝ} (ha  : 0 < a) (hr  : 0 < r)\n    (h_inscribed  : a = 2 * r * sin (Real.pi / 18))  : a^3 + r^3 = 3 * r^2 * a := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "793afa11": {
+      "id": "793afa11",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_24131_7  :\n  ∀ f g  : ℝ → ℝ,\n    ∀ a  : ℝ,\n    (∀ x, f x = a^x * g x)\n    ∧ (∀ x, g x ≠ 0)\n    ∧ (∀ x, f x * g x'' < f x'' * g x)\n    ∧ (f 1 / g 1 + f (-1) / g (-1) = 5 / 2)\n    → (∑ k in Finset.range 10, (f k / g k)) > 15 / 16 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "df7af342": {
+      "id": "df7af342",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_60687_7  (a  : ℕ → ℝ)\n  (h₀  : 0 < a)\n  (h₁  : ∃ r, ∀ n, a (n + 1) = r * a n)\n  (h₂  : a 1 * a 9 = 4)  :\n  ∑ k in Finset.Icc 1 9, Real.logb 2 (a k) = 9 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "46888c8a": {
+      "id": "46888c8a",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem problem_solution_125 \n    (a b c n  : ℤ)  -- integers a, b, c and integer n\n    (h1  : a + b + c = 1)  -- first condition\n    (h2  : a^2 + b^2 + c^2 = 2*n + 1)  -- second condition\n    (hn  : n > 0)  :  -- n is positive\n    ∃ k  : ℤ, a^3 + b^2 - a^2 - b^3 = n * k := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "bf9f4450": {
+      "id": "bf9f4450",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem trig_problem_153 (x  : ℝ) (h  : sin (Real.pi/6 - x) = 1/2)  : \n  sin (19*Real.pi/6 - x) + (sin (-2*Real.pi/3 + x))^2 = 1/4 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "749095f1": {
+      "id": "749095f1",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_50252_4  (a b c  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : c^2 = a^2 + b^2)\n  (h₂  : ∃ x y, (x - Real.sqrt 3)^2 + (y - 1)^2 = 1 ∧ b * x + a * y = 0)  :\n  2 = c / a := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "cb74f08c": {
+      "id": "cb74f08c",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem tan_triple_angle_special_2 (θ  : ℝ) (h  : tan θ = -3)  :\n    tan (3 * θ) = -9/13 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "f36c5235": {
+      "id": "f36c5235",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_56083_2  (β δ  : ℂ)\n  (h₀  : (3 - 2 * Complex.I) * 1^2 + β * 1 + δ = (3 - 2 * Complex.I) + β + δ)\n  (h₁  : (3 - 2 * Complex.I) * (-Complex.I)^2 + β * (-Complex.I) + δ = (3 - 2 * Complex.I) - β + δ)\n  (h₂  : (3 - 2 * Complex.I) * 1^2 + β * 1 + δ = (3 - 2 * Complex.I) + β + δ)\n  (h₃  : (3 - 2 * Complex.I) * (-Complex.I)^2 + β * (-Complex.I) + δ = (3 - 2 * Complex.I) - β + δ)\n  (h₄  : 0 < Complex.abs β + Complex.abs δ)  :\n  Complex.abs β + Complex.abs δ ≥ Real.sqrt 13 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "09d1eda7": {
+      "id": "09d1eda7",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_64449_3 (n  : ℕ) (hn  : 0 < n)  : (∑ i in Finset.Ico 1 n, i) * (2^(n-1) - 1) / (n^2 * 2^n) = 1 / 4 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "711ad0ea": {
+      "id": "711ad0ea",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_29129 (a  : ℝ) (ha  : a > 0 ∧ a ≠ 1)  : Real.logb a (2 / 3) < 1 ↔ a < 2 / 3 ∨ a > 1 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "71b9f458": {
+      "id": "71b9f458",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem trig_equality_one (x  : ℝ) (h  : cos x ≠ 0)  : \n  (1 - 2 * sin x * cos x) / (cos x ^ 2 - sin x ^ 2) = (1 - tan x) / (1 + tan x) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "a35ab6b3": {
+      "id": "a35ab6b3",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem function_properties_360 (f  : ℝ → ℝ)\n    (h_domain  : ∀ x, x ≠ 0 → ∃ y, f x = y)\n    (h_func  : ∀ x₁ x₂, x₁ ≠ 0 → x₂ ≠ 0 → f (x₁ * x₂) = f x₁ + f x₂)\n    (h_pos  : ∀ x, x > 1 → f x > 0)  : \n    (f 1 = 0) ∧ (f (-1) = 0) ∧ \n    (∀ x, x ≠ 0 → f x = f (-x)) ∧ \n    (∀ x₁ x₂, 0 < x₁ → 0 < x₂ → x₁ < x₂ → f x₁ < f x₂) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "3411966b": {
+      "id": "3411966b",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_52963_3  (a b c e  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : a^2 + b^2 = c^2)\n  (h₂  : e = c / a)\n  (h₃  : (e, 1) ∈ {(x, y) | x^2 / a^2 - y^2 / b^2 = 1})\n  (h₄  : (-Real.sqrt 3, Real.sqrt 2) ∈ {(x, y) | x^2 / a^2 - y^2 / b^2 = 1})  :\n  a = 1 ∧ b = 1 ∧ c = Real.sqrt 2 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "3f616541": {
+      "id": "3f616541",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem vector_sum_magnitude_2  : \n  let a₁  : Real  := cos (5 * Real.pi / 180)  -- cos 5°\n  let a₂  : Real  := sin (5 * Real.pi / 180)  -- sin 5°\n  let b₁  : Real  := cos (65 * Real.pi / 180) -- cos 65°\n  let b₂  : Real  := sin (65 * Real.pi / 180) -- sin 65°\n  Real.sqrt ((a₁ + 2*b₁)^2 + (a₂ + 2*b₂)^2) = Real.sqrt 7 := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "796d6a4a": {
+      "id": "796d6a4a",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem min_sum_reciprocal_plus_power {n  : ℕ} {a b  : ℝ} \n    (ha  : 0 < a) (hb  : 0 < b) (hab  : a + b = 2)  :\n    1 ≤ 1/(1 + a^n) + 1/(1 + b^n) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    },
+    "c81d2cb8": {
+      "id": "c81d2cb8",
+      "header": "import Mathlib\nimport Aesop\nset_option maxHeartbeats 0\nopen BigOperators Real Nat Topology Rat\n\n",
+      "theorem": "theorem lean_workbook_plus_65694  (a b c  : ℝ)\n  (h₀  : 0 < a ∧ 0 < b ∧ 0 < c)\n  (h₁  : a + b + c = 1)  :\n  (a + b)^2 / c + (b + c)^2 / a + (c + a)^2 / b ≥ 4 * (a^2 + b^2 + c^2) / (a * b + b * c + c * a) := by",
+      "tag": "statement",
+      "source": "d_3k",
+      "proofs": []
+    }
+  }
+}

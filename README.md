@@ -1,117 +1,97 @@
-# Scaling Self-Play with Self-Guidance
+# SketchPlay: self-play theorem proving by learning to decompose
 
-[![arXiv](https://img.shields.io/badge/arXiv-2604.20209-b31b1b.svg)](https://arxiv.org/abs/2604.20209)
+Starting from DeepSeek-Prover-V2-7B, a sketch generator looks at each theorem the prover hasn't
+solved yet and writes a few helper lemmas plus a short "glue" proof of the theorem from those
+lemmas. The prover then tries to prove the lemmas, and Lean checks everything. Both models are
+fine-tuned on whatever passes, and the loop repeats.
 
-<p align="center">
-  <img src="assets/paper_page.png" alt="Scaling Self-Play with Self-Guidance" width="620"/>
-</p>
+On D_3k (3,323 theorems), this solves more targets than SGS and RLVR for the same number of
+generations:
 
-Official implementation of **Scaling Self-Play with Self-Guidance**.
+![Targets solved vs generations used](assets/targets_solved_vs_generations.png)
 
-SGS is an asymmetric self-play algorithm in which a single language model takes on three roles — **Solver**, **Conjecturer**, and **Guide** — with the Guide 
-supervising the Conjecturer to produce high quality synthetic problems. Applied to DeepSeek-Prover-V2-7B and trained on ~3000 Lean4 formal math problems, SGS 
-surpasses the pass@4 of the 671B parameter DeepSeek-Prover-V2-671B model.
+| Method | Targets solved at 2M generations |
+|---|---:|
+| SketchPlay | 1,971 |
+| SGS | 1,956 |
+| RLVR | 1,929 |
+
+After 0.1M generations, SketchPlay is ahead of both. How the numbers are measured is in
+[`assets/results.md`](assets/results.md).
+
+## How it works
+
+In SGS, conjectures are generated one at a time, and nothing checks that they add up to a proof of
+the target. Here the stepping stones come together as one plan, and Lean checks that, together,
+they're enough to prove the target.
+
+Each iteration:
+
+1. **Sketch.** For each unsolved target, the sketch generator writes helper lemmas (statements
+   only) and a short glue proof of the target from those lemmas.
+2. **Check the sketch.** Lean checks that the glue proves the target from the lemma statements
+   alone.
+3. **Prove the lemmas.** The prover gets 8 attempts at each lemma and at each unsolved target.
+4. **Train.** Both models are fine-tuned on what passed:
+   - **Sketch generator:** each lemma scores `1 - sr` if `0 < sr <= p70`, else 0, where `sr` is
+     the prover's solve rate on it and `p70` the 70th percentile of the batch's lemma solve rates.
+     A sketch's reward is the mean over its lemmas.
+   - **Prover:** its own correct proofs of the targets and lemmas it solves 1 to 4 times out of 8,
+     as in SGS.
+
+```lean4
+-- helper lemmas: statements only, the prover proves them later
+lemma step_one (a b : ℝ) (h : 0 ≤ a) : a * b ≤ … := by sorry
+lemma step_two … := by sorry
+
+-- glue: proves the target from the lemmas, by name
+theorem target … := by
+  have h1 := step_one …
+  nlinarith [h1, step_two …]
+```
+
+## What mattered in practice
+
+- **Reward hacking.** Getting the sketch generator's reward right was the hard part. Simple rewards
+  like the mean or product of lemma solve rates were hacked quickly (padding sketches with trivial
+  lemmas, restating the target as a lemma) and gave no improvement over a frozen sketch generator.
+  See [`assets/method.md`](assets/method.md).
+
+## Running at scale
+
+One 8×B200 node runs the whole loop: vLLM generation, DeepSpeed ZeRO-2 training of both 7B models,
+and 64 Lean verifier workers.
+
+## Layout
+
+```
+assets/                  method, prompt and results write-ups, and the chart
+sgs/pipeline/            self-play loop (decomposition: step1_sketch_gen.py, step2_train.py)
+scripts/                 entry points (main method: train_sketch_generator.py)
+data/                    D_3k and other datasets
+lemma_target_judge/      LLM judge for lemmas that copy the target
+```
 
 ## Setup
 
-All experiments are tested and can run on 8xH200 node. 
+```bash
+conda env create -f environment.yml && conda activate sgs
+pip install -r requirements.txt && pip install -e .
+./setup.sh   # Lean REPL + mathlib4 (Lean v4.15.0)
+```
 
+Then create `.env` with `SGS_REPL_PATH=./repl/.lake/build/bin/repl` and
+`SGS_MATHLIB_PATH=./mathlib4`.
 
-1. **Create the Python environment.** 
-   ```bash
-   conda env create -f environment.yml
-   conda activate sgs
-   pip install -r requirements.txt
-   pip install -e .
-   ```
-
-2. **Install `elan` (Lean toolchain manager)** if you don't already have it. See <https://github.com/leanprover/elan> for instructions.
-
-3. **Build the Lean REPL and mathlib4.** `setup.sh` clones the two repositories at matching Lean `v4.15.0` tags, runs `lake exe cache get` on mathlib, and compiles both. Expect 
-this to take over 10 minutes.
-   ```bash
-   ./setup.sh
-   ```
-   This produces `./repl/` and `./mathlib4/` at the repo root.
-
-4. **Configure environment variables.** Create a `.env` file at the repo root:
-   ```env
-   SGS_REPL_PATH=./repl/.lake/build/bin/repl
-   SGS_MATHLIB_PATH=./mathlib4
-   # Optional, for wandb logging:
-   WANDB_API_KEY=...
-   ```
-   The Lean verifier reads `SGS_REPL_PATH` and `SGS_MATHLIB_PATH` at import time and will raise if either is unset.
-
-5. **(Optional)** Log into wandb if you want experiment tracking:
-   ```bash
-   wandb login
-   ```
-
-The training data (~3000 Lean 4 formal math problems) is hosted on Hugging Face at [`LukeBailey181Pub/D_3k`](https://huggingface.co/datasets/LukeBailey181Pub/D_3k) and is pulled automatically when a run starts.
-
-## Scripts
-
-Each of the experiments in the paper corresponds to one entry-point script in `scripts/`:
-
-| Script | Role |
-|---|---|
-| `scripts/standard_sgs.py` | Main method — full SGS pipeline (Solver + Conjecturer + Guide) |
-| `scripts/cispo_sgs.py` | SGS using the CISPO (grouped importance-sampled) solver objective |
-| `scripts/cispo_solver_only.py` | CISPO baseline — solver training only, no conjecturing |
-| `scripts/ei_solver_only.py` | Expert-Iteration baseline — solver training only |
-| `scripts/sgs_frozen_conjecturer.py` | Ablation: freeze the Conjecturer, only train the Solver |
-| `scripts/sgs_no_guide.py` | Ablation: run SGS without the Guide component |
-| `scripts/sgs_no_problem_conditioning.py` | Ablation: Conjecturer generates problems without conditioning on a seed problem |
-
-Run an experiment with:
+## Running the main experiment
 
 ```bash
-python scripts/standard_sgs.py
+export SGS_SEED_PROVER_DATASET=data/D_3k_prover_dataset.json
+export SGS_SKETCHES_PER_STATEMENT=1 SGS_PROOFS_PER_SAMPLE=8
+export SGS_SKETCH_REWARD_MODE=lemma_solverate_weighted SGS_SKETCH_STANDARDIZE=0
+export WANDB_MODE=offline   # or run `wandb login` first
+python scripts/train_sketch_generator.py
 ```
 
-Each script configures its own `checkpoint_dir` and `wandb_tags` at the bottom of the file. Checkpoints, logs, and intermediate proof datasets are written into `checkpoint_dir`.
-
-
-## Dataset fix (2026-11-05): `:= by` swallowed by a trailing comment
-
-48 of the 3,323 problems in D_3k (and 2 of the 100 in the small smoke-test set) had their
-final `:= by` inside a trailing `--` line comment, for example:
-
-```lean
-  a ≠ 0 ∧ b ≠ 0       -- boxes are non-empty := by
-```
-
-Because `--` comments run to the end of the line, these statements had no proof body, and a
-proof was only accepted if the Solver re-emitted `:= by` on a fresh line after the comment. In
-the paper's runs the Solver learned this within the first ~15 iterations, so these problems
-contributed to the reported cumulative solve rate from early on. A reproduction in which the
-Solver only discovers this late will lag the paper by up to ~1 percentage point until it does.
-Thanks to Lorenz for reporting this.
-
-The seed statements in `data/D_3k_prover_dataset.json`, `data/D_3k_small_prover_dataset.json`
-and the Hugging Face dataset `LukeBailey181Pub/D_3k` have been patched to move `:= by` onto its
-own line:
-
-```lean
-  a ≠ 0 ∧ b ≠ 0       -- boxes are non-empty
-  := by
-```
-
-All 48 patched statements parse; 45 elaborate with a `sorry` proof under Lean 4.15 / Mathlib.
-The remaining three (`4429adae`, `cc2e08b6`, `d814bd4e`) are malformed for unrelated reasons
-(an undefined identifier or a truncated conclusion) and were unprovable before and after the
-patch. They are kept so the problem count stays at 3,323. The affected ids are listed in
-`data/D_3k_comment_fix_ids.txt`.
-
-
-## Citation
-
-```bibtex
-@article{bailey2026scaling,
-  title={Scaling Self-Play with Self-Guidance},
-  author={Bailey, Luke and Wen, Kaiyue and Dong, Kefan and Hashimoto, Tatsunori and Ma, Tengyu},
-  journal={arXiv preprint arXiv:2604.20209},
-  year={2026}
-}
-```
+The other reward modes are listed in the docstring of
+[`train_sketch_generator.py`](scripts/train_sketch_generator.py).

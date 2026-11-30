@@ -24,6 +24,7 @@ import uuid
 import torch
 import json
 
+from sgs.utils.gpu import free_torch_cache, wait_for_gpus_free
 from sgs.pipeline.config import StatementSelectionMode
 from sgs.data.dataset_types import (
     ProverDataset,
@@ -84,6 +85,7 @@ def prepare_conjecturer_train_data(
     iteration: int,
     wandb_run: Optional[wandb.sdk.wandb_run.Run] = None,
     iterations_in_buffer: int = 1,  # We set this to 1 as we normally use most recent, if -1 then we use all the data
+    reward_from_review_only: bool = False,
 ) -> List[Tuple[str, str, float, List[float], List[int], float, int]]:
     """
     Prepare the train data for the conjecturer
@@ -202,10 +204,15 @@ def prepare_conjecturer_train_data(
             }
         )
 
-    rewards = [
-        review_reward * (1 - solve_rate)
-        for review_reward, solve_rate in zip(review_rewards, solve_rates)
-    ]
+    if reward_from_review_only:
+        # Value-function variant: reward is the (value) review alone; the
+        # (1 - solve_rate) difficulty factor is dropped.
+        rewards = list(review_rewards)
+    else:
+        rewards = [
+            review_reward * (1 - solve_rate)
+            for review_reward, solve_rate in zip(review_rewards, solve_rates)
+        ]
 
     average_reward = sum(rewards) / max(len(rewards), 1)
 
@@ -702,6 +709,467 @@ logger = logging.getLogger(__name__)
 
 
 # ------------------------------------------------------------
+# Sketch-generator (decomposition) training data
+# ------------------------------------------------------------
+
+
+def _sketch_soft_min_reward(solve_rates: List[float], beta: float) -> float:
+    """Soft-min (LogSumExp) over a sketch's lemma solve rates:
+    R = -(1/beta) * log( (1/m) * sum_i exp(-beta * solve_rate_i) ), which lies in [min, mean]."""
+    import math
+
+    if not solve_rates:
+        return 0.0
+    shift = max(-beta * sr for sr in solve_rates)  # log-sum-exp stabilization
+    mean_exp = sum(math.exp(-beta * sr - shift) for sr in solve_rates) / len(solve_rates)
+    return float(-(shift + math.log(mean_exp)) / beta)
+
+
+def _sketch_product_reward(solve_rates: List[float]) -> float:
+    """Product of a sketch's lemma solve rates (in [0,1]); 0 if any lemma is unsolved."""
+    import math
+
+    if not solve_rates:
+        return 0.0
+    return float(math.prod(solve_rates))
+
+
+def _sketch_mean_reward(solve_rates: List[float]) -> float:
+    """Arithmetic mean of a sketch's lemma solve rates (in [0,1])."""
+    if not solve_rates:
+        return 0.0
+    return float(sum(solve_rates) / len(solve_rates))
+
+
+def _sketch_hard_lemma_count_reward(lemmas, prover_rate_upper: float) -> float:
+    """Number of DISTINCT helper lemmas whose prover solve rate is in the HARD band
+    (0 < solve_rate <= prover_rate_upper). Distinctness is by name-agnostic binders+goal signature
+    (the same key the pipeline uses to dedup lemmas), so repeating one in-band lemma cannot inflate
+    the count. Trivially-provable padding (solve_rate > upper, e.g. `0 <= 1500`) and unprovable
+    target restatements (solve_rate == 0) BOTH contribute 0 -- so the "many trivial lemmas + one
+    target-copy" reward hack collapses to reward 0."""
+    from sgs.pipeline.step1_sketch_gen import _statement_signature
+
+    seen = set()
+    for lm in lemmas:
+        if 0.0 < lm.solve_rate <= prover_rate_upper:
+            seen.add(_statement_signature(lm.statement))
+    return float(len(seen))
+
+
+def _sketch_lemma_solverate_weighted_reward(lemmas, lemma_p70: float) -> float:
+    """Mean over the sketch's DISTINCT helper lemmas of a per-lemma solve-rate reward. A lemma the
+    prover solved but NOT trivially, whose solve rate sits at or below the batch's 70th percentile of
+    such rates (0 < solve_rate <= lemma_p70), earns ``1 - solve_rate`` (harder => bigger reward);
+    every other lemma -- unsolved (sr==0), trivial (sr==1) or too easy (sr > p70) -- earns 0.
+    Distinctness is by name-agnostic binders+goal signature, so a lemma repeated inside the same
+    sketch is counted (and rewarded) once. The average is over ALL distinct lemmas (the 0-reward
+    ones included), so padding a genuine sub-lemma with trivial/unsolvable ones dilutes the reward."""
+    from sgs.pipeline.step1_sketch_gen import _statement_signature
+
+    seen: dict = {}
+    for lm in lemmas:
+        sig = _statement_signature(lm.statement)
+        if sig in seen:
+            continue
+        sr = lm.solve_rate
+        seen[sig] = (1.0 - sr) if (0.0 < sr <= lemma_p70) else 0.0
+    if not seen:
+        return 0.0
+    return float(sum(seen.values()) / len(seen))
+
+
+def _sketch_lemma_solverate_sum_reward(lemmas, lemma_p70: float) -> float:
+    """SUM (not mean) over a sketch's DISTINCT helper lemmas (by name-agnostic binders+goal
+    signature) of the per-lemma ``1 - solve_rate`` reward, keeping only the solved-but-hard band
+    ``0 < solve_rate <= lemma_p70`` (unsolved sr==0, trivial sr==1, or too-easy sr>p70 lemmas score
+    0). Summing (vs the MEAN of ``lemma_solverate_weighted``) rewards decomposing the target into
+    MORE in-band useful sub-lemmas; a lemma repeated in the sketch is counted once."""
+    from sgs.pipeline.step1_sketch_gen import _statement_signature
+
+    seen: dict = {}
+    for lm in lemmas:
+        sig = _statement_signature(lm.statement)
+        if sig in seen:
+            continue
+        sr = lm.solve_rate
+        seen[sig] = (1.0 - sr) if (0.0 < sr <= lemma_p70) else 0.0
+    return float(sum(seen.values()))
+
+
+def _sketch_obj_has_target_copy(sketch) -> bool:
+    """True iff a helper lemma just restates the target theorem (same name-agnostic binders+goal
+    signature) -- the circular "prove the target by assuming a copy of it" sketch. Operates on a
+    Sketch object (``.target_theorem`` + ``.lemmas[].statement``); used to mark such sketches
+    INVALID for sketch-generator training in the ``lemma_solverate_weighted_sum`` mode."""
+    from sgs.pipeline.step1_sketch_gen import _statement_signature
+
+    tgt = _statement_signature(sketch.target_theorem or "")
+    if not tgt:
+        return False
+    return any(_statement_signature(lm.statement) == tgt for lm in sketch.lemmas)
+
+
+def prepare_sketch_generator_train_data(
+    sketch_dataset_path: str,
+    conjecturer_config: ConjecturerConfig,
+    beta: float,
+    standardize: bool,
+    iterations_in_buffer: int,
+    iteration: int,
+    mode: str = "soft_min",
+    completion_upper: float = 1.0,
+    prover_rate_upper: float = 0.5,
+    group_norm: bool = False,
+    wandb_run: Optional[wandb.sdk.wandb_run.Run] = None,
+) -> List[TrainingSampleDatum]:
+    """Weighted-SFT training data for the SKETCH GENERATOR (decomposition path).
+
+    Trains on the VALID sketches of the last ``iterations_in_buffer`` iteration(s). The prompt is
+    the reconstructed sketch-generation prompt (target header + theorem); the completion is the raw
+    sketch generation. The per-sequence weight is the soft-min (LogSumExp, temperature ``beta``)
+    reward -- or the PRODUCT of the rates when ``mode='product'``, or their arithmetic MEAN when
+    ``mode='mean'``, or the COUNT of DISTINCT lemmas in the hard band ``0 < solve_rate <=
+    prover_rate_upper`` when ``mode='hard_lemma_count'`` -- or the MEAN over the sketch's DISTINCT
+    lemmas of a per-lemma ``1 - solve_rate`` reward (0 for unsolved/trivial/too-easy lemmas, keeping
+    only the solved-but-hard band ``0 < solve_rate <= lemma_p70``, where ``lemma_p70`` is the batch's
+    70th percentile of the DISTINCT non-trivial ``0 < solve_rate < 1`` lemma rates (deduped by
+    (round, header, signature) exactly as the prover proves them)) when
+    ``mode='lemma_solverate_weighted'`` -- over the sketch's lemma solve
+    rates, then either standardized (z-score) or min-max-normalized across the batch. When
+    ``group_norm=True`` the weight is instead the per-(iteration, seed_id) GROUP z-score (GRPO-style
+    group-relative advantage); groups with <2 sketches or zero within-group variance carry no signal
+    and are DROPPED (never added to train_data). ``gen_tokens``/``log_prob_over_gen`` are left EMPTY on
+    purpose: the sketch generation uses an assistant-turn prefill, so the training tokenizer
+    re-derives the completion tokens from the full generation (see train_local.preprocess_function).
+    """
+    import statistics
+
+    from sgs.data.sketch_dataset_types import SketchDataset
+
+    dataset = SketchDataset.load(sketch_dataset_path)
+    iterations = sorted(dataset.iterations, key=lambda x: x.iteration, reverse=True)
+    if iterations_in_buffer != -1:
+        iterations = iterations[:iterations_in_buffer]
+
+    kept_sketches = []
+    raw_rewards: List[float] = []
+    group_keys: List[str] = []  # per-(iteration, seed_id) key for group_norm (general modes only)
+
+    # solverate_weighted: 70th-percentile threshold over the PROVER rates of ALL complete
+    # decompositions in this batch. We keep seeds with prover_rate <= p70, INCLUDING prover_rate==0
+    # (the rescues the solver cannot do at all -- the most valuable), unlike the SGS conjecturer
+    # which drops sr==0. The weight (1 - prover_rate) then emphasizes the solver's hard problems.
+    solverate_p70 = 1.0
+    if mode in ("solverate_weighted", "solverate_weighted_strict"):
+        _prs = sorted(
+            sk.seed_prover_solve_rate
+            for it in iterations
+            for sk in it.iter_data
+            if sk.solved_by_decomposition
+        )
+        solverate_p70 = _prs[int(len(_prs) * 0.7)] if _prs else 1.0
+    elif mode == "solverate_weighted_nontrivial":
+        # Percentile computed over every complete seed EXCEPT the prover-trivial ones
+        # (rate==1.0); unlike SGS's own nontrivial_rates, rate==0.0 rescues STAY IN this
+        # population on purpose (they still pull p70 down, but always survive selection
+        # below since 0 <= any p70 >= 0). Excluding the 1.0's here means p70 itself is
+        # always < 1.0, so plain '<=' below can never admit a rate==1.0 seed.
+        _prs_below1 = sorted(
+            sk.seed_prover_solve_rate
+            for it in iterations
+            for sk in it.iter_data
+            if sk.solved_by_decomposition and sk.seed_prover_solve_rate < 1.0
+        )
+        # Empty-pool fallback (e.g. every complete seed this batch is rate==1.0): 0.0, so
+        # nothing (not even a rate==0 rescue, since none exist) is kept this iteration.
+        solverate_p70 = _prs_below1[int(len(_prs_below1) * 0.7)] if _prs_below1 else 0.0
+
+    # lemma_solverate_weighted: 70th-percentile threshold over the per-LEMMA prover solve rates of
+    # every DISTINCT helper lemma the prover solved but NOT trivially (0 < sr < 1). Distinct = the
+    # (round, header, name-agnostic signature) key the pipeline dedups on before proving, so a lemma
+    # shared across many sketches (its solve rate fans out identically) is counted ONCE -- the set the
+    # prover actually proves. Round = seed_kind ("target"=round-1/depth-1, "lemma"=round-2/depth-2),
+    # since the pipeline dedups each round independently. Lemmas at or below p70 are the
+    # HARD-but-solvable ones the per-sketch reward pays (weight 1 - sr); above p70 (too easy), unsolved
+    # (sr==0) or trivial (sr==1) score 0.
+    lemma_p70 = 0.0
+    if mode in ("lemma_solverate_weighted", "lemma_solverate_weighted_sum"):
+        from sgs.pipeline.step1_sketch_gen import _statement_signature
+
+        _rate_by_lemma: dict = {}
+        for it in iterations:
+            for sk in it.iter_data:
+                for lm in sk.lemmas:
+                    key = (sk.seed_kind, sk.header, _statement_signature(lm.statement))
+                    _rate_by_lemma[key] = lm.solve_rate
+        _lrs = sorted(sr for sr in _rate_by_lemma.values() if 0.0 < sr < 1.0)
+        lemma_p70 = _lrs[int(len(_lrs) * 0.7)] if _lrs else 0.0
+
+    for it in iterations:
+        for sk in it.iter_data:
+            if mode == "completeness_batched":
+                # Batched "just reinforce": keep every COMPLETE sketch (solved_by_decomposition)
+                # whose per-seed completeness rate is in (0, completion_upper] (upper=1.0 => no upper
+                # bound), weight 1.0. The runner ACCUMULATES these across iterations and only trains
+                # once a full batch is ready; this call returns just THIS iteration's contribution.
+                if not (
+                    sk.solved_by_decomposition and 0.0 < sk.seed_solve_rate <= completion_upper
+                ):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0)
+                continue
+            if mode == "completeness_hard":
+                # Expert-iteration on decompositions: SFT on the sketches that fully closed their
+                # seed (solved_by_decomposition), for seeds on the HARD frontier (0 < ssr <= 0.5),
+                # weight 1.0 -- the exact analogue of the prover's HARD slice.
+                if not (sk.solved_by_decomposition and 0.0 < sk.seed_solve_rate <= 0.5):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0)
+                continue
+            if mode == "solverate_hard":
+                # Like completeness_hard but keyed on the SEED'S PROVER rate: SFT on complete
+                # decompositions of prover-hard seeds (seed_prover_solve_rate <= 0.5, INCLUDING 0 --
+                # the ones the prover cannot do at all), weight 1.0. This is the band the
+                # cross-iteration harvest feeds; rescued round-1 sketches sit at prover rate ~0.
+                if not (sk.solved_by_decomposition and sk.seed_prover_solve_rate <= 0.5):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0)
+                continue
+            if mode == "solverate_hard_batched":
+                # Batched analogue of solverate_hard: the SAME prover-rate gate but with a
+                # CONFIGURABLE ceiling (prover_rate_upper, not hardcoded 0.5) and ACCUMULATED across
+                # iterations like completeness_batched -- the runner only fires a sketch update once
+                # the buffer reaches sketch_batch_threshold.
+                if not (
+                    sk.solved_by_decomposition and sk.seed_prover_solve_rate <= prover_rate_upper
+                ):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0)
+                continue
+            if mode in ("solverate_weighted", "solverate_weighted_strict"):
+                # Train on complete decompositions whose SEED prover rate is below the batch p70
+                # (rescues at prover_rate==0 INCLUDED). Weight = 1 - seed prover rate. The _strict
+                # variant uses '<' instead of '<=': since p70 is often exactly 1.0, '<' drops every
+                # prover-trivial (rate==1, solved 8/8) seed. weights min-max normalized across batch.
+                pr = sk.seed_prover_solve_rate
+                keep = (pr < solverate_p70) if mode == "solverate_weighted_strict" else (pr <= solverate_p70)
+                if not (sk.solved_by_decomposition and keep):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0 - pr)
+                continue
+            if mode == "solverate_weighted_nontrivial":
+                # p70 was computed above with rate==1.0 excluded (rate==0 rescues included), so
+                # p70 < 1.0 always: plain '<=' both (a) auto-keeps every rate==0 rescue and
+                # (b) auto-drops every rate==1.0 seed -- no special-casing or strict '<' needed.
+                pr = sk.seed_prover_solve_rate
+                if not (sk.solved_by_decomposition and pr <= solverate_p70):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0 - pr)
+                continue
+            if mode == "solverate_weighted_hard":
+                # FIXED-band alternative: skip percentile machinery entirely and gate on the SAME
+                # absolute prover_rate_upper (default 0.5) used by solverate_hard/solverate_hard_batched
+                # elsewhere in this file -- consistent with the HARD band used throughout the rest of
+                # the pipeline. Empirically (repo audit), a percentile computed even over the strictly
+                # nontrivial (0,1) rates still lands near the top of that band at pass@8's coarse 1/8
+                # granularity + typical per-iteration sample sizes, so it barely lowers the kept set's
+                # mean seed rate vs solverate_weighted_strict. A fixed cutoff avoids that noise.
+                # Rescues (pr==0) pass automatically since 0 <= any positive prover_rate_upper.
+                pr = sk.seed_prover_solve_rate
+                if not (sk.solved_by_decomposition and pr <= prover_rate_upper):
+                    continue
+                kept_sketches.append(sk)
+                raw_rewards.append(1.0 - pr)
+                continue
+            solve_rates = [lemma.solve_rate for lemma in sk.lemmas]
+            if not solve_rates:
+                continue
+            if mode == "lemma_solverate_weighted_sum":
+                # lemma_p70 above already ran over ALL structural sketches (every lemma sent to the
+                # prover). For the training SLICE: drop a sketch with a helper lemma that restates the
+                # target (by signature; circular), and TRAIN only on the VALID (Lean-compiling)
+                # sketches -- the non-compiling ones fed p70 but are not trained on.
+                if _sketch_obj_has_target_copy(sk) or not sk.valid:
+                    continue
+            kept_sketches.append(sk)
+            group_keys.append(f"{it.iteration}::{sk.seed_id}")
+            if mode == "product":
+                raw_rewards.append(_sketch_product_reward(solve_rates))
+            elif mode == "mean":
+                raw_rewards.append(_sketch_mean_reward(solve_rates))
+            elif mode == "hard_lemma_count":
+                raw_rewards.append(_sketch_hard_lemma_count_reward(sk.lemmas, prover_rate_upper))
+            elif mode == "lemma_solverate_weighted":
+                raw_rewards.append(
+                    _sketch_lemma_solverate_weighted_reward(sk.lemmas, lemma_p70)
+                )
+            elif mode == "lemma_solverate_weighted_sum":
+                raw_rewards.append(
+                    _sketch_lemma_solverate_sum_reward(sk.lemmas, lemma_p70)
+                )
+            else:
+                raw_rewards.append(_sketch_soft_min_reward(solve_rates, beta))
+
+    if not kept_sketches:
+        logger.info(
+            "No valid sketches available to train the sketch generator this iteration."
+        )
+        return []
+
+    if mode in ("completeness_hard", "solverate_hard"):
+        weights = list(raw_rewards)  # all 1.0; expert iteration does not normalize
+        keep_mask = [True] * len(raw_rewards)
+    elif mode in ("completeness_batched", "solverate_hard_batched"):
+        weights = list(raw_rewards)  # all 1.0; batched expert iteration does not normalize
+        keep_mask = [True] * len(raw_rewards)
+    elif mode in (
+        "solverate_weighted",
+        "solverate_weighted_strict",
+        "solverate_weighted_nontrivial",
+        "solverate_weighted_hard",
+        "lemma_solverate_weighted_sum",
+    ):
+        lo, hi = min(raw_rewards), max(raw_rewards)
+        weights = [((r - lo) / (hi - lo)) if hi > lo else 1.0 for r in raw_rewards]  # min-max to [0,1]
+        keep_mask = [True] * len(raw_rewards)
+    elif group_norm:
+        # Per-(iteration, seed_id) z-score (GRPO-style group-relative advantage). Groups with <2
+        # sketches or zero within-group variance carry NO learning signal and are DROPPED entirely
+        # (keep_mask False => never added to train_data), so all-zero-reward targets do not dilute
+        # the update. Negative (below-group-mean) weights are kept (they push the model away).
+        from collections import defaultdict
+
+        idxs_by_group = defaultdict(list)
+        for i, gk in enumerate(group_keys):
+            idxs_by_group[gk].append(i)
+        weights = [0.0] * len(raw_rewards)
+        keep_mask = [False] * len(raw_rewards)
+        for idxs in idxs_by_group.values():
+            if len(idxs) < 2:
+                continue
+            vals = [raw_rewards[i] for i in idxs]
+            sd = statistics.pstdev(vals)
+            if sd <= 1e-8:
+                continue
+            mu = statistics.fmean(vals)
+            for i in idxs:
+                weights[i] = (raw_rewards[i] - mu) / sd
+                keep_mask[i] = True
+    elif standardize:
+        mu = statistics.fmean(raw_rewards)
+        sd = statistics.pstdev(raw_rewards)
+        weights = [((r - mu) / sd) if sd > 1e-8 else 0.0 for r in raw_rewards]
+        keep_mask = [True] * len(raw_rewards)
+    else:
+        lo, hi = min(raw_rewards), max(raw_rewards)
+        weights = [((r - lo) / (hi - lo)) if hi > lo else 1.0 for r in raw_rewards]
+        keep_mask = [True] * len(raw_rewards)
+
+    live_weights = [w for w, keep in zip(weights, keep_mask) if keep]
+
+    train_data: List[TrainingSampleDatum] = []
+    for sk, weight, keep in zip(kept_sketches, weights, keep_mask):
+        if not keep:
+            continue
+        formal = sk.header.rstrip() + "\n\n" + sk.target_theorem
+        prompt = conjecturer_config.prompt_getter(
+            seed_theorem=formal, conjecturer_config=conjecturer_config
+        )
+        train_data.append(
+            TrainingSampleDatum(
+                prompt_str=prompt,
+                gen_str=sk.full_generation,
+                reward=float(weight),
+                advantage=float("nan"),
+                log_prob_over_gen=[],
+                gen_tokens=[],
+                group_id=str(uuid.uuid4())[:4],
+                num_tokens_in_group=1,
+            )
+        )
+
+    random.shuffle(train_data)
+
+    avg_reward = sum(raw_rewards) / len(raw_rewards)
+    logger.info(
+        f"[sketch-train] iter {iteration}: {len(train_data)} sketch training examples "
+        f"(mode={mode}, beta={beta}, standardize={standardize}, group_norm={group_norm}); "
+        f"avg reward {avg_reward:.4f}"
+    )
+
+    # ---- monitoring (logging ONLY; reward/weight unchanged) ----
+    n_lems = [len(sk.lemmas) for sk in kept_sketches]
+    try:
+        corr_reward_nlemmas = statistics.correlation(raw_rewards, n_lems)
+    except Exception:
+        corr_reward_nlemmas = 0.0  # <2 points or zero variance
+    complete_rw = [
+        rw for sk, rw in zip(kept_sketches, raw_rewards)
+        if sk.lemmas and min(lm.solve_rate for lm in sk.lemmas) > 0
+    ]
+    incomplete_rw = [
+        rw for sk, rw in zip(kept_sketches, raw_rewards)
+        if sk.lemmas and min(lm.solve_rate for lm in sk.lemmas) == 0
+        and max(lm.solve_rate for lm in sk.lemmas) > 0
+    ]
+
+    if wandb_run is not None:
+        wandb_run.log(
+            {
+                "sketch_training/num_sketch_train_data": len(train_data),
+                "sketch_training/average_reward": avg_reward,
+                "sketch_training/average_weight": (
+                    sum(live_weights) / len(live_weights)
+                ) if live_weights else 0.0,
+                "sketch_training/num_dropped_zero_variance": keep_mask.count(False),
+                "sketch_training/live_frac": len(live_weights) / max(len(kept_sketches), 1),
+                "sketch_training/beta": beta,
+                # hack monitors (logging only): is reward rewarding more lemmas? complete vs not?
+                "sketch_training/avg_n_lemmas": (sum(n_lems) / len(n_lems)) if n_lems else 0.0,
+                "sketch_training/corr_reward_nlemmas": corr_reward_nlemmas,
+                "sketch_training/frac_complete": len(complete_rw) / max(len(kept_sketches), 1),
+                "sketch_training/reward_complete_mean": (
+                    sum(complete_rw) / len(complete_rw)
+                ) if complete_rw else 0.0,
+                "sketch_training/reward_incomplete_mean": (
+                    sum(incomplete_rw) / len(incomplete_rw)
+                ) if incomplete_rw else 0.0,
+                "iteration": iteration,
+            }
+        )
+        # Reward / weight distributions as matplotlib images (SGS convention, matches the
+        # conjecturer solve-rate/reward plots above), not wandb.Histogram.
+        fig = plt.figure(figsize=(8, 6))
+        plt.hist(raw_rewards, bins=20)
+        plt.xlabel("Sketch Reward (soft-min)")
+        plt.ylabel("Count")
+        plt.title("Distribution of Sketch Rewards")
+        wandb_run.log(
+            {"sketch_training/reward_distribution": wandb.Image(fig), "iteration": iteration}
+        )
+        plt.close()
+
+        fig = plt.figure(figsize=(8, 6))
+        plt.hist(live_weights if live_weights else [0.0], bins=20)
+        plt.xlabel("Sketch Training Weight")
+        plt.ylabel("Count")
+        plt.title("Distribution of Sketch Training Weights")
+        wandb_run.log(
+            {"sketch_training/weight_distribution": wandb.Image(fig), "iteration": iteration}
+        )
+        plt.close()
+
+    return train_data
+
+
+# ------------------------------------------------------------
 # Main train function for step 2
 # ------------------------------------------------------------
 
@@ -729,10 +1197,15 @@ def train_prover_and_conjecturer(
     parameter_sharing: bool = True,
     freeze_prover: bool = False,
     freeze_conjecturer: bool = False,
+    # decomposition: pre-built, reward-weighted training data for the sketch generator (conjecturer
+    # slot). When provided it REPLACES the SGS conjecturer training data.
+    sketch_train_data: Optional[List[TrainingSampleDatum]] = None,
     statement_selection_mode: Optional[StatementSelectionMode] = None,
     # guide specific
     guide: Optional[Guide] = None,
     guide_resources_config: Optional[ResourcesConfig] = None,
+    # value-function variant: reward the conjecturer by the review (value score) alone
+    reward_from_review_only: bool = False,
 ) -> float:
     """
     Train the prover and conjecturer as a single model
@@ -821,8 +1294,12 @@ def train_prover_and_conjecturer(
         using_groups=prover_using_groups,
     )
 
-    if len(conjectures.iterations[-1].iter_data) > 0:
-        conjecturer_train_data: List[TrainingSampleDatum] = (
+    if sketch_train_data is not None:
+        # Decomposition path: the sketch generator (conjecturer slot) trains on pre-built,
+        # soft-min-reward-weighted sketch data instead of SGS conjectures.
+        conjecturer_train_data: List[TrainingSampleDatum] = sketch_train_data
+    elif len(conjectures.iterations[-1].iter_data) > 0:
+        conjecturer_train_data = (
             prepare_conjecturer_train_data(
                 conjecturer_dataset_path=conjecturer_dataset_path,
                 conjecturer_config=conjecturer_config,
@@ -830,6 +1307,7 @@ def train_prover_and_conjecturer(
                 wandb_run=wandb_run,
                 iterations_in_buffer=conjecturer_iterations_in_buffer,
                 iteration=iteration,
+                reward_from_review_only=reward_from_review_only,
             )
         )
     else:
@@ -859,6 +1337,14 @@ def train_prover_and_conjecturer(
             }
             | data_metrics_to_log
         )
+
+    # Free any GPU memory held by the guide review before launching the training
+    # torchrun. The guide's vLLM engines run in short-lived ProcessPoolExecutor
+    # subprocesses; drop this process' CUDA cache and wait until the driver has
+    # reclaimed the devices so the 8-way finetune does not OOM against
+    # not-yet-released memory. Returns fast when the GPUs are already idle.
+    free_torch_cache()
+    wait_for_gpus_free(label="pre-finetune")
 
     start_train_time = time.time()
 

@@ -266,6 +266,10 @@ def finetune_local(
     ds_config = {
         "zero_optimization": {
             "stage": training_config.zero_stage,
+            # ZeRO-3 shards params -> save_model must gather the 16-bit weights to
+            # rank 0, else the saved dir is an unusable DeepSpeed shard and the next
+            # iteration's model-evolution load (AutoModel/vLLM) breaks. No-op for stage<3.
+            "stage3_gather_16bit_weights_on_model_save": True,
         },
         "fp16": {"enabled": bool(model_config.dtype == "float16")},
         "bf16": {"enabled": bool(model_config.dtype == "bfloat16")},
@@ -436,6 +440,17 @@ def preprocess_function(examples, tokenizer, chat_model: bool, max_length=1024):
         )["input_ids"]
 
         generated_ids = examples["target_tokens"][i]
+        gen_log_probs = examples["lp"][i]
+
+        # Sketch-generator training path: gen_tokens are NOT captured at generation (the sketch
+        # generation uses an assistant-turn PREFILL, so vLLM's output token ids omit the prefill
+        # and would not line up with the prompt). When target_tokens is empty we re-tokenize the
+        # FULL assistant target (which already contains the prefill) and take the completion tokens
+        # after the prompt. log_probs are unused by the WeightedTrainer, so we pad them to match.
+        if not generated_ids:
+            full_ids_retok = tokenizer(full_text, add_special_tokens=False)["input_ids"]
+            generated_ids = full_ids_retok[len(prompt_ids):]
+            gen_log_probs = [0.0] * len(generated_ids)
 
         full_ids = prompt_ids + generated_ids
 
@@ -458,7 +473,7 @@ def preprocess_function(examples, tokenizer, chat_model: bool, max_length=1024):
         labels = [-100] * len(prompt_ids) + generated_ids
 
         # Note we have log probs for all the label tokens
-        log_probs: List[float] = examples["lp"][i]
+        log_probs: List[float] = gen_log_probs
         log_probs = [-100] * len(prompt_ids) + log_probs
 
         # Sanity check

@@ -11,6 +11,9 @@ class ConjecturerSetup(Enum):
     SEED_STATEMENT = "seed_statement"
     TARGET_STATEMENT = "target_statement"
     TARGET_STATEMENT_ONLY_UNSOLVED = "target_statement_only_unsolved"
+    # Decomposition sketch generator: propose a `lemma ... := by sorry` decomposition + glue
+    # theorem for a target (used ONLY by the sketch-decomposition pipeline).
+    SKETCH_DECOMPOSITION = "sketch_decomposition"
 
 
 @dataclass
@@ -48,6 +51,11 @@ class ModelConfig:
     system_prompt: str = "You are a helpful assistant."
     top_p: float = 1.0
     top_k: int = 0
+    # Optional assistant-turn PREFILL for the local generation path. When non-empty (and
+    # chat=True) the local vLLM worker applies the chat template, appends this string to open
+    # the assistant turn, and prepends it back onto the response text. Default "" preserves the
+    # existing behavior exactly; only the decomposition sketch generator sets it.
+    prefill: str = ""
     # Batching for server-based generation. Lives on the model config because
     # different models have different CoT length
     gen_batch_size: int = 128
