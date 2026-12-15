@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SketchPlay: teaching a theorem prover to plan its own proofs</title>
+<meta name="claude:search" content="A research blog post about SketchPlay, a self-play method for Lean theorem proving in which the model writes a proof plan of helper lemmas and a glue proof. It reads like a journal article: one text column, a drawn example plan, three interactive line charts of targets solved against generations, a Lean code block and a reward formula.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="SketchPlay: self-play theorem proving in Lean where the model writes the whole proof plan, a few helper lemmas and a glue proof, and Lean checks that the plan is enough to prove the target.">
+<meta property="og:title" content="SketchPlay: teaching a theorem prover to plan its own proofs">
+<meta property="og:description" content="Self-play theorem proving in Lean where the model plans its own proofs as helper lemmas plus a glue proof.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research write-up to read
+   IDEA a journal article: one reading column, figures breaking out wider
+   PICTURE the distance_bounds_6 plan drawn as target, two lemmas, full proof, with the prover's 8 attempts as squares
+   COLOUR white ground, near-black ink, ultramarine for SketchPlay, greys for baselines; night #0d0e18
+   TYPE Spectral 500 headings + Inter text, JetBrains Mono for Lean
+   LAYOUT laptop: title, then the plan figure across 920px, then a 680px column; phone: one column, plan stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8f0);--ink2:light-dark(#5a5651,#a4a5b8);--rule:light-dark(#e3e1de,#2a2d40);--grid:light-dark(#efeeec,#1c1e2e);--accent:light-dark(#1d2bd8,#8e98ff);--soft:light-dark(#eef0fd,#171b3d);--muted:light-dark(#7d7a76,#8a8ba0);--ref:light-dark(#b9b6b2,#50536b);--code:light-dark(#f5f5f8,#151726);--kw:light-dark(#1d2bd8,#9aa3ff);--so:light-dark(#b3361d,#ff8f75);--num:light-dark(#8a4b00,#e7b56f);--tac:light-dark(#6b2fb3,#c7a6ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-block:clamp(32px,6vw,72px) 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.col{max-width:680px;margin-inline:auto}
+.wide{max-width:920px;margin-inline:auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;margin:0 0 18px}
+h2{font-size:clamp(25px,3.2vw,30px);line-height:1.2;margin:56px 0 12px}
+p{margin:0 0 18px}
+a{color:var(--accent);text-underline-offset:2px}
+.by{color:var(--ink2);font-size:15px;margin:0}
+.by a{color:inherit}
+code{font:500 .86em "JetBrains Mono",ui-monospace,Menlo,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+a code{color:var(--accent)}
+pre{background:var(--code);border-radius:8px;padding:16px 18px;overflow-x:auto;margin:0 0 20px;font:400 13.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace}
+pre code{background:none;padding:0;font:inherit;white-space:pre}
+.kw{color:var(--kw);font-weight:500}
+.so{color:var(--so)}
+.num{color:var(--num)}
+.tac{color:var(--tac)}
+ol{padding-left:1.4em;margin:0 0 20px}
+ol li{margin-bottom:6px;padding-left:4px}
+ul{padding-left:1.2em}
+ul li{margin-bottom:8px}
+strong{font-weight:600}
+.math{margin:6px 0 22px;overflow-x:auto;padding:6px 0}
+math{font-size:1.18em}
+mtd{text-align:left;padding:3px 14px 3px 0}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1.1fr) 72px minmax(0,1fr);align-items:center;margin:36px auto 6px}
+.node{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.tag{display:block;font-size:13px;color:var(--ink2)}
+.stmt{display:block;font:500 17px/1.35 "JetBrains Mono",ui-monospace,monospace;margin:4px 0 10px;white-space:nowrap}
+.tries{display:flex;gap:4px;flex-wrap:wrap}
+.tries i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ref)}
+.tries i.on{background:var(--accent);border-color:var(--accent)}
+.note{display:block;font-size:13px;color:var(--ink2);margin-top:8px}
+.lemmas{display:grid;gap:12px}
+.done{border-color:var(--accent);background:var(--soft)}
+.done .stmt{color:var(--accent)}
+.arrow{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--ink2)}
+.arrow svg{width:44px;height:14px;overflow:visible}
+.arrow path{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.chart{margin:30px auto 34px}
+.chart h3{font:600 16px/1.35 Inter,system-ui,sans-serif;margin:0}
+.sub{font-size:14px;color:var(--ink2);margin:2px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:24px;height:10px}
+.fig{position:relative;height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;font-family:Inter,system-ui,sans-serif}
+.ln{fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.ln.accent{stroke:var(--accent);stroke-width:2.5}
+.ln.muted{stroke:var(--muted)}
+.ln.ref{stroke:var(--ref);stroke-dasharray:1.5 4}
+.ln.dash{stroke-dasharray:6 4}
+.dot.accent{fill:var(--accent)}
+.dot.muted{fill:var(--muted)}
+.dot.ref{fill:var(--ref)}
+.ring{stroke:var(--bg);stroke-width:2}
+.grid{stroke:var(--grid)}
+.axis{stroke:var(--rule)}
+.tick,.lab{fill:var(--ink2);font-size:13px}
+.end{fill:var(--ink);font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.end.accent{font-weight:600}
+.cross{stroke:var(--ink2);stroke-dasharray:3 3}
+.hit{fill:transparent}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgb(0 0 0/.08);white-space:nowrap}
+.tip b{font-weight:600;display:block;margin-bottom:2px}
+.tip div{display:flex;align-items:center;gap:6px}
+.tip span{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.sw{display:inline-block;width:10px;height:3px;border-radius:2px}
+.sw.accent{background:var(--accent)}
+.sw.muted{background:var(--muted)}
+.sw.ref{background:var(--ref)}
+figcaption{font-size:13.5px;color:var(--ink2);margin-top:8px}
+details{font-size:14px;margin-top:6px;color:var(--ink2)}
+summary{cursor:pointer;width:max-content}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 12px 5px 0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:56px 0 0}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}.lemmas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.arrow{flex-direction:row;justify-content:center;gap:8px;padding:8px 0}.arrow svg{transform:rotate(90deg);width:28px}}
+@media(max-width:600px){body{font-size:16px}.fig{height:280px}.stmt{font-size:15px}.node{padding:12px}.tries i{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<header class="col">
+<h1>SketchPlay: teaching a theorem prover to plan its own proofs</h1>
+<p class="by">Slim Barkallah, December 2026. Code: <a href="https://github.com/Slim205/sketchplay">github.com/Slim205/sketchplay</a></p>
+</header>
+
+<figure class="wide" style="margin-block:0">
+<div class="plan" role="img" aria-label="A real plan: the target distance_bounds_6, 3 ≤ d ∧ d ≤ 7, failed 0 of 8 direct attempts. The sketch generator split it into lemma d ≤ 7, proved in 4 of 8 attempts, and lemma 3 ≤ d, proved in 2 of 8. The glue proof assembled them into a full proof that Lean checked.">
+  <div class="node">
+    <span class="tag">Target <code>distance_bounds_6</code></span>
+    <span class="stmt">3 ≤ d ∧ d ≤ 7</span>
+    <div class="tries"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="note">0 of 8 direct attempts</span>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M2 7H41M35 2l6 5-6 5"/></svg>sketch</div>
+  <div class="lemmas">
+    <div class="node">
+      <span class="tag">Lemma 1</span>
+      <span class="stmt">d ≤ 7</span>
+      <div class="tries"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <span class="note">4 of 8 proved</span>
+    </div>
+    <div class="node">
+      <span class="tag">Lemma 2</span>
+      <span class="stmt">3 ≤ d</span>
+      <div class="tries"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="note">2 of 8 proved</span>
+    </div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M2 7H41M35 2l6 5-6 5"/></svg>glue proof</div>
+  <div class="node done">
+    <span class="tag">Full proof</span>
+    <span class="stmt">3 ≤ d ∧ d ≤ 7 ✓</span>
+    <span class="note">Checked by Lean at iteration 10</span>
+  </div>
+</div>
+<figcaption class="col">A real plan from the main run. Squares are the prover's 8 attempts; filled ones succeeded.</figcaption>
+</figure>
+
+<section class="col">
+<h2>Why let the prover plan</h2>
+<p>Self-play lets a theorem prover outgrow its training set: the model invents new problems, proves what it can, and trains on what Lean accepts. In SGS, a conjecturer writes easier problems related to each theorem the prover cannot yet solve. A conjecture can drift away from its target, so SGS adds an LLM guide that scores each one for relevance.</p>
+<p>SketchPlay leverages Lean to get a form of relatedness. Instead of one stepping stone at a time, the model writes the whole plan at once: a few helper lemmas and a glue proof of the target that uses them. The glue has to compile with nothing but those lemmas, so together they must be enough to prove the target.</p>
+
+<h2>How SketchPlay works</h2>
+<p>Two copies of DeepSeek-Prover-V2-7B play two roles, a sketch generator and a prover. Each iteration, on the theorems not yet solved:</p>
+<ol>
+<li><strong>Sketch.</strong> The sketch generator writes helper lemmas, statements only, and a glue proof of the target from them.</li>
+<li><strong>Check the plan.</strong> Lean checks that the glue proves the target, taking the lemmas as given.</li>
+<li><strong>Prove.</strong> The prover gets 8 attempts at each lemma and at each target.</li>
+<li><strong>Assemble.</strong> If every lemma of a plan is proved, the pieces are spliced into one file and Lean checks the whole proof.</li>
+<li><strong>Train</strong> both models on what passed.</li>
+</ol>
+<p>Here is a real plan from the main run. <code>distance_bounds_6</code> had been unsolved for ten iterations, and at iteration 10 the prover failed all 8 direct attempts. The sketch generator split it in two:</p>
+<pre><code class="lean">lemma lemma1 (A B S : ℝ × ℝ) (d : ℝ) (h_dist_AS : dist A S = 5) (h_dist_BS : dist B S = 2)
+    (h_dist_AB : dist A B = d) : d ≤ 7 := by sorry
+
+lemma lemma2 (A B S : ℝ × ℝ) (d : ℝ) (h_dist_AS : dist A S = 5) (h_dist_BS : dist B S = 2)
+    (h_dist_AB : dist A B = d) : 3 ≤ d := by sorry
+
+theorem distance_bounds_6 (A B S : ℝ × ℝ) (d : ℝ) (h_dist_AS : dist A S = 5)
+    (h_dist_BS : dist B S = 2) (h_dist_AB : dist A B = d) : 3 ≤ d ∧ d ≤ 7 := by
+  refine' ⟨lemma2 A B S d h_dist_AS h_dist_BS h_dist_AB, lemma1 A B S d h_dist_AS h_dist_BS h_dist_AB⟩</code></pre>
+<p>The prover proved <code>d ≤ 7</code> in 4 of 8 attempts and <code>3 ≤ d</code> in 2 of 8, and the assembled proof checked. Each half was within reach; the conjunction was not.</p>
+
+<h2>Planning beats conjecturing, before any training</h2>
+<p>With neither problem generator trained, decomposition is already more sample-efficient than conjecturing. On a 100-theorem subset of D_3k, a frozen sketch generator lets the prover solve 42 targets within 0.49M generations. SGS with a frozen conjecturer solves 32 in the same budget.</p>
+</section>
+
+<figure class="chart wide" data-c="c1">
+<h3>Frozen planner beats frozen conjecturer: 42 vs 32 targets</h3>
+<p class="sub">100 D_3k theorems, neither problem generator trained</p>
+<div class="legend"></div>
+<div class="fig"><svg role="img" aria-label="Line chart: targets solved against generations for the frozen sketch generator and the frozen conjecturer"></svg><div class="tip" hidden></div></div>
+<figcaption>W&amp;B runs on the 100-theorem subset, stitched across resumed segments, up to 0.49M generations.</figcaption>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead></thead><tbody></tbody></table></div></details>
+</figure>
+
+<section class="col">
+<p>So the real question became whether training the sketch generator makes it better still.</p>
+
+<h2>Training the planner: the reward is the hard part</h2>
+<p>The sketch generator is trained with reward-weighted fine-tuning on its valid plans. Every reward that was tried made its own number go up. The question was always whether the prover solved more targets than with the frozen generator.</p>
+<p><strong>The obvious rewards fell short.</strong> The first rewards scored a plan by the mean, the soft-min or the product of its lemmas' solve rates. The mean reached 47 targets against the frozen generator's 42 at 0.49M generations. The product fell below it, 36 against 40 at 0.28M.</p>
+<p><strong>The mean was gamed quietly.</strong> A plan could stack trivial lemmas that the prover always solves, plus one lemma that just restates the unsolved target. The average solve rate looks high, yet the target is no closer to a proof.</p>
+<p><strong>The product and the minimum resist that hack, but almost never pay out.</strong> One hard or unsolved lemma sends the score to zero. That leaves too little signal for a run whose budget is counted in generations.</p>
+<p><strong>Decomposing the lemmas was a dead end.</strong> A second level of decomposition sketched the lemmas themselves, to get more training data. The new lemmas were mostly trivial, and a lemma the prover can already solve doesn't need decomposing.</p>
+<p><strong>The fix scores each lemma, not the plan.</strong> Borrowing SGS's idea of rewarding problems that are solved but hard, a lemma earns reward only inside that band:</p>
+<div class="math">
+<math display="block"><mrow><mi>r</mi><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mn>1</mn><mo>−</mo><mi>sr</mi><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mtd><mtd><mtext>if </mtext><mn>0</mn><mo>&lt;</mo><mi>sr</mi><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>p</mi><mn>70</mn></msub></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></mrow></math>
+</div>
+<p>Here sr is the prover's solve rate on the lemma out of 8 attempts, and p<sub>70</sub> is the 70th percentile of the batch's lemma solve rates. A plan's reward is the mean of r over its distinct lemmas, so trivial and unsolvable lemmas earn nothing and dilute the score. This was the first reward that clearly beat the frozen run: 57 targets against 42 at 0.49M generations.</p>
+</section>
+
+<figure class="chart wide" data-c="c2">
+<h3>Only the solved-but-hard reward clearly beats the frozen planner</h3>
+<p class="sub">100 D_3k theorems, sketch generator trained with each reward</p>
+<div class="legend"></div>
+<div class="fig"><svg role="img" aria-label="Line chart: targets solved against generations for the solved-but-hard, mean and product rewards and the frozen generator"></svg><div class="tip" hidden></div></div>
+<figcaption>W&amp;B runs on the 100-theorem subset, stitched across resumed segments. The product run stopped at 0.28M generations.</figcaption>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead></thead><tbody></tbody></table></div></details>
+</figure>
+
+<section class="col">
+<h2>Results on the full D_3k set</h2>
+<p>On all 3,323 theorems, SketchPlay solves more targets than SGS and RLVR for the same number of generations: 1,971, 1,956 and 1,929 at 2M. After the first 0.1M generations it stays ahead of both.</p>
+</section>
+
+<figure class="chart wide" data-c="c3">
+<h3>SketchPlay leads SGS and RLVR past 0.1M generations</h3>
+<p class="sub">All 3,323 D_3k theorems. The y-axis starts at 1,700.</p>
+<div class="legend"></div>
+<div class="fig"><svg role="img" aria-label="Line chart: targets solved against generations for SketchPlay, SGS and RLVR on D_3k"></svg><div class="tip" hidden></div></div>
+<figcaption>W&amp;B runs on all 3,323 D_3k theorems, read unsampled and matched on each run's generation counter, up to 2M generations.</figcaption>
+<details><summary>Show the numbers</summary><div class="scroll"><table><thead></thead><tbody></tbody></table></div></details>
+</figure>
+
+<section class="col">
+<p>SGS later fixed 48 D_3k statements whose <code>:= by</code> sat inside a comment; these runs used the original file. Without those 48, the numbers at 2M are 1,936, 1,919 and 1,897. SketchPlay stays ahead of SGS throughout, and of RLVR after 0.35M generations.</p>
+<p>Each method was run once.</p>
+
+<h2>Even the fixed reward got gamed</h2>
+<p>Late in training, lemmas that copy the target came back. Exact copies are filtered out before training, and they fell from 18% of plans in the first ten iterations of the main run to 2.5% by its end. Near-copies, with the same goal under different hypotheses, slip past that filter.</p>
+<p>In a hand-checked sample from the 100-theorem run, 33% of valid plans contained a near-copy at iteration 0 (15 plans), and 45% at iteration 240 (80 plans). An LLM judge was built to catch them (<a href="https://github.com/Slim205/sketchplay/tree/main/lemma_target_judge"><code>lemma_target_judge/</code></a>).</p>
+
+<h2>Code and links</h2>
+<ul>
+<li><a href="https://github.com/Slim205/sketchplay">SketchPlay on GitHub</a>: a fork of the SGS codebase, with the method, prompt and results write-ups in <code>assets/</code>.</li>
+<li><a href="https://arxiv.org/abs/2604.20209">Scaling Self-Play with Self-Guidance (SGS)</a> and <a href="https://github.com/LukeBailey181/sgs">its code</a>.</li>
+<li><a href="https://arxiv.org/abs/2502.00212">STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving</a>.</li>
+</ul>
+</section>
+
+<script>
+{
+const DATA = {"c1":{"xmax":0.5,"xstep":0.1,"ymin":0,"ymax":60,"ystep":10,"series":[{"id":"frozen","label":"Frozen sketch generator","short":"Sketch gen.","kind":"accent","pts":[[0.0011,1],[0.0055,4],[0.0096,8],[0.0143,13],[0.0186,13],[0.0228,14],[0.0272,15],[0.0313,16],[0.0356,16],[0.0397,16],[0.044,19],[0.0481,20],[0.0523,20],[0.0564,21],[0.0603,21],[0.0645,21],[0.0687,22],[0.0727,22],[0.0766,23],[0.0808,24],[0.0849,25],[0.089,25],[0.093,26],[0.0971,27],[0.1012,27],[0.1051,27],[0.1092,27],[0.113,27],[0.1173,28],[0.1212,29],[0.1252,30],[0.1291,30],[0.133,30],[0.1372,32],[0.141,32],[0.1449,32],[0.1487,32],[0.1525,32],[0.1563,33],[0.1602,33],[0.1641,33],[0.1679,33],[0.1719,33],[0.1761,33],[0.18,33],[0.184,34],[0.188,34],[0.1922,34],[0.196,34],[0.1999,34],[0.2037,35],[0.2078,35],[0.2116,35],[0.2155,36],[0.2194,36],[0.2232,36],[0.2272,36],[0.2311,36],[0.2351,36],[0.2389,36],[0.2428,36],[0.2467,36],[0.2505,36],[0.2544,37],[0.2583,38],[0.2623,39],[0.2662,39],[0.2701,39],[0.274,40],[0.2778,40],[0.2818,40],[0.2857,40],[0.2896,40],[0.2935,40],[0.2974,40],[0.3012,40],[0.305,40],[0.3088,40],[0.3127,40],[0.3165,40],[0.3204,40],[0.3243,40],[0.328,40],[0.3318,41],[0.3358,41],[0.3396,41],[0.3432,41],[0.3469,41],[0.3507,41],[0.3545,41],[0.3583,41],[0.3621,41],[0.3659,41],[0.3698,41],[0.3734,41],[0.3772,41],[0.381,41],[0.3849,41],[0.3887,41],[0.3924,41],[0.3962,41],[0.4,41],[0.4039,41],[0.4077,41],[0.4116,41],[0.4155,41],[0.4192,41],[0.4231,41],[0.4269,41],[0.4307,41],[0.4347,41],[0.4386,41],[0.4425,41],[0.4461,41],[0.4499,41],[0.4538,41],[0.4576,41],[0.4614,41],[0.4652,42],[0.469,42],[0.4728,42],[0.4766,42],[0.4803,42],[0.4839,42],[0.4876,42],[0.4905,42]]},{"id":"conj4","label":"Frozen conjecturer (SGS)","short":"Conjecturer","kind":"muted","pts":[[0.0028,2],[0.0054,2],[0.0082,3],[0.0109,4],[0.0135,4],[0.0161,5],[0.0188,6],[0.0215,7],[0.0241,8],[0.0267,8],[0.0294,9],[0.032,10],[0.0346,12],[0.0372,12],[0.0398,12],[0.0424,12],[0.0449,12],[0.0474,12],[0.0499,12],[0.0525,13],[0.055,13],[0.0576,13],[0.0601,15],[0.0624,16],[0.0648,16],[0.0673,16],[0.0697,16],[0.0723,16],[0.0748,16],[0.0773,16],[0.0797,17],[0.082,17],[0.0844,18],[0.0868,18],[0.0893,18],[0.0918,18],[0.0942,18],[0.0966,18],[0.099,18],[0.1014,19],[0.1038,19],[0.1061,19],[0.1084,19],[0.1108,19],[0.1132,19],[0.1156,19],[0.118,19],[0.1203,19],[0.1227,19],[0.1251,19],[0.1275,20],[0.1301,20],[0.1325,20],[0.1349,21],[0.1373,21],[0.1397,21],[0.1422,21],[0.1445,22],[0.1468,22],[0.149,22],[0.1514,22],[0.1538,22],[0.1561,22],[0.1584,22],[0.1607,22],[0.1629,22],[0.1653,22],[0.1675,22],[0.1699,22],[0.1721,22],[0.1745,22],[0.1768,22],[0.1792,22],[0.1815,22],[0.1839,22],[0.1863,23],[0.1886,23],[0.1908,23],[0.1931,23],[0.1955,23],[0.1979,23],[0.2002,23],[0.2025,23],[0.2048,23],[0.2072,23],[0.2095,24],[0.2117,24],[0.214,24],[0.2163,24],[0.2186,24],[0.221,24],[0.2232,24],[0.2256,24],[0.2278,26],[0.2301,26],[0.2322,26],[0.2345,26],[0.2368,26],[0.239,26],[0.2413,26],[0.2436,26],[0.246,26],[0.2482,26],[0.2504,26],[0.2526,26],[0.2548,26],[0.257,26],[0.2593,26],[0.2616,26],[0.2638,26],[0.2661,26],[0.2683,26],[0.2706,26],[0.2728,26],[0.275,26],[0.2773,26],[0.2795,26],[0.2819,26],[0.2841,26],[0.2863,26],[0.2885,26],[0.2908,26],[0.2932,26],[0.2954,26],[0.2976,26],[0.2998,26],[0.3021,26],[0.3043,26],[0.3066,27],[0.3088,27],[0.3111,27],[0.3135,27],[0.3158,27],[0.318,27],[0.3201,27],[0.3223,27],[0.3247,27],[0.3269,27],[0.3292,27],[0.3314,27],[0.3335,27],[0.3358,27],[0.3379,27],[0.3402,27],[0.3425,27],[0.3447,27],[0.3469,27],[0.3492,27],[0.3515,28],[0.3538,28],[0.356,28],[0.3581,28],[0.3604,28],[0.3626,28],[0.3649,28],[0.3671,29],[0.3693,29],[0.3715,29],[0.3737,29],[0.3759,29],[0.3781,29],[0.3803,29],[0.3824,29],[0.3845,30],[0.3866,30],[0.3888,30],[0.391,30],[0.3933,30],[0.3954,30],[0.3976,30],[0.3998,30],[0.402,30],[0.4042,30],[0.4065,30],[0.4087,30],[0.4109,30],[0.4132,30],[0.4153,30],[0.4175,30],[0.4198,30],[0.4219,31],[0.4241,31],[0.4262,31],[0.4284,31],[0.4306,31],[0.4327,31],[0.4349,31],[0.4372,31],[0.4394,31],[0.4416,31],[0.4437,31],[0.4458,31],[0.448,31],[0.4502,31],[0.4524,31],[0.4546,31],[0.4567,31],[0.4589,31],[0.4611,31],[0.4632,31],[0.4654,31],[0.4675,32],[0.4697,32],[0.4718,32],[0.474,32],[0.4763,32],[0.4784,32],[0.4805,32],[0.4825,32],[0.4847,32],[0.4868,32],[0.4889,32],[0.4905,32]]}]},"c2":{"xmax":0.5,"xstep":0.1,"ymin":0,"ymax":60,"ystep":10,"series":[{"id":"lsw","label":"Solved-but-hard reward","short":"Band","kind":"accent","pts":[[0.0015,2],[0.0047,6],[0.0081,11],[0.0114,11],[0.0148,13],[0.0186,15],[0.0222,16],[0.0257,19],[0.029,19],[0.0325,20],[0.0361,20],[0.04,20],[0.0436,21],[0.0472,21],[0.0509,22],[0.0545,23],[0.0581,24],[0.0616,24],[0.0655,26],[0.0694,26],[0.073,28],[0.0767,29],[0.0804,30],[0.084,30],[0.0877,31],[0.0915,31],[0.095,34],[0.0984,35],[0.1018,36],[0.1051,38],[0.1087,39],[0.1126,40],[0.1164,40],[0.1202,40],[0.1238,40],[0.1274,40],[0.1312,40],[0.135,40],[0.1388,40],[0.1425,40],[0.1456,40],[0.1491,40],[0.1528,41],[0.1566,41],[0.1607,41],[0.1647,41],[0.1681,41],[0.1713,42],[0.1747,42],[0.1781,42],[0.1816,42],[0.185,42],[0.1883,42],[0.1916,42],[0.1952,43],[0.1985,43],[0.2019,43],[0.205,43],[0.2088,44],[0.2121,44],[0.2156,44],[0.2192,44],[0.2229,44],[0.2266,45],[0.2301,45],[0.2337,45],[0.2375,46],[0.2408,46],[0.2444,47],[0.2481,48],[0.2518,48],[0.2559,48],[0.2597,48],[0.2635,48],[0.2674,48],[0.2711,48],[0.2746,50],[0.2789,50],[0.2824,50],[0.2859,50],[0.2897,50],[0.2933,50],[0.2975,50],[0.3012,50],[0.305,50],[0.3087,51],[0.3124,51],[0.3162,51],[0.3206,51],[0.3245,51],[0.3283,51],[0.3323,51],[0.3361,51],[0.34,51],[0.344,51],[0.3479,51],[0.3519,51],[0.3557,54],[0.3599,54],[0.3639,54],[0.3675,54],[0.371,54],[0.3753,54],[0.3795,54],[0.3835,54],[0.3875,54],[0.3914,54],[0.3955,54],[0.3996,54],[0.404,54],[0.4085,54],[0.4129,55],[0.417,55],[0.4207,55],[0.4249,55],[0.4294,55],[0.4339,55],[0.4377,55],[0.4421,55],[0.4464,56],[0.4508,56],[0.455,56],[0.4588,56],[0.463,56],[0.4674,56],[0.4714,57],[0.4755,57],[0.4798,57],[0.4842,57],[0.4884,57],[0.4905,57]]},{"id":"mean","label":"Mean reward","short":"Mean","kind":"muted","pts":[[0.002,2],[0.004,4],[0.0062,6],[0.0086,7],[0.0107,7],[0.0127,7],[0.015,7],[0.0177,10],[0.0205,10],[0.0232,11],[0.0259,13],[0.0285,16],[0.0312,17],[0.0344,18],[0.0375,20],[0.0407,21],[0.0439,21],[0.0473,23],[0.0514,23],[0.0552,24],[0.0591,26],[0.0629,28],[0.0666,28],[0.0698,29],[0.073,29],[0.0767,29],[0.0812,29],[0.0857,29],[0.0894,29],[0.0935,29],[0.0973,30],[0.1008,30],[0.1044,30],[0.1083,30],[0.1126,31],[0.1166,31],[0.1204,31],[0.1243,31],[0.1284,33],[0.1322,34],[0.1367,34],[0.1411,35],[0.1453,35],[0.1494,36],[0.1537,36],[0.1582,36],[0.1619,36],[0.1662,36],[0.1703,36],[0.1741,36],[0.1783,36],[0.1825,37],[0.1861,37],[0.1905,37],[0.1949,37],[0.1994,37],[0.2032,38],[0.2068,39],[0.2107,40],[0.2146,40],[0.2181,41],[0.2215,41],[0.225,42],[0.2282,42],[0.2317,42],[0.235,42],[0.239,42],[0.2434,42],[0.2481,42],[0.2528,43],[0.257,43],[0.2617,43],[0.266,43],[0.2699,43],[0.2742,43],[0.2783,44],[0.2831,45],[0.2874,45],[0.2925,45],[0.2968,45],[0.3011,45],[0.3057,45],[0.3098,45],[0.3146,45],[0.3201,45],[0.325,45],[0.3299,45],[0.3352,45],[0.3408,45],[0.345,45],[0.3499,45],[0.3551,45],[0.3606,45],[0.3647,45],[0.3703,45],[0.3756,45],[0.381,45],[0.3866,46],[0.3906,46],[0.3943,46],[0.3985,46],[0.4016,46],[0.4059,46],[0.4097,46],[0.4137,46],[0.4176,46],[0.4213,46],[0.4245,46],[0.4282,46],[0.4324,46],[0.4363,46],[0.4398,46],[0.4433,46],[0.4468,46],[0.4508,47],[0.4541,47],[0.4579,47],[0.4621,47],[0.4659,47],[0.4698,47],[0.4736,47],[0.4775,47],[0.4818,47],[0.486,47],[0.4901,47],[0.4905,47]]},{"id":"frozen","label":"Frozen generator","short":"Frozen","kind":"ref","pts":[[0.0011,1],[0.0055,4],[0.0096,8],[0.0143,13],[0.0186,13],[0.0228,14],[0.0272,15],[0.0313,16],[0.0356,16],[0.0397,16],[0.044,19],[0.0481,20],[0.0523,20],[0.0564,21],[0.0603,21],[0.0645,21],[0.0687,22],[0.0727,22],[0.0766,23],[0.0808,24],[0.0849,25],[0.089,25],[0.093,26],[0.0971,27],[0.1012,27],[0.1051,27],[0.1092,27],[0.113,27],[0.1173,28],[0.1212,29],[0.1252,30],[0.1291,30],[0.133,30],[0.1372,32],[0.141,32],[0.1449,32],[0.1487,32],[0.1525,32],[0.1563,33],[0.1602,33],[0.1641,33],[0.1679,33],[0.1719,33],[0.1761,33],[0.18,33],[0.184,34],[0.188,34],[0.1922,34],[0.196,34],[0.1999,34],[0.2037,35],[0.2078,35],[0.2116,35],[0.2155,36],[0.2194,36],[0.2232,36],[0.2272,36],[0.2311,36],[0.2351,36],[0.2389,36],[0.2428,36],[0.2467,36],[0.2505,36],[0.2544,37],[0.2583,38],[0.2623,39],[0.2662,39],[0.2701,39],[0.274,40],[0.2778,40],[0.2818,40],[0.2857,40],[0.2896,40],[0.2935,40],[0.2974,40],[0.3012,40],[0.305,40],[0.3088,40],[0.3127,40],[0.3165,40],[0.3204,40],[0.3243,40],[0.328,40],[0.3318,41],[0.3358,41],[0.3396,41],[0.3432,41],[0.3469,41],[0.3507,41],[0.3545,41],[0.3583,41],[0.3621,41],[0.3659,41],[0.3698,41],[0.3734,41],[0.3772,41],[0.381,41],[0.3849,41],[0.3887,41],[0.3924,41],[0.3962,41],[0.4,41],[0.4039,41],[0.4077,41],[0.4116,41],[0.4155,41],[0.4192,41],[0.4231,41],[0.4269,41],[0.4307,41],[0.4347,41],[0.4386,41],[0.4425,41],[0.4461,41],[0.4499,41],[0.4538,41],[0.4576,41],[0.4614,41],[0.4652,42],[0.469,42],[0.4728,42],[0.4766,42],[0.4803,42],[0.4839,42],[0.4876,42],[0.4905,42]]},{"id":"product","label":"Product reward","short":"Product","kind":"muted","dash":true,"dy":14,"pts":[[0.0018,4],[0.0039,7],[0.0061,8],[0.0082,11],[0.0103,11],[0.0123,12],[0.0145,12],[0.017,15],[0.0196,16],[0.0218,16],[0.0239,16],[0.026,16],[0.0284,16],[0.0312,16],[0.0344,16],[0.0382,17],[0.042,17],[0.0463,18],[0.0509,18],[0.0557,19],[0.0603,20],[0.0649,20],[0.0698,20],[0.0749,20],[0.0797,20],[0.0844,21],[0.0886,21],[0.093,23],[0.0964,24],[0.0996,24],[0.1026,24],[0.1059,24],[0.1094,25],[0.1127,26],[0.1159,27],[0.1191,27],[0.1224,27],[0.1257,27],[0.1294,27],[0.1331,28],[0.1367,29],[0.1403,30],[0.1439,30],[0.1476,30],[0.151,30],[0.1545,30],[0.1581,30],[0.1615,30],[0.1649,30],[0.1682,30],[0.1715,30],[0.1748,31],[0.178,32],[0.1811,32],[0.1842,32],[0.1874,33],[0.1903,33],[0.1932,34],[0.1962,35],[0.1992,35],[0.2021,35],[0.2049,35],[0.2078,35],[0.2106,35],[0.2135,35],[0.2163,35],[0.219,35],[0.2219,35],[0.2247,35],[0.2275,35],[0.2302,35],[0.233,35],[0.2357,35],[0.2384,35],[0.2412,36],[0.2438,36],[0.2465,36],[0.2492,36],[0.2519,36],[0.2546,36],[0.2573,36],[0.2601,36],[0.2627,36],[0.2655,36],[0.2682,36],[0.271,36],[0.2739,36],[0.2767,36],[0.2795,36],[0.2823,36],[0.2823,36]]}]},"c3":{"xmax":2.0,"xstep":0.5,"ymin":1700,"ymax":2000,"ystep":50,"series":[{"id":"sketchplay","label":"SketchPlay","short":"SketchPlay","kind":"accent","pts":[[0.1651,1733],[0.1988,1765],[0.2324,1782],[0.2668,1803],[0.3025,1815],[0.3382,1826],[0.3747,1839],[0.4109,1849],[0.4488,1854],[0.4878,1861],[0.5274,1866],[0.5674,1874],[0.6078,1878],[0.6485,1887],[0.6897,1891],[0.7321,1898],[0.7748,1904],[0.8167,1907],[0.858,1914],[0.8995,1917],[0.9416,1923],[0.9838,1925],[1.0253,1926],[1.0668,1927],[1.1093,1931],[1.1528,1934],[1.1941,1935],[1.2364,1936],[1.2788,1938],[1.3241,1939],[1.3687,1942],[1.4138,1942],[1.4587,1945],[1.5037,1949],[1.5462,1951],[1.5878,1953],[1.63,1955],[1.671,1957],[1.7112,1959],[1.7513,1960],[1.7912,1961],[1.8298,1964],[1.8654,1965],[1.9001,1965],[1.9315,1966],[1.961,1970],[1.9907,1971],[2.0,1971]]},{"id":"sgs","label":"SGS","short":"SGS","kind":"muted","pts":[[0.1982,1713],[0.2372,1738],[0.2764,1758],[0.3155,1778],[0.3546,1795],[0.3931,1809],[0.432,1822],[0.4709,1829],[0.5098,1838],[0.5489,1844],[0.588,1849],[0.6272,1860],[0.6664,1864],[0.7054,1868],[0.7445,1874],[0.7837,1881],[0.8229,1884],[0.862,1887],[0.9011,1887],[0.9401,1891],[0.9793,1895],[1.0184,1896],[1.0575,1901],[1.0966,1907],[1.1357,1913],[1.1747,1913],[1.2138,1913],[1.2528,1917],[1.2918,1919],[1.3308,1921],[1.3697,1922],[1.4087,1923],[1.4477,1925],[1.4866,1927],[1.5256,1930],[1.5645,1932],[1.6034,1935],[1.6422,1937],[1.6811,1939],[1.7199,1942],[1.7587,1943],[1.7975,1947],[1.8364,1948],[1.8752,1950],[1.9139,1952],[1.9527,1953],[1.9915,1956],[2.0,1956]]},{"id":"rlvr","label":"RLVR","short":"RLVR","kind":"muted","dash":true,"pts":[[0.1595,1714],[0.1861,1732],[0.2127,1745],[0.2393,1762],[0.2658,1774],[0.2924,1790],[0.319,1794],[0.3456,1802],[0.3722,1807],[0.3988,1811],[0.4253,1820],[0.4519,1823],[0.4785,1830],[0.5051,1831],[0.5317,1837],[0.5583,1845],[0.5848,1858],[0.6114,1864],[0.638,1872],[0.6646,1874],[0.6912,1874],[0.7178,1877],[0.7444,1878],[0.7709,1882],[0.7975,1883],[0.8241,1883],[0.8507,1884],[0.8773,1884],[0.9039,1885],[0.9304,1888],[0.957,1888],[0.9836,1889],[1.0102,1892],[1.0368,1893],[1.0634,1898],[1.0899,1898],[1.1165,1899],[1.1431,1900],[1.1697,1900],[1.1963,1902],[1.2229,1903],[1.2494,1907],[1.276,1911],[1.3026,1911],[1.3292,1912],[1.3558,1913],[1.3824,1913],[1.409,1914],[1.4355,1915],[1.4621,1915],[1.4887,1916],[1.5153,1916],[1.5419,1917],[1.5685,1917],[1.595,1917],[1.6216,1917],[1.6482,1917],[1.6748,1917],[1.7014,1917],[1.728,1918],[1.7545,1919],[1.7811,1921],[1.8077,1921],[1.8343,1923],[1.8609,1923],[1.8875,1923],[1.914,1924],[1.9406,1925],[1.9672,1927],[1.9938,1929],[2.0,1929]]}]}};
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const lean = document.querySelector('code.lean');
+if (lean) {
+  lean.innerHTML = esc(lean.textContent).replace(/\b(lemma|theorem)\b|\b(by)\b|\b(sorry)\b|(refine')|\b(\d+)\b/g,
+    (m, a, b, c, d, e) => a || b ? `<span class="kw">${m}</span>` : c ? `<span class="so">${m}</span>` : d ? `<span class="tac">${m}</span>` : `<span class="num">${m}</span>`);
+}
+
+function interp(pts, g) {
+  if (g < pts[0][0] || g > pts[pts.length - 1][0]) return null;
+  for (let i = 1; i < pts.length; i++) {
+    if (pts[i][0] >= g) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      return x1 === x0 ? y1 : y0 + (y1 - y0) * (g - x0) / (x1 - x0);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+const cls = s => `${s.kind}${s.dash ? ' dash' : ''}`;
+const last = s => s.pts[s.pts.length - 1];
+const steps = (a, b, st) => Array.from({length: Math.round((b - a) / st) + 1}, (_, i) => Math.round((a + i * st) * 100) / 100);
+
+function chart(fig) {
+  const cfg = DATA[fig.dataset.c];
+  const box = fig.querySelector('.fig'), svg = box.querySelector('svg'), tip = box.querySelector('.tip');
+  fig.querySelector('.legend').innerHTML = cfg.series.map(s =>
+    `<span><svg viewBox="0 0 24 10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" class="ln ${cls(s)}"/></svg>${esc(s.label)}</span>`).join('');
+  const endAll = Math.max(...cfg.series.map(s => last(s)[0]));
+  const xs = steps(cfg.xstep, cfg.xmax, cfg.xstep).filter(g => g < endAll - 1e-6).concat([endAll]);
+  fig.querySelector('thead').innerHTML = `<tr><th>Generations</th>${cfg.series.map(s => `<th>${esc(s.label)}</th>`).join('')}</tr>`;
+  fig.querySelector('tbody').innerHTML = xs.map(g => `<tr><td>${Math.round(g * 100) / 100}M</td>${cfg.series.map(s => {
+    const v = interp(s.pts, g);
+    return `<td>${v === null ? 'n/a' : fmt(v)}</td>`; }).join('')}</tr>`).join('');
+  let geo = null;
+
+  function draw() {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    const narrow = W < 560;
+    const text = s => narrow ? fmt(last(s)[1]) : `${s.label} ${fmt(last(s)[1])}`;
+    const L = 50, T = 26, Bm = 46;
+    const R = 14 + Math.max(...cfg.series.map(s => text(s).length)) * 7.3;
+    const pw = W - L - R, ph = H - T - Bm;
+    const X = g => L + g / cfg.xmax * pw;
+    const Y = v => T + ph - (v - cfg.ymin) / (cfg.ymax - cfg.ymin) * ph;
+    let h = '';
+    for (const v of steps(cfg.ymin, cfg.ymax, cfg.ystep)) {
+      h += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+    }
+    h += `<line class="axis" x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}"/>`;
+    steps(0, cfg.xmax, cfg.xstep).forEach((g, i, a) => {
+      if (narrow && a.length > 5 && i % 2) return;
+      h += `<text class="tick" x="${X(g)}" y="${T + ph + 20}" text-anchor="middle">${g ? g + 'M' : '0'}</text>`;
+    });
+    h += `<text class="lab" x="${L - 42}" y="${T - 12}">Targets solved</text>`;
+    h += `<text class="lab" x="${L + pw / 2}" y="${H - 6}" text-anchor="middle">Generations (millions)</text>`;
+    const order = [...cfg.series].sort((a, b) => (a.kind === 'accent') - (b.kind === 'accent'));
+    for (const s of order) {
+      const d = s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+      const e = last(s);
+      h += `<path class="ln ${cls(s)}" d="${d}"/><circle class="dot ${s.kind}" cx="${X(e[0])}" cy="${Y(e[1])}" r="4"/>`;
+    }
+    const labs = cfg.series.map(s => ({s, x: X(last(s)[0]) + 9, y: Y(last(s)[1]) + 4 + (s.dy || 0), t: text(s)})).sort((a, b) => a.y - b.y);
+    for (let k = 0; k < 6; k++) {
+      for (let i = 1; i < labs.length; i++) {
+        const a = labs[i - 1], b = labs[i];
+        if (Math.abs(a.x - b.x) < 80 && b.y - a.y < 16) { const m = (16 - (b.y - a.y)) / 2; a.y -= m; b.y += m; }
+      }
+    }
+    for (const l of labs) h += `<text class="end ${l.s.kind}" x="${l.x}" y="${l.y}">${esc(l.t)}</text>`;
+    h += `<g class="hv"></g><rect class="hit" x="${L}" y="${T}" width="${pw}" height="${ph}"/>`;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = h;
+    geo = {W, L, T, pw, ph, X, Y};
+    tip.hidden = true;
+  }
+
+  function move(ev) {
+    if (!geo) return;
+    const r = svg.getBoundingClientRect();
+    const g = Math.max(0, Math.min(cfg.xmax, (ev.clientX - r.left - geo.L) / geo.pw * cfg.xmax));
+    const rows = cfg.series.map(s => ({s, v: interp(s.pts, g)})).filter(o => o.v !== null).sort((a, b) => b.v - a.v);
+    const x = geo.X(g);
+    let h = `<line class="cross" x1="${x}" x2="${x}" y1="${geo.T}" y2="${geo.T + geo.ph}"/>`;
+    for (const o of rows) h += `<circle class="dot ring ${o.s.kind}" cx="${x}" cy="${geo.Y(o.v)}" r="4.5"/>`;
+    svg.querySelector('.hv').innerHTML = h;
+    tip.innerHTML = `<b>${g.toFixed(2)}M generations</b>` + (rows.length
+      ? rows.map(o => `<div><i class="sw ${o.s.kind}"></i>${esc(o.s.label)}<span>${fmt(o.v)}</span></div>`).join('')
+      : '<div>No points yet</div>');
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    tip.style.left = `${x + 14 + tw > geo.W ? Math.max(0, x - 14 - tw) : x + 14}px`;
+    tip.style.top = `${geo.T}px`;
+  }
+  function leave() {
+    tip.hidden = true;
+    const hv = svg.querySelector('.hv');
+    if (hv) hv.innerHTML = '';
+  }
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', leave);
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+}
+
+document.querySelectorAll('.chart').forEach(chart);
+}
+</script>
+</body>
+</html>
