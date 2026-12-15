@@ -1,5 +1,7 @@
 # SketchPlay: self-play theorem proving by learning to decompose
 
+Blog post: [slim205.github.io/sketchplay](https://slim205.github.io/sketchplay/)
+
 Starting from DeepSeek-Prover-V2-7B, a sketch generator looks at each theorem the prover hasn't
 solved yet and writes a few helper lemmas plus a short "glue" proof of the theorem from those
 lemmas. The prover then tries to prove the lemmas, and Lean checks everything. Both models are
